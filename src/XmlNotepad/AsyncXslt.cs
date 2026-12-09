@@ -315,7 +315,7 @@ namespace XmlNotepad
                 }
 
                 var settings = XmlHelpers.CreateXmlSettings(this._context.resolver);
-                var xmlReader = XmlIncludeReader.CreateIncludeReader(context, settings, _context.baseUri.AbsoluteUri);
+                var xmlReader = XmlIncludeReader.CreateIncludeReader(context, settings, _context.baseUri.AbsoluteUri, true);
                 this._context.reader = xmlReader;
                 if (string.IsNullOrEmpty(outpath))
                 {

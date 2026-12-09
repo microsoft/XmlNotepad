@@ -2339,7 +2339,7 @@ namespace XmlNotepad
             {
                 this.target = (XmlTreeNode)view.TreeView.Nodes[0];
             }
-            if (this.target != null && this.target.NodeType != XmlNodeType.Element &&
+            if (position == InsertPosition.Child && this.target != null && this.target.NodeType != XmlNodeType.Element &&
                 this.target.NodeType != XmlNodeType.Document)
             {
                 position = InsertPosition.After;
@@ -2365,14 +2365,13 @@ namespace XmlNotepad
 
         public override void Do()
         {
-
             if (td != null)
             {
                 InsertNode icmd = new InsertNode(this.view);
                 icmd.Initialize(source, this.target, position);
                 this.cmd = icmd;
                 this.cmd.Do();
-                if (this.source.Children.Count > 1)
+                if (this.source.Children.Count > 1 && position == InsertPosition.Child)
                 {
                     this.source.Expand();
                 }

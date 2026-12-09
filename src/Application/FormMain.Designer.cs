@@ -36,7 +36,6 @@ namespace XmlNotepad
         private ToolStripSeparator toolStripMenuItem4;
         private ToolStripMenuItem cutToolStripMenuItem;
         private ToolStripMenuItem copyToolStripMenuItem;
-        private ToolStripMenuItem pasteToolStripMenuItem;
         private ToolStripSeparator toolStripMenuItem5;
         private ToolStripMenuItem deleteToolStripMenuItem;
         private ToolStripMenuItem repeatToolStripMenuItem;
@@ -199,6 +198,7 @@ namespace XmlNotepad
             this.contextMenu1 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.ctxcutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.ctxMenuItemCopy = new System.Windows.Forms.ToolStripMenuItem();
+            this.ctxMenuItemCopyXPath = new System.Windows.Forms.ToolStripMenuItem();
             this.ctxMenuItemPaste = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem13 = new System.Windows.Forms.ToolStripSeparator();
             this.deleteToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
@@ -262,7 +262,11 @@ namespace XmlNotepad
             this.toolStripMenuItem4 = new System.Windows.Forms.ToolStripSeparator();
             this.cutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.copyToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.copyXPathToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem14 = new System.Windows.Forms.ToolStripMenuItem();
             this.pasteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.pasteBeforeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.pasteAfterToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem5 = new System.Windows.Forms.ToolStripSeparator();
             this.deleteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.repeatToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -361,16 +365,14 @@ namespace XmlNotepad
             this.tabPageTreeView = new XmlNotepad.NoBorderTabPage();
             this.xmlTreeView1 = new XmlNotepad.XmlTreeView();
             this.tabPageHtmlView = new XmlNotepad.NoBorderTabPage();
-            this.xsltViewer = new XmlNotepad.XsltViewer();
             this.resizer = new XmlNotepad.PaneResizer();
             this.tabPageTaskList = new XmlNotepad.NoBorderTabPage();
             this.tabPageDynamicHelp = new XmlNotepad.NoBorderTabPage();
             this._taskList = new XmlNotepad.TaskList();
             this._dynamicHelpViewer = new XmlNotepad.XsltControl();
+            this.xsltViewer = new XmlNotepad.XsltViewer();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
-            this.copyXPathToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.ctxMenuItemCopyXPath = new System.Windows.Forms.ToolStripMenuItem();
             this.contextMenu1.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.toolStrip1.SuspendLayout();
@@ -424,6 +426,12 @@ namespace XmlNotepad
             // 
             resources.ApplyResources(this.ctxMenuItemCopy, "ctxMenuItemCopy");
             this.ctxMenuItemCopy.Name = "ctxMenuItemCopy";
+            // 
+            // ctxMenuItemCopyXPath
+            // 
+            this.ctxMenuItemCopyXPath.Name = "ctxMenuItemCopyXPath";
+            resources.ApplyResources(this.ctxMenuItemCopyXPath, "ctxMenuItemCopyXPath");
+            this.ctxMenuItemCopyXPath.Click += new System.EventHandler(this.ctxMenuItemCopyXPath_Click);
             // 
             // ctxMenuItemPaste
             // 
@@ -810,7 +818,7 @@ namespace XmlNotepad
             this.cutToolStripMenuItem,
             this.copyToolStripMenuItem,
             this.copyXPathToolStripMenuItem,
-            this.pasteToolStripMenuItem,
+            this.toolStripMenuItem14,
             this.toolStripMenuItem5,
             this.deleteToolStripMenuItem,
             this.repeatToolStripMenuItem,
@@ -860,11 +868,38 @@ namespace XmlNotepad
             this.copyToolStripMenuItem.Name = "copyToolStripMenuItem";
             this.copyToolStripMenuItem.Click += new System.EventHandler(this.copyToolStripMenuItem_Click);
             // 
+            // copyXPathToolStripMenuItem
+            // 
+            this.copyXPathToolStripMenuItem.Name = "copyXPathToolStripMenuItem";
+            resources.ApplyResources(this.copyXPathToolStripMenuItem, "copyXPathToolStripMenuItem");
+            this.copyXPathToolStripMenuItem.Click += new System.EventHandler(this.copyXPathToolStripMenuItem_Click);
+            // 
+            // toolStripMenuItem14
+            // 
+            this.toolStripMenuItem14.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.pasteToolStripMenuItem,
+            this.pasteBeforeToolStripMenuItem,
+            this.pasteAfterToolStripMenuItem});
+            this.toolStripMenuItem14.Name = "toolStripMenuItem14";
+            resources.ApplyResources(this.toolStripMenuItem14, "toolStripMenuItem14");
+            // 
             // pasteToolStripMenuItem
             // 
             resources.ApplyResources(this.pasteToolStripMenuItem, "pasteToolStripMenuItem");
             this.pasteToolStripMenuItem.Name = "pasteToolStripMenuItem";
             this.pasteToolStripMenuItem.Click += new System.EventHandler(this.pasteToolStripMenuItem_Click);
+            // 
+            // pasteBeforeToolStripMenuItem
+            // 
+            resources.ApplyResources(this.pasteBeforeToolStripMenuItem, "pasteBeforeToolStripMenuItem");
+            this.pasteBeforeToolStripMenuItem.Name = "pasteBeforeToolStripMenuItem";
+            this.pasteBeforeToolStripMenuItem.Click += new System.EventHandler(this.pasteBeforeToolStripMenuItem_Click);
+            // 
+            // pasteAfterToolStripMenuItem
+            // 
+            resources.ApplyResources(this.pasteAfterToolStripMenuItem, "pasteAfterToolStripMenuItem");
+            this.pasteAfterToolStripMenuItem.Name = "pasteAfterToolStripMenuItem";
+            this.pasteAfterToolStripMenuItem.Click += new System.EventHandler(this.pasteAfterToolStripMenuItem_Click);
             // 
             // toolStripMenuItem5
             // 
@@ -1529,12 +1564,12 @@ namespace XmlNotepad
             // tabPageHtmlView
             // 
             resources.ApplyResources(this.tabPageHtmlView, "tabPageHtmlView");
-            this.tabPageHtmlView.Controls.Add(this.xsltViewer);
             this.tabPageHtmlView.Name = "tabPageHtmlView";
             this.helpProvider1.SetShowHelp(this.tabPageHtmlView, ((bool)(resources.GetObject("tabPageHtmlView.ShowHelp"))));
             // 
             // xsltViewer
             // 
+            this.tabPageHtmlView.Controls.Add(this.xsltViewer);
             resources.ApplyResources(this.xsltViewer, "xsltViewer");
             this.xsltViewer.Name = "xsltViewer";
             this.helpProvider1.SetShowHelp(this.xsltViewer, ((bool)(resources.GetObject("xsltViewer.ShowHelp"))));
@@ -1592,18 +1627,6 @@ namespace XmlNotepad
             this.toolStripStatusLabel1.Name = "toolStripStatusLabel1";
             resources.ApplyResources(this.toolStripStatusLabel1, "toolStripStatusLabel1");
             // 
-            // copyXPathToolStripMenuItem
-            // 
-            this.copyXPathToolStripMenuItem.Name = "copyXPathToolStripMenuItem";
-            resources.ApplyResources(this.copyXPathToolStripMenuItem, "copyXPathToolStripMenuItem");
-            this.copyXPathToolStripMenuItem.Click += new System.EventHandler(this.copyXPathToolStripMenuItem_Click);
-            // 
-            // ctxMenuItemCopyXPath
-            // 
-            this.ctxMenuItemCopyXPath.Name = "ctxMenuItemCopyXPath";
-            resources.ApplyResources(this.ctxMenuItemCopyXPath, "ctxMenuItemCopyXPath");
-            this.ctxMenuItemCopyXPath.Click += new System.EventHandler(this.ctxMenuItemCopyXPath_Click);
-            // 
             // FormMain
             // 
             resources.ApplyResources(this, "$this");
@@ -1640,5 +1663,9 @@ namespace XmlNotepad
         private ToolStripMenuItem openXmlDiffStylesToolStripMenuItem;
         private ToolStripMenuItem copyXPathToolStripMenuItem;
         private ToolStripMenuItem ctxMenuItemCopyXPath;
+        private ToolStripMenuItem toolStripMenuItem14;
+        private ToolStripMenuItem pasteToolStripMenuItem;
+        private ToolStripMenuItem pasteBeforeToolStripMenuItem;
+        private ToolStripMenuItem pasteAfterToolStripMenuItem;
     }
 }

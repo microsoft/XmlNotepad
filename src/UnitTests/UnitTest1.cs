@@ -876,11 +876,19 @@ namespace UnitTests
             CheckOuterXml("<!--last comment-->");
             w.SendKeystrokes("^x");
             CheckClipboard("<!--last comment-->");
-            Undo();
-            Clipboard.SetText("<!--last comment-->");
-            w.SendKeystrokes("^v");
-            CheckOuterXml("<!--last comment-->");
-            Undo();
+            Sleep(200);
+            w.SendKeystrokes("{LEFT}{LEFT}"); // go back up to Employee
+            w.SendKeystrokes("^v"); // makes it a child of Employee.
+            w.SendKeystrokes("{LEFT}"); // go back up to Employee
+            
+            Clipboard.SetText("<!--previous comment-->");
+            w.SendKeystrokes("^+v"); // paste before
+            CheckOuterXml("<!--previous comment-->");
+            w.SendKeystrokes("{DOWN}"); // go back up to Employee
+
+            Clipboard.SetText("<!--after comment-->");
+            w.SendKeystrokes("^%v"); // paste after
+            CheckOuterXml("<!--after comment-->");            
 
             this.NodeTextView.SetFocus();
             Sleep(1000);
@@ -2158,6 +2166,7 @@ Prefix 'user' is not defined. ");
 
             // test edit of node value using AccessibilityObject
             string office = "35/1682";
+            
             node.Value = office;
 
             // for some odd reason the paste expands the element.

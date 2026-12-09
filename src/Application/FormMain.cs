@@ -90,6 +90,19 @@ namespace XmlNotepad
             //
             InitializeComponent();
 
+            if (this.xsltViewer != null)
+            {
+                // This has to be outside of the InitializeComponent() method because the WinForms designer will barf if it sees a custom control in the designer code.
+                this.components = new System.ComponentModel.Container();
+                System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormMain));
+                this.tabPageHtmlView.Controls.Add(this.xsltViewer);
+                resources.ApplyResources(this.xsltViewer, "xsltViewer");
+                this.xsltViewer.Name = "xsltViewer";
+                this.xsltViewer.AccessibleName = "xsltViewer";
+                // BUGBUG?
+                this.helpProvider1.SetShowHelp(this.xsltViewer, ((bool)(resources.GetObject("xsltViewer.ShowHelp"))));
+            }
+
 #if DEBUG
             AddHiddenMenuItems();
 #endif
@@ -2220,6 +2233,22 @@ namespace XmlNotepad
             SelectTreeView();
         }
 
+        private void pasteBeforeToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (this.xmlTreeView1.Commit())
+                this.xmlTreeView1.Paste(InsertPosition.Before);
+            UpdateMenuState();
+            SelectTreeView();
+        }
+
+        private void pasteAfterToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (this.xmlTreeView1.Commit())
+                this.xmlTreeView1.Paste(InsertPosition.After);
+            UpdateMenuState();
+            SelectTreeView();
+        }
+
         private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
         {
             DeleteSelectedNode();
@@ -2947,11 +2976,11 @@ namespace XmlNotepad
             using (TextWriter cmdFile = new StreamWriter(tempFile, false, Encoding.Default))
             {
                 cmdFile.WriteLine("@echo off");
-                cmdFile.WriteLine("echo XML stats for: " + this._model.FileName);
+                cmdFile.WriteLine("echo XML stats for: \"{0}\"", this._model.FileName);
                 cmdFile.WriteLine("echo ---------------" + new string('-', this._model.FileName.Length));
                 cmdFile.WriteLine("xmlstats -f \"{0}\"", fileNameFile);
                 cmdFile.WriteLine("echo ---------------" + new string('-', this._model.FileName.Length));
-                cmdFile.WriteLine("echo You can explore other options using : xmlstats -? " + this._model.FileName);
+                cmdFile.WriteLine("echo You can explore other options using : xmlstats -? ");
             }
 
             string cmd = Path.Combine(Environment.GetEnvironmentVariable("WINDIR"), "System32", "cmd.exe");

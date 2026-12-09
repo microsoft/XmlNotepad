@@ -16,13 +16,19 @@ namespace XmlNotepad
         private bool _userSpecifiedOutput;
         private RecentFiles _xsltFiles;
         private RecentFilesComboBox _recentFilesCombo;
-        private DelayedActions delayedActions = new DelayedActions();
+        private DelayedActions delayedActions;
 
         public XsltViewer()
         {
             this.SetStyle(ControlStyles.ResizeRedraw, true);
             this.SetStyle(ControlStyles.OptimizedDoubleBuffer, true);
             this.SetStyle(ControlStyles.AllPaintingInWmPaint, true);
+
+            bool isDesignMode = LicenseManager.UsageMode == LicenseUsageMode.Designtime;
+            if (!isDesignMode)
+            {
+                this.delayedActions = new DelayedActions();
+            }
 
             InitializeComponent();
 

@@ -2,13 +2,12 @@
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
-using System.Drawing;
 using System.IO;
 using System.Runtime.InteropServices;
-using System.Runtime.Remoting.Contexts;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml;
+
 
 namespace XmlNotepad
 {
@@ -50,8 +49,12 @@ namespace XmlNotepad
         public XsltControl()
         {
             InitializeComponent();
-            _resolver = new XmlResourceResolver();
-            _delayedActions = new DelayedActions();
+            _resolver = new XmlResourceResolver(); 
+            bool isDesignMode = LicenseManager.UsageMode == LicenseUsageMode.Designtime;
+            if (!isDesignMode)
+            {
+                _delayedActions = new DelayedActions();
+            }
         }
 
         /// <summary>
