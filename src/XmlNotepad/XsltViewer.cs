@@ -16,7 +16,7 @@ namespace XmlNotepad
         private bool _userSpecifiedOutput;
         private RecentFiles _xsltFiles;
         private RecentFilesComboBox _recentFilesCombo;
-        private DelayedActions delayedActions;
+        private readonly DelayedActions delayedActions;
 
         public XsltViewer()
         {

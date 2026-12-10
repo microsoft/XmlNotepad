@@ -3006,7 +3006,7 @@ namespace XmlNotepad
             string tempDir = GetApplicationTempPath();
 
             var tempFile = Path.Combine(tempDir, "stats.xml");
-            using (TextWriter tempStream = new StreamWriter(tempFile, false, Encoding.Default))
+            using (TextWriter tempStream = new StreamWriter(tempFile, false, Encoding.UTF8))
             {
                 //stats.ProcessFiles(new string[] { fname }, true, tempStream, "\n");
                 var args = new object[] { new string[] { fname }, true, tempStream, "\n" };
