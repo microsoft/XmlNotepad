@@ -448,7 +448,7 @@ namespace Microsoft.Xml
 
     internal class NodeStats
     {
-        public string Name;
+        public readonly string Name;
         public long Count;
         public long Chars;
         public Dictionary<string, NodeStats> Attrs;
@@ -476,7 +476,7 @@ namespace Microsoft.Xml
             }
             else if (b == null)
             {
-                return (a == null) ? 0 : 1;
+                return 1;
             }
             else
             {
@@ -489,10 +489,10 @@ namespace Microsoft.Xml
 
     internal class XmlStatsWriter : IDisposable
     {
-        private bool _xmlFormat;
-        private TextWriter _writer;
-        private XmlWriter _xmlWriter;
-        private string _newLine = "\n";
+        private readonly bool _xmlFormat;
+        private readonly TextWriter _writer;
+        private readonly XmlWriter _xmlWriter;
+        private readonly string _newLine = "\n";
 
         public XmlStatsWriter(bool xmlFormat, TextWriter writer, string newLine)
         {
@@ -547,7 +547,7 @@ namespace Microsoft.Xml
             }
             else
             {
-                this._writer.Write("*** XmlStats " + typeof(XmlStats).Assembly.GetName().Version.ToString() + " by Chris Lovett and Andreas Lang");
+                this._writer.Write("*** XmlStats " + typeof(XmlStats).Assembly.GetName().Version + " by Chris Lovett and Andreas Lang");
                 this._writer.Write(this._newLine);
             }
         }
@@ -579,7 +579,7 @@ namespace Microsoft.Xml
             else
             {
                 this._writer.Write(this._newLine);
-                this._writer.Write("Processed {0} files in {1}", files.Length.ToString(), FormatMilliseconds(milliseconds));
+                this._writer.Write("Processed {0} files in {1}", files.Length, FormatMilliseconds(milliseconds));
                 this._writer.Write(this._newLine);
                 this._writer.Write("Summary:");
                 this._writer.Write(this._newLine);
@@ -604,7 +604,7 @@ namespace Microsoft.Xml
             }
             else
             {
-                this._writer.Write(String.Format("*** {0} processed in {1} ms", path, FormatMilliseconds(milliseconds)));
+                this._writer.Write(String.Format("*** {0} processed in {1}", path, FormatMilliseconds(milliseconds)));
                 this._writer.Write(this._newLine);
                 this._writer.Write(this._newLine);
                 this.ReportStats(stats);
