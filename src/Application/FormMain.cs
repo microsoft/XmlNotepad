@@ -91,19 +91,6 @@ namespace XmlNotepad
             //
             InitializeComponent();
 
-            if (this.xsltViewer != null)
-            {
-                // This has to be outside of the InitializeComponent() method because the WinForms designer will barf if it sees a custom control in the designer code.
-                this.components = new System.ComponentModel.Container();
-                System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormMain));
-                this.tabPageHtmlView.Controls.Add(this.xsltViewer);
-                resources.ApplyResources(this.xsltViewer, "xsltViewer");
-                this.xsltViewer.Name = "xsltViewer";
-                this.xsltViewer.AccessibleName = "xsltViewer";
-                // BUGBUG?
-                this.helpProvider1.SetShowHelp(this.xsltViewer, ((bool)(resources.GetObject("xsltViewer.ShowHelp"))));
-            }
-
 #if DEBUG
             AddHiddenMenuItems();
 #endif
