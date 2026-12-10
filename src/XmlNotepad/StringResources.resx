@@ -1045,4 +1045,10 @@ Error: {0}</value>
   <data name="NoStats" xml:space="preserve">
     <value>No Stats</value>
   </data>
+	<data name="XmlStatsNotFound" xml:space="preserve">
+    <value>XmlStats.exe not found</value>
+  </data>
+	<data name="XmlStatsErrorCaption" xml:space="preserve">
+    <value>XmlStats Error</value>
+  </data>
 </root>

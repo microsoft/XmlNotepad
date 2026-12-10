@@ -2135,6 +2135,24 @@ namespace XmlNotepad {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to XmlStats Error.
+        /// </summary>
+        public static string XmlStatsErrorCaption {
+            get {
+                return ResourceManager.GetString("XmlStatsErrorCaption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to XmlStats.exe not found.
+        /// </summary>
+        public static string XmlStatsNotFound {
+            get {
+                return ResourceManager.GetString("XmlStatsNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to XSLT files (*.xslt;*.xsl)|*.xslt;*.xsl|All files (*.*)|*.*.
         /// </summary>
         public static string XSLFileFilter {

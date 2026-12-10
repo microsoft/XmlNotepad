@@ -2961,7 +2961,14 @@ namespace XmlNotepad
                 return;
             }
 
-            this.ShowXmlStats();
+            try
+            {
+                this.ShowXmlStats();
+            } 
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, ex.Message, SR.XmlStatsErrorCaption, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
 
             this._analytics.RecordStatistics();
         }
@@ -2971,22 +2978,39 @@ namespace XmlNotepad
             this.xmlTreeView1.Commit();
             this.SaveIfDirty(false);
 
+            var path = System.IO.Path.GetDirectoryName(Application.ExecutablePath);
+            var exePath = Path.Combine(path, "Tools", "XmlStats.exe");
+            if (!File.Exists(exePath))
+            {
+                MessageBox.Show(this, SR.XmlStatsNotFound, SR.XmlStatsErrorCaption, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            var assembly = System.Reflection.Assembly.LoadFile(exePath);
+            var xmlStatsType = assembly.GetType("Microsoft.Xml.XmlStats", true);
+
             string fname = this._model.FileName;
-            var stats = new XmlStats();
-            stats.ParseCommandLine(new string[] { "-xml", fname });
+            var stats = Activator.CreateInstance(xmlStatsType);
+
+            var parseMethod = xmlStatsType.GetMethod("ParseCommandLine", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
+            var processMethod = xmlStatsType.GetMethod("ProcessFiles", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
+
+            //stats.ParseCommandLine(new string[] { "-xml", fname });
+            parseMethod.Invoke(stats, new object[] { new string[] { "-xml", fname } });
 
             string appDir = Path.GetDirectoryName(typeof(XmlNotepad.FormMain).Assembly.Location);
-            string xsltFile = Path.Combine(appDir, "XmlStats.xslt");
+            string xsltFile = Path.Combine(appDir, "Tools", "XmlStats.xslt");
             string xslt = File.ReadAllText(xsltFile);
             xslt = this._settings.InsertDefaultStyles(xslt);
 
-            string exePath = stats.GetType().Assembly.Location;
             string tempDir = GetApplicationTempPath();
 
             var tempFile = Path.Combine(tempDir, "stats.xml");
             using (TextWriter tempStream = new StreamWriter(tempFile, false, Encoding.Default))
             {
-                stats.ProcessFiles(new string[] { fname }, true, tempStream, "\n");
+                //stats.ProcessFiles(new string[] { fname }, true, tempStream, "\n");
+                var args = new object[] { new string[] { fname }, true, tempStream, "\n" };
+                processMethod.Invoke(stats, args);
             }
 
             var tempXsltFile = Path.Combine(tempDir, "XmlStats.xslt");
