@@ -36,12 +36,6 @@
       <Component Id="XmlNotepad.Model.dll" Guid="b3f2fe58-5137-4646-bd24-191e2e73f5d3">
         <File Id="XmlNotepad.Model.dll" KeyPath="yes" Checksum="yes" />
       </Component>
-      <Component Id="XmlStats.exe" Guid="E5393DC3-7D60-48E8-B3DA-90B6A541EB5B">
-        <File Id="XmlStats.exe" KeyPath="yes" Checksum="yes" />
-      </Component>
-      <Component Id="XmlStats.xslt" Guid="2C153E4D-4F8A-49BF-9AEB-92E4C987CC3E">
-        <File Id="XmlStats.xslt" KeyPath="yes" Checksum="yes" />
-      </Component>
       <Component Id="Microsoft.mshtml.dll" Guid="60F2839E-6DC2-4A7E-9B00-AC277FF03E80">
         <File Id="Microsoft.mshtml.dll" KeyPath="yes" Checksum="yes" />
       </Component>
@@ -74,6 +68,15 @@
       </Component>
       <Directory Id="runtimes" Name="runtimes" />
       <Directory Id="Resources" Name="Resources" />
+      <Directory Id="Tools" Name="Tools" />
+    </DirectoryRef>
+    <DirectoryRef Id="Tools" FileSource="$(var.Application.TargetDir)\Tools">
+      <Component Id="XmlStats.exe" Guid="E5393DC3-7D60-48E8-B3DA-90B6A541EB5B">
+        <File Id="XmlStats.exe" KeyPath="yes" Checksum="yes" />
+      </Component>
+      <Component Id="XmlStats.xslt" Guid="2C153E4D-4F8A-49BF-9AEB-92E4C987CC3E">
+        <File Id="XmlStats.xslt" KeyPath="yes" Checksum="yes" />
+      </Component>
     </DirectoryRef>
     <DirectoryRef Id="Resources" FileSource="$(var.Application.TargetDir)\Resources">
       <Component Id="XmlNotepad.template.settings" Guid="ea05b2b8-9442-4dfd-a98e-dd80dfe3b449">
