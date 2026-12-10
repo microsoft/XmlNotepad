@@ -2,7 +2,7 @@
 SETLOCAL EnableDelayedExpansion
 cd %~dp0
 SET ROOT=%~dp0
-set WINGET_SRC=%ROOT%..\winget-pkgs
+set WINGET_SRC=%ROOT%..\..\lovettchris\winget-pkgs
 for /f "usebackq" %%i in (`%ROOT%\tools\xsl -e -s %ROOT%\src\Version\version.xsl %ROOT%\src\Version\version.props`) do (
     set VERSION=%%i
 )
@@ -61,9 +61,6 @@ msbuild /target:build XmlNotepadSetup.wixproj /p:Configuration=Release /p:OutDir
 if ERRORLEVEL 1 goto :err_setup
 if not EXIST bin\Release\XmlNotepadSetup.msi goto :nomsi
 popd
-
-echo "Did the src\XmlNotepadSetup\bin\Release\XmlNotepadSetup.msi get built?"
-pause
 
 :bundle
 echo Building XmlNotepadPackage and Bundle...
