@@ -1441,7 +1441,7 @@ namespace XmlNotepad
                 {
                     // dragging from another app, so we have to import the node at this point.
                     XmlTreeNode target = (XmlTreeNode)this._myTreeView.FindNodeAt(e.X, e.Y);
-                    this._dragged = data.GetTreeNode(this.Model.Document, target, this);
+                    this._dragged = data.GetTreeNode(this.Model.Document, target, InsertPosition.Child, this);
                 }
                 this._feedback.Item = this._dragged;
                 this._feedback.TreeView = this._myTreeView;

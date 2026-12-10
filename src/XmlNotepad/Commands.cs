@@ -2021,7 +2021,7 @@ namespace XmlNotepad
             return null;
         }
 
-        public XmlTreeNode GetTreeNode(XmlDocument owner, XmlTreeNode target, XmlTreeView view)
+        public XmlTreeNode GetTreeNode(XmlDocument owner, XmlTreeNode target, InsertPosition position, XmlTreeView view)
         {
             view.BeginUpdate();
             XmlTreeNode node = null;
@@ -2068,6 +2068,11 @@ namespace XmlNotepad
 
                 XmlNode xn = null;
                 XmlNode context = (target != null) ? target.Node : owner;
+                if (position != InsertPosition.Child)
+                {
+                    // then the real context is the parent
+                    context = context.ParentNode;
+                }
 
                 if (this._nodeType == (int)XmlNodeType.Attribute)
                 {
@@ -2344,11 +2349,15 @@ namespace XmlNotepad
             {
                 position = InsertPosition.After;
             }
+            if (this.target == null)
+            {
+                position = InsertPosition.Child;
+            }
             this.position = position;
             this.view = view;
             if (td != null)
             {
-                this.source = td.GetTreeNode(this.doc, this.target, this.view);
+                this.source = td.GetTreeNode(this.doc, this.target, position, this.view);
             }
         }
 
