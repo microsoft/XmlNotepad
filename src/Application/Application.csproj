@@ -251,9 +251,6 @@
       <SubType>Designer</SubType>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <EmbeddedResource Include="..\XmlStats\bin\Debug\XmlStats.exe">
-      <Link>Resources\XmlStats.exe</Link>
-    </EmbeddedResource>
     <Content Include="Resources\XmlNotepad.template.settings">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <Generator>SettingsSingleFileGenerator</Generator>
