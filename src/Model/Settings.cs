@@ -1018,6 +1018,35 @@ namespace XmlNotepad
 
             this._isDirty = false;
         }
+
+        public string InsertDefaultStyles(string html)
+        {
+            var font = (string)this["FontFamily"];
+            var fontSize = (double)this["FontSize"];
+            html = html.Replace("$FONT_FAMILY", font != null ? font : "Consolas, Courier New");
+            html = html.Replace("$FONT_SIZE", font != null ? fontSize + "pt" : "10pt");
+
+            var theme = (ColorTheme)this["Theme"];
+            var colors = (ThemeColors)this[theme == ColorTheme.Light ? "LightColors" : "DarkColors"];
+            html = html.Replace("$BACKGROUND_COLOR", GetHexColor(colors.Background));
+            html = html.Replace("$CONTAINER_BACKGROUND_COLOR", GetHexColor(colors.ContainerBackground));
+            html = html.Replace("$ATTRIBUTE_NAME_COLOR", GetHexColor(colors.Attribute));
+            html = html.Replace("$ATTRIBUTE_VALUE_COLOR", GetHexColor(colors.Text));
+            html = html.Replace("$PI_COLOR", GetHexColor(colors.PI));
+            html = html.Replace("$TEXT_COLOR", GetHexColor(colors.Text));
+            html = html.Replace("$COMMENT_COLOR", GetHexColor(colors.Comment));
+            html = html.Replace("$ELEMENT_COLOR", GetHexColor(colors.Element));
+            html = html.Replace("$MARKUP_COLOR", GetHexColor(colors.Markup));
+            html = html.Replace("$SIDENOTE_COLOR", GetHexColor(colors.EditorBackground));
+            return html;
+        }
+
+        string GetHexColor(Color c)
+        {
+            // return "#RRGGBB" format for HTML.
+            return "#" + c.R.ToString("X2") + c.G.ToString("X2") + c.B.ToString("X2");
+        }
+
     }
 
     /// <summary>

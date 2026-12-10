@@ -141,10 +141,6 @@ namespace XmlNotepad {
 
         }
 
-        void DefaultButton_Click(object sender, System.EventArgs e) {
-            this.SourceFileName.Text=this._model.XsltFileName;
-        }
-
         #endregion
 
         private System.Windows.Forms.Panel panel1;

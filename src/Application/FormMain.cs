@@ -4,6 +4,7 @@ using Microsoft.Xml;
 using Newtonsoft.Json;
 using Sgml;
 using System;
+using System.CodeDom.Compiler;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -869,6 +870,12 @@ namespace XmlNotepad
             {
                 this.helpProvider1.HelpNamespace = this._helpService.XsltHelp;
                 this.CheckWebViewVersion();
+                if (this.xsltViewer.Model != this._model)
+                {
+                    // then this was showing XmlStats, reset it back to show proper XSLT transform.
+                    this.xsltViewer.ClearXsltSource();
+                    this.xsltViewer.OnModelChanged(this._model);
+                }
                 this.xsltViewer.Visible = true;
                 this.DisplayXsltResults();
             }
@@ -1652,6 +1659,7 @@ namespace XmlNotepad
                 case ModelChangeType.Reloaded:
                     this._undoManager.Clear();
                     this._taskList.Clear();
+                    this.xsltViewer.OnModelChanged(this._model);
                     break;
                 case ModelChangeType.Saved:
                     break;
@@ -1809,6 +1817,21 @@ namespace XmlNotepad
             else
             {
                 ThemeAllControls(this, true);
+            }
+
+            // Update XSLT html output that is dependent on the current theme.
+            if (this.xsltViewer.Visible)
+            {
+                // if we are showing default stylesheet or xmlstats then we need to retheme them.
+                if (string.IsNullOrEmpty(this.xsltViewer.Model.XsltFileName))
+                {
+                    this.xsltViewer.OnModelChanged(this._model);
+                } 
+                else if (this.xsltViewer.Model != this.Model)
+                {
+                    // then this is an XmlStats model.
+                    this.ShowXmlStats();
+                }
             }
         }
 
@@ -2950,47 +2973,44 @@ namespace XmlNotepad
                 MessageBox.Show(this, message, caption, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+
+            this.ShowXmlStats();
+
+            this._analytics.RecordStatistics();
+        }
+
+        private void ShowXmlStats()
+        { 
             this.xmlTreeView1.Commit();
             this.SaveIfDirty(false);
 
-            var path = GetWritableApplicationPath();
+            string fname = this._model.FileName;
+            var stats = new XmlStats();
+            stats.ParseCommandLine(new string[] { "-xml", fname });
 
-            string exePath = Path.Combine(path, "XmlStats.exe");
+            string appDir = Path.GetDirectoryName(typeof(XmlNotepad.FormMain).Assembly.Location);
+            string xsltFile = Path.Combine(appDir, "XmlStats.xslt");
+            string xslt = File.ReadAllText(xsltFile);
+            xslt = this._settings.InsertDefaultStyles(xslt);
 
-            if (!ExtractEmbeddedResourceAsFile("XmlNotepad.Resources.XmlStats.exe", exePath))
+            string exePath = stats.GetType().Assembly.Location;
+            string tempDir = GetApplicationTempPath();
+
+            var tempFile = Path.Combine(tempDir, "stats.xml");
+            using (TextWriter tempStream = new StreamWriter(tempFile, false, Encoding.Default))
             {
-                return;
+                stats.ProcessFiles(new string[] { fname }, true, tempStream, "\n");
             }
 
-            string fileNameFile = Path.Combine(path, "names.txt");
+            var tempXsltFile = Path.Combine(tempDir, "XmlStats.xslt");
+            File.WriteAllText(tempXsltFile, xslt);
 
-            // need proper utf-8 encoding of the file name which can't be done with "cmd /k" command line.
-            using (TextWriter cmdFile = new StreamWriter(fileNameFile, false, Encoding.UTF8))
-            {
-                cmdFile.WriteLine(this._model.FileName);
-            }
-
-            // now we can use "xmlstats -f names.txt" to generate the stats in a console window, this
-            // way the user learns they can use xmlstats from the command line.
-            string tempFile = Path.Combine(path, "stats.cmd");
-            using (TextWriter cmdFile = new StreamWriter(tempFile, false, Encoding.Default))
-            {
-                cmdFile.WriteLine("@echo off");
-                cmdFile.WriteLine("echo XML stats for: \"{0}\"", this._model.FileName);
-                cmdFile.WriteLine("echo ---------------" + new string('-', this._model.FileName.Length));
-                cmdFile.WriteLine("xmlstats -f \"{0}\"", fileNameFile);
-                cmdFile.WriteLine("echo ---------------" + new string('-', this._model.FileName.Length));
-                cmdFile.WriteLine("echo You can explore other options using : xmlstats -? ");
-            }
-
-            string cmd = Path.Combine(Environment.GetEnvironmentVariable("WINDIR"), "System32", "cmd.exe");
-
-            ProcessStartInfo pi = new ProcessStartInfo(cmd, string.Format("/K \"{0}\"", tempFile));
-            pi.UseShellExecute = true;
-            pi.WorkingDirectory = path;
-            Process.Start(pi);
-
-            this._analytics.RecordStatistics();
+            XmlCache temp = new XmlCache(this, this._schemaCache, this._delayedActions);
+            temp.Load(tempFile);
+            temp.XsltFileName = tempXsltFile;
+            this.tabControlViews.SelectedTab = this.tabPageHtmlView;
+            this.xsltViewer.OnModelChanged(temp);
+            this.xsltViewer.DisplayXsltResults();
         }
 
         private string GetWritableApplicationPath()
@@ -3000,15 +3020,19 @@ namespace XmlNotepad
             {
                 System.IO.File.WriteAllText(System.IO.Path.Combine(path, "names.txt"), "test");
                 return path;
-            } 
+            }
             catch (Exception)
             {
                 // nope! 
             }
+            return GetApplicationTempPath();
+        }
 
+        private string GetApplicationTempPath()
+        { 
             // Ok, try the %USERPROFILE%\AppData\Local\Programs.
             var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            path = Path.Combine(local, "Programs");
+            var path = Path.Combine(local, "Programs");
             try
             {
                 if (!System.IO.Directory.Exists(path))

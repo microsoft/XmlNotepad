@@ -194,24 +194,23 @@ namespace XmlNotepad
         {
             this._site = site;
             this.xsltControl.SetSite(site);
-            IServiceProvider sp = (IServiceProvider)site;
-            this._model = (XmlCache)site.GetService(typeof(XmlCache));
-            this._model.ModelChanged -= new EventHandler<ModelChangedEventArgs>(OnModelChanged);
-            this._model.ModelChanged += new EventHandler<ModelChangedEventArgs>(OnModelChanged);
         }
 
-        void OnModelChanged(object sender, ModelChangedEventArgs e)
+        public XmlCache Model => this._model;
+
+        public void ClearXsltSource()
         {
-            OnModelChanged(e);
+            this.SourceFileName.Text = "";
         }
 
-        void OnModelChanged(ModelChangedEventArgs e)
+        public void OnModelChanged(XmlCache doc)
         {
             try
             {
-                if (!string.IsNullOrEmpty(_model.FileName))
+                this._model = doc;
+                if (!string.IsNullOrEmpty(doc.FileName))
                 {
-                    var uri = new Uri(_model.FileName);
+                    var uri = new Uri(doc.FileName);
                     if (uri != this.xsltControl.BaseUri)
                     {
                         this.xsltControl.BaseUri = uri;
@@ -220,11 +219,11 @@ namespace XmlNotepad
                         _userSpecifiedOutput = false;
                     }
                 }
-                if (!string.IsNullOrEmpty(_model.XsltFileName))
+                if (!string.IsNullOrEmpty(doc.XsltFileName))
                 {
-                    this.SourceFileName.Text = _model.XsltFileName;
+                    this.SourceFileName.Text = doc.XsltFileName;
                 }
-                if (e.ModelChangeType == ModelChangeType.Reloaded && this.Visible)
+                if (this.Visible)
                 {
                     this.delayedActions.StartDelayedAction("UpdateXslt", DisplayXsltResults, TimeSpan.FromSeconds(0.5));
                 }
