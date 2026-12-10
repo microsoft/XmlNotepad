@@ -315,7 +315,7 @@ namespace XmlNotepad
                 }
 
                 var settings = XmlHelpers.CreateXmlSettings(this._context.resolver);
-                var xmlReader = XmlIncludeReader.CreateIncludeReader(context, settings, _context.baseUri.AbsoluteUri);
+                var xmlReader = XmlIncludeReader.CreateIncludeReader(context, settings, _context.baseUri.AbsoluteUri, true);
                 this._context.reader = xmlReader;
                 if (string.IsNullOrEmpty(outpath))
                 {
@@ -604,22 +604,7 @@ namespace XmlNotepad
 
         string GetDefaultStyles(string html)
         {
-            var font = (string)this._settings["FontFamily"];
-            var fontSize = (double)this._settings["FontSize"];
-            html = html.Replace("$FONT_FAMILY", font != null ? font : "Consolas, Courier New");
-            html = html.Replace("$FONT_SIZE", font != null ? fontSize + "pt" : "10pt");
-
-            var theme = (ColorTheme)_settings["Theme"];
-            var colors = (ThemeColors)_settings[theme == ColorTheme.Light ? "LightColors" : "DarkColors"];
-            html = html.Replace("$BACKGROUND_COLOR", GetHexColor(colors.ContainerBackground));
-            html = html.Replace("$ATTRIBUTE_NAME_COLOR", GetHexColor(colors.Attribute));
-            html = html.Replace("$ATTRIBUTE_VALUE_COLOR", GetHexColor(colors.Text));
-            html = html.Replace("$PI_COLOR", GetHexColor(colors.PI));
-            html = html.Replace("$TEXT_COLOR", GetHexColor(colors.Text));
-            html = html.Replace("$COMMENT_COLOR", GetHexColor(colors.Comment));
-            html = html.Replace("$ELEMENT_COLOR", GetHexColor(colors.Element));
-            html = html.Replace("$MARKUP_COLOR", GetHexColor(colors.Markup));
-            html = html.Replace("$SIDENOTE_COLOR", GetHexColor(colors.EditorBackground));
+            html = this._settings.InsertDefaultStyles(html);
             html = html.Replace("$OUTPUT_TIP_DISPLAY", this._context.hasDefaultXsltOutput ? "none" : "block");
             return html;
         }

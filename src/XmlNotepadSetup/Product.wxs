@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi" xmlns:netfx="http://schemas.microsoft.com/wix/NetFxExtension">
-  <Product Id="*" Name="XmlNotepad" Language="1033" Version="2.9.0.25" Manufacturer="Lovett Software" UpgradeCode="14C1B5E8-3198-4AF2-B4BC-351017A109D3">
+  <Product Id="*" Name="XmlNotepad" Language="1033" Version="2.9.0.26" Manufacturer="Lovett Software" UpgradeCode="14C1B5E8-3198-4AF2-B4BC-351017A109D3">
     <Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" />
     <MajorUpgrade Schedule="afterInstallFinalize" DowngradeErrorMessage="A newer version of [ProductName] is already installed." AllowSameVersionUpgrades="yes" />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
@@ -35,6 +35,12 @@
       </Component>
       <Component Id="XmlNotepad.Model.dll" Guid="b3f2fe58-5137-4646-bd24-191e2e73f5d3">
         <File Id="XmlNotepad.Model.dll" KeyPath="yes" Checksum="yes" />
+      </Component>
+      <Component Id="XmlStats.exe" Guid="E5393DC3-7D60-48E8-B3DA-90B6A541EB5B">
+        <File Id="XmlStats.exe" KeyPath="yes" Checksum="yes" />
+      </Component>
+      <Component Id="XmlStats.xslt" Guid="2C153E4D-4F8A-49BF-9AEB-92E4C987CC3E">
+        <File Id="XmlStats.xslt" KeyPath="yes" Checksum="yes" />
       </Component>
       <Component Id="Microsoft.mshtml.dll" Guid="60F2839E-6DC2-4A7E-9B00-AC277FF03E80">
         <File Id="Microsoft.mshtml.dll" KeyPath="yes" Checksum="yes" />
@@ -172,6 +178,8 @@
       <ComponentRef Id="willy.xsl" />
       <ComponentRef Id="Employee.htm" />
       <ComponentRef Id="ApplicationShortcut" />
+      <ComponentRef Id="XmlStats.exe" />
+      <ComponentRef Id="XmlStats.xslt" />
     </Feature>
     <WixVariable Id="WixUILicenseRtf" Value="$(var.Application.TargetDir)\license.rtf" />
     <!-- Step 2: Add UI to your installer / Step 4: Trigger the custom action -->

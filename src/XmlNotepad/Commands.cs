@@ -2021,7 +2021,7 @@ namespace XmlNotepad
             return null;
         }
 
-        public XmlTreeNode GetTreeNode(XmlDocument owner, XmlTreeNode target, XmlTreeView view)
+        public XmlTreeNode GetTreeNode(XmlDocument owner, XmlTreeNode target, InsertPosition position, XmlTreeView view)
         {
             view.BeginUpdate();
             XmlTreeNode node = null;
@@ -2068,6 +2068,11 @@ namespace XmlNotepad
 
                 XmlNode xn = null;
                 XmlNode context = (target != null) ? target.Node : owner;
+                if (position != InsertPosition.Child)
+                {
+                    // then the real context is the parent
+                    context = context.ParentNode;
+                }
 
                 if (this._nodeType == (int)XmlNodeType.Attribute)
                 {
@@ -2339,16 +2344,20 @@ namespace XmlNotepad
             {
                 this.target = (XmlTreeNode)view.TreeView.Nodes[0];
             }
-            if (this.target != null && this.target.NodeType != XmlNodeType.Element &&
+            if (position == InsertPosition.Child && this.target != null && this.target.NodeType != XmlNodeType.Element &&
                 this.target.NodeType != XmlNodeType.Document)
             {
                 position = InsertPosition.After;
+            }
+            if (this.target == null)
+            {
+                position = InsertPosition.Child;
             }
             this.position = position;
             this.view = view;
             if (td != null)
             {
-                this.source = td.GetTreeNode(this.doc, this.target, this.view);
+                this.source = td.GetTreeNode(this.doc, this.target, position, this.view);
             }
         }
 
@@ -2365,14 +2374,13 @@ namespace XmlNotepad
 
         public override void Do()
         {
-
             if (td != null)
             {
                 InsertNode icmd = new InsertNode(this.view);
                 icmd.Initialize(source, this.target, position);
                 this.cmd = icmd;
                 this.cmd.Do();
-                if (this.source.Children.Count > 1)
+                if (this.source.Children.Count > 1 && position == InsertPosition.Child)
                 {
                     this.source.Expand();
                 }

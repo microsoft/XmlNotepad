@@ -137,13 +137,13 @@
   <data name="ctxcutToolStripMenuItem.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFhSURBVDhPrZDNSwJBGMb378lLp8DbRofALnvdSyxEsnba
-        m17ChUD6lD0kSJIIJaKQbCRJobWshF0y+wJdytzMEII8dPD4NDsugVDbBj4w8M47z/ObeYcZu65rD8gd
-        FmFvqUzTRDqXH+n9qtduB0o8hV6vSwOfgwFUVcNZ5cIdwJISV3GsVWnA7PUhSDKM5p17QKGgQ1FS6Ly0
-        oF3WwQkSjMate8Dp+RUdI5s/giQr4HnRfdjSo9GgQevp1u2hZfl/AEtiMELDnCijWKq4BzRb74hmP8DJ
-        bawkG+BCdfDhG2ylDZSqT86ge+MNYqwPPtKGT9jH7MIOfEGdQlhRw+Zu2RkQTj+DW20Ts4pJTkEgnKFh
-        +5ixenb5s6ywXX6bRwCs9AeAzG2XBDD8+aV1HaxAXsQK8Hi8zoDAWm1oJrdPzc1Tc/KgDO+0HxNkRRMZ
-        Z0Aie4IZf4wEFrGxvedsHo8Y5gtlstxyKLnfnwAAAABJRU5ErkJggg==
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFZSURBVDhPrZDNSwJBHIb9e/LiKfC20iGwy1z3EguRrJ32
+        ppdwIZA+ZQ4JkiRCiSgkG0lSaC1K2CWzL9ClzM0MIchDB49vzIigQdsGvafhN+/zzIfD8d+5rj0ge1jA
+        +Mw0TaSyuYnZj3ntdkBjSfR6XQ58DgbQNB1nlQt7AhYa03CsVzlg9vqQFBVG886+IJ8vg9IkOi8t6Jd1
+        EEmB0bi1Lzg9v+LPyOSOoKgUoijbh1kejQYH2dXZ6cFl9W8CFjkQ5jCRVRSKFfuCZusdkcwHiNrGSqIB
+        EqxDDN1gK2WgWH2yFt0bb5CjfYjhNrzSPmYXduANlLlEkHVs7pasBaHUM8hqG4KswUUo/KE0h0f7bDZJ
+        fAuDR+tReUIgKL8I1HHB8OeX1ssQJA0uQYLT6bYW+NdqwzKhmJ6b5+XEQQlujw9THh8i8bS1IJ45wYwv
+        CrdnERvbe9bl/8oXZbLccs9IXBMAAAAASUVORK5CYII=
 </value>
   </data>
   <data name="ctxcutToolStripMenuItem.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
@@ -158,15 +158,15 @@
   <data name="ctxMenuItemCopy.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHgSURBVDhPvZHdS1pxGMfPn7IKieq63Y/RKw0aFF1ssEEv
-        dOVFXXUVFQ3Wlg4H2dSo7A21jnUiKiPFylwttMy9GXMNNgUrzinLrGN98zxaVgu7GOwLn5vf+X0/D8/v
-        MP8cbuEbJFiblzDMuDDAfcQbLYfklfSRyrejn3CirnUID0tr7peYrd5kLZHY2Tm6hudgcXjxrEF5v8Qw
-        66aixQew64DHL+C9fhrskgDTAg+jnUffLA/V+B7xojNwUzjAOUkg5eQ0BuEgikAoTILbaR/ZQX6tg0jW
-        GUZnstPHXscpFDMCWtg/aOz3Y3h+l86vp0ETArciIK9qgiCBOr6vtPdRRMQOH8F2YB9f/LvQTQWp1MHG
-        CM/WPl4qgsitmkROxSiyywcTAmnf46h4NVmu86Fe/RnvjNskuIxwKGLr9zEcmwfQsGuQPelJCYRwFF9/
-        huD+HoDT8wu2Tz/Q2pv4vc0jYcjVQTx/68PTtg1Cw65CVtqdEuSXVP9Fo2qDBGJ8vRAvYtN/BKtLgHlx
-        Dx9GncgqUqUe8q7UtK+Q4PrkS7pNy8gsUKQXVDbZETk5g27cBa15DZqxVZosldWGJWQ8fp1eUCS3xF/b
-        SGSX6yEr0yKruAuZhcp4uQMPHr1KL/hPYZgL78LfVeQiZg4AAAAASUVORK5CYII=
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHXSURBVDhPvZHfS5NRAIb9U1IZYl3rfUhZUmCgeFFQkEZX
+        u9CrriLDIKsZC5xtC2vaZJt90y8inaTMXMsfTJ3r16RlUBtM5ft0Oaff5hM70mwr5kXQC8/VOe/zcjgl
+        Jf8aefIjWaSJkMAxEqBPfssdi0zh3b8mWy6MbdjPlfanVNc1Hy5xj4fyyunMHt32MTy+EOdbuw6XOEbn
+        RdETBmkBghGVB7aXSFMqrkkFp1fh8aiCcWhdcPFeNF/YJ/tz6zu7adTNFNF4QggK0zGwSlWLT5ATWF1e
+        cdjr28UwonJD+k7bkwj2V2uFfVrNceRplWNNwwIhMNnHxLu3khqrSpKV6AbvI2tYX8REqVNKC4LLG1wy
+        xDja9JzKhkEq6vv3Bdn3bqe03LLeGuaq6R33nSt56+oPjeVv2/iWNjFLc+jOPjoQqIkUH77Emf8UxR/8
+        ysTsZ9p797/3+kACvSnGhbthzt1cFJilGXR1PQeCqtOX/6DNuCgEWmaPuKKxFNliPKDifr3Ow0E/5bXG
+        4t/b3DEtBL8v/6LH9YayE4bigsZrXpI7GaxDASzuOczPZsRytmxyTFFac7u4oFbvobLBKaiot6E7Y6H8
+        VDdlJ7sorenkyPFbxQX/LT8B78LfVXHdDXoAAAAASUVORK5CYII=
 </value>
   </data>
   <data name="ctxMenuItemCopy.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
@@ -190,17 +190,17 @@
   <data name="ctxMenuItemPaste.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJXSURBVDhPtZJdSFNhHMYPdGE3RR/UVVcF0U0UEVQXGYWt
-        sNlikdii5SK2SckmS9tGas0cunRzadoW+THUprMSpUnREBqOvmdsRh8SOSPXsnY2N+eyeDrn3UaujCDo
-        gYcD73mf3/+Dl/ovcvZr4bihQW+LCrL8fUgez6+edgPmuqX2CIL+DkT8V+EbqUGJmANDpQKXdWoYK4uJ
-        k9GE2FCMtiEe6kYs2AlLkwLRyTaUSHh4MaTE2VNcKEWb4Xcew6R9NWTC/b8D2HA8ZEWj9ijcrhrQ7+sx
-        MaLGW9dx9Jl5kAgy0VG6Ck8NFAoO/zJSd1ttAkBfh65UiHJFHtSFuThTwIdCzINcxIVUkIU62RoCyMvO
-        TAd0NuswQ3dhJmBCdLwKgeeF8LYtJ/a0LoO7aREeGTNImHXWto3pAItJi+lAC6bHKhB9eRKRZwdB9y+G
-        vtWOKlMvzl3qglJngVxjhkRlhLCoOh3Q3KDBlM+IyIgYU4+5CN/fhI+3VpBwSvHZbwiGYhibCCJXeh45
-        +eqfELO+DPSrCoQfchAeXI/QwEr4WilSmVXzTSexyeqAZ9RPwneHvNjDFyUgDdUqfB4+jZBjHejbSxGw
-        ZWD0GkXa/jr7HV/CTOUPQXje+OEafodsgRwcJrxr7wFkbt8Bqu5CMQIPpEx4CT71LMR4+wJ4GynImJnZ
-        tlMdXGE6qLcMoG/QS76st25YC+pieRF5IKktpyxmFja38j3XaxK23XHDan+SDtCXnWBeGA8i/m7k7NxC
-        frDbZmdOVZvPBPAnHWK2zV74m5PX/1UU9QOTNfjZ1V1+MwAAAABJRU5ErkJggg==
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJPSURBVDhPtZJbSNNhGMb/0IXdFB2oq64KopsoIqguMgqz
+        MG2xSMxouYg5KZmyNDdSc6bo8rQ0bYs8DLV5qERRKRpC4uis4YwOEqmRa1k7eJhm8Yv9ZdS0iC564OG7
+        eL/n977vxycI/0PdbblYb+poqdKgijvA/HqQmmuL+dVVhcdwOeqYcFxjeKCAVEU4xTlqrui1GHJSRC8A
+        +NxNzHga8bnqMVeomRyrITVewoueNM6fiSRNvhVH9wnGOtaikh1cCPCHZzwWynOP02srwP2+lNEBLW9t
+        J2k1SYiPDaUufQ1PiwUSjs5bqbGmcA7gvoE+XUamOgZtYjTnEqSoFRKS5JEoY8MoUa0TATERocGA+ko9
+        0+4Gpp1GJkfycD5PxF6zUnR/9Qp6K5bwyBAihv0O27E5GGA25jLlrGJqKJvJl6eZeHYYd9tSiqo7yDO2
+        cOFyA2l6M0k6E/EaA7Lk/GBAZZmO8WEDEwMKxh9H4r2/hY+3V4nhgGZmv+Hy+BgadRGtzCIqTvsTYirK
+        wP0qG+/DcLxdG/F0rma4WhA7+1V5q1u00WKlf9Ahhu/22Nknlc9ByvI1fO47i8e6AXf7cpxNIQxeF8Sx
+        v85+54vXx9AHF/1vHNj63hERm0S4VM6e/YcI3bkLoeRiCs4HStzty/jUvJiR2kXYywVUOpM4dmCCqxYr
+        peZOWrvs4un39k3rES5lJosfJPDKASs0hqDO92yvxXDTnV4sHU+CAUUZp1DJJMile4navU0s+F/bv3Og
+        2+8sAv6kI8os8cLfPD/3z/oBkzX42aEC5yQAAAAASUVORK5CYII=
 </value>
   </data>
   <data name="ctxMenuItemPaste.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
@@ -221,13 +221,13 @@
   <data name="deleteToolStripMenuItem1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFtSURBVDhPrY89T8JQFIZ7/0H/AT9A6/dgxK/NyKjxA6JO
-        LrojfszuxjC6ORhdTBzcNLKDJpoYgViCpRBESlssBMG8ntZKJBYJ6Ju8ubn3nPO853L/pkowgOrqKIyb
-        EOyn9lWb5PE+xFCd4FGMdAgyToJ4G2SWKwQy73bph8pUqy0IznU9dAZjnAADzHLxuBGkp0WUdnyo0cal
-        X0I4nb6iTbug9bNP2yD9OgRjXkCZtnw9P2wO+JImi1DmBCgEMV3Y9kGnUx/joRHMbmstVXtBfsuHXB+r
-        W20HYKpAA5kpF+ReVneWoHa5tZ73ApBoyHR6VkDuYBdPIzySPQyZzRYgVY5BWnFDFJjl1LoHqhy3hpTw
-        JRIEEgmU2vA6g/LhC8SGeTx0M8tJh0YlGkFiRkCcAiQnUGzJjbsuZjnhX2y6coE2E9c8uKegx2V3Y1/2
-        6hRRAslH+00B3yX6vbilQDPcfupMZmCctrKvfxXHfQCM6/rOB2jPzgAAAABJRU5ErkJggg==
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFtSURBVDhPrZA/SwJxGMd93sHvHfgC9DTLIbSyLXIs+qNY
+        U4vtZtbcHuHY1hC5BA1tRbenQUGk0onpKWb+ubNTTOMbXipqWlp94DMcz3OfB34azX9R9XtR25iCcsOj
+        dzY09VmGdzOhZmMoBX8ZUgJ+vE2QatXG0Pju3WlRCfhRX+H6z2X+DMoMgzJOqqWT7pCcElDedaJuJpS/
+        OaKRgzykeS0kE33aDMkhHsoyh4qN4fX8aHCghSQKyC9xyJtItbDjhGwiyNMMUmiE9ypKL8j5nMiOUdvi
+        KIEGhRCP9JwWopHaZnzO4SPP+14kjKSaWuSQPdzDk4UhbiCkt38IFcUIEutWCBypJjftKIpR9af89SVi
+        FgbBQEhuOfqHctcXiEwyPOhJNd5nMR8OIrbAIcoREn3mmojLijsdqcY8q18XmhTEKAS3Hfd6wuOatXsv
+        c3WKsMsK8fhgYKATwePArY7QON47G4nGwajb/rdIJx+M6/rOBqjYiQAAAABJRU5ErkJggg==
 </value>
   </data>
   <data name="deleteToolStripMenuItem1.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
@@ -269,93 +269,6 @@
   </data>
   <data name="duplicateToolStripMenuItem1.Text" xml:space="preserve">
     <value>Du&amp;plicate</value>
-  </data>
-  <data name="changeToContextMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>191, 22</value>
-  </data>
-  <data name="changeToContextMenuItem.Text" xml:space="preserve">
-    <value>C&amp;hange To</value>
-  </data>
-  <data name="toolStripSeparator3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>188, 6</value>
-  </data>
-  <data name="ctxGotoDefinitionToolStripMenuItem.ShortcutKeys" type="System.Windows.Forms.Keys, System.Windows.Forms">
-    <value>F12</value>
-  </data>
-  <data name="ctxGotoDefinitionToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>191, 22</value>
-  </data>
-  <data name="ctxGotoDefinitionToolStripMenuItem.Text" xml:space="preserve">
-    <value>&amp;Goto Definition</value>
-  </data>
-  <data name="ctxMenuItem20.Size" type="System.Drawing.Size, System.Drawing">
-    <value>188, 6</value>
-  </data>
-  <data name="ctxElementToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>191, 22</value>
-  </data>
-  <data name="ctxElementToolStripMenuItem.Text" xml:space="preserve">
-    <value>&amp;Element</value>
-  </data>
-  <data name="ctxAttributeToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>191, 22</value>
-  </data>
-  <data name="ctxAttributeToolStripMenuItem.Text" xml:space="preserve">
-    <value>&amp;Attribute</value>
-  </data>
-  <data name="ctxTextToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>191, 22</value>
-  </data>
-  <data name="ctxTextToolStripMenuItem.Text" xml:space="preserve">
-    <value>&amp;Text</value>
-  </data>
-  <data name="ctxCommentToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>191, 22</value>
-  </data>
-  <data name="ctxCommentToolStripMenuItem.Text" xml:space="preserve">
-    <value>Co&amp;mment</value>
-  </data>
-  <data name="ctxCdataToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>191, 22</value>
-  </data>
-  <data name="ctxCdataToolStripMenuItem.Text" xml:space="preserve">
-    <value>C&amp;DATA</value>
-  </data>
-  <data name="ctxPIToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>191, 22</value>
-  </data>
-  <data name="ctxPIToolStripMenuItem.Text" xml:space="preserve">
-    <value>Pr&amp;ocessing Instruction</value>
-  </data>
-  <data name="ctxMenuItem23.Size" type="System.Drawing.Size, System.Drawing">
-    <value>188, 6</value>
-  </data>
-  <data name="ctxMenuItemExpand.Size" type="System.Drawing.Size, System.Drawing">
-    <value>191, 22</value>
-  </data>
-  <data name="ctxMenuItemExpand.Text" xml:space="preserve">
-    <value>Expa&amp;nd</value>
-  </data>
-  <data name="ctxMenuItemCollapse.Size" type="System.Drawing.Size, System.Drawing">
-    <value>191, 22</value>
-  </data>
-  <data name="ctxMenuItemCollapse.Text" xml:space="preserve">
-    <value>Collap&amp;se</value>
-  </data>
-  <metadata name="helpProvider1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>561, 17</value>
-  </metadata>
-  <data name="contextMenu1.ShowHelp" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="contextMenu1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>192, 446</value>
-  </data>
-  <data name="&gt;&gt;contextMenu1.Name" xml:space="preserve">
-    <value>contextMenu1</value>
-  </data>
-  <data name="&gt;&gt;contextMenu1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ContextMenuStrip, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="changeToAttributeContextMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>191, 22</value>
@@ -402,6 +315,27 @@
   <data name="changeToProcessingInstructionContextMenuItem.ToolTipText" xml:space="preserve">
     <value>Change the selected node into an XML processing instruction</value>
   </data>
+  <data name="changeToContextMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>191, 22</value>
+  </data>
+  <data name="changeToContextMenuItem.Text" xml:space="preserve">
+    <value>C&amp;hange To</value>
+  </data>
+  <data name="toolStripSeparator3.Size" type="System.Drawing.Size, System.Drawing">
+    <value>188, 6</value>
+  </data>
+  <data name="ctxGotoDefinitionToolStripMenuItem.ShortcutKeys" type="System.Windows.Forms.Keys, System.Windows.Forms">
+    <value>F12</value>
+  </data>
+  <data name="ctxGotoDefinitionToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>191, 22</value>
+  </data>
+  <data name="ctxGotoDefinitionToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Goto Definition</value>
+  </data>
+  <data name="ctxMenuItem20.Size" type="System.Drawing.Size, System.Drawing">
+    <value>188, 6</value>
+  </data>
   <data name="ctxElementBeforeToolStripMenuItem.AccessibleName" xml:space="preserve">
     <value>ctxElementBeforeToolStripMenuItem</value>
   </data>
@@ -431,6 +365,12 @@
   </data>
   <data name="ctxElementChildToolStripMenuItem.Text" xml:space="preserve">
     <value>&amp;Child</value>
+  </data>
+  <data name="ctxElementToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>191, 22</value>
+  </data>
+  <data name="ctxElementToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Element</value>
   </data>
   <data name="ctxAttributeBeforeToolStripMenuItem.AccessibleName" xml:space="preserve">
     <value>ctxAttributeBeforeToolStripMenuItem</value>
@@ -462,6 +402,12 @@
   <data name="ctxAttributeChildToolStripMenuItem.Text" xml:space="preserve">
     <value>&amp;Child</value>
   </data>
+  <data name="ctxAttributeToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>191, 22</value>
+  </data>
+  <data name="ctxAttributeToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Attribute</value>
+  </data>
   <data name="ctxTextBeforeToolStripMenuItem.AccessibleName" xml:space="preserve">
     <value>ctxTextBeforeToolStripMenuItem</value>
   </data>
@@ -488,6 +434,12 @@
   </data>
   <data name="ctxTextChildToolStripMenuItem.Text" xml:space="preserve">
     <value>&amp;Child</value>
+  </data>
+  <data name="ctxTextToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>191, 22</value>
+  </data>
+  <data name="ctxTextToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Text</value>
   </data>
   <data name="ctxCommentBeforeToolStripMenuItem.AccessibleName" xml:space="preserve">
     <value>ctxCommentBeforeToolStripMenuItem</value>
@@ -516,6 +468,12 @@
   <data name="ctxCommentChildToolStripMenuItem.Text" xml:space="preserve">
     <value>&amp;Child</value>
   </data>
+  <data name="ctxCommentToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>191, 22</value>
+  </data>
+  <data name="ctxCommentToolStripMenuItem.Text" xml:space="preserve">
+    <value>Co&amp;mment</value>
+  </data>
   <data name="ctxCdataBeforeToolStripMenuItem.AccessibleName" xml:space="preserve">
     <value>ctxCdataBeforeToolStripMenuItem</value>
   </data>
@@ -542,6 +500,12 @@
   </data>
   <data name="ctxCdataChildToolStripMenuItem.Text" xml:space="preserve">
     <value>&amp;Child</value>
+  </data>
+  <data name="ctxCdataToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>191, 22</value>
+  </data>
+  <data name="ctxCdataToolStripMenuItem.Text" xml:space="preserve">
+    <value>C&amp;DATA</value>
   </data>
   <data name="ctxPIBeforeToolStripMenuItem.AccessibleName" xml:space="preserve">
     <value>ctxPIBeforeToolStripMenuItem</value>
@@ -570,54 +534,57 @@
   <data name="ctxPIChildToolStripMenuItem.Text" xml:space="preserve">
     <value>&amp;Child</value>
   </data>
+  <data name="ctxPIToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>191, 22</value>
+  </data>
+  <data name="ctxPIToolStripMenuItem.Text" xml:space="preserve">
+    <value>Pr&amp;ocessing Instruction</value>
+  </data>
+  <data name="ctxMenuItem23.Size" type="System.Drawing.Size, System.Drawing">
+    <value>188, 6</value>
+  </data>
+  <data name="ctxMenuItemExpand.Size" type="System.Drawing.Size, System.Drawing">
+    <value>191, 22</value>
+  </data>
+  <data name="ctxMenuItemExpand.Text" xml:space="preserve">
+    <value>Expa&amp;nd</value>
+  </data>
+  <data name="ctxMenuItemCollapse.Size" type="System.Drawing.Size, System.Drawing">
+    <value>191, 22</value>
+  </data>
+  <data name="ctxMenuItemCollapse.Text" xml:space="preserve">
+    <value>Collap&amp;se</value>
+  </data>
+  <metadata name="helpProvider1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>561, 17</value>
+  </metadata>
+  <data name="contextMenu1.ShowHelp" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="contextMenu1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>192, 424</value>
+  </data>
+  <data name="&gt;&gt;contextMenu1.Name" xml:space="preserve">
+    <value>contextMenu1</value>
+  </data>
+  <data name="&gt;&gt;contextMenu1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ContextMenuStrip, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <metadata name="menuStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>0, 0</value>
   </metadata>
-  <data name="menuStrip1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
-  </data>
-  <data name="menuStrip1.ShowHelp" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="menuStrip1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>736, 24</value>
-  </data>
-  <data name="menuStrip1.TabIndex" type="System.Int32, mscorlib">
-    <value>7</value>
-  </data>
-  <data name="menuStrip1.Text" xml:space="preserve">
-    <value>menuStrip1</value>
-  </data>
-  <data name="&gt;&gt;menuStrip1.Name" xml:space="preserve">
-    <value>menuStrip1</value>
-  </data>
-  <data name="&gt;&gt;menuStrip1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.MenuStrip, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;menuStrip1.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;menuStrip1.ZOrder" xml:space="preserve">
-    <value>6</value>
-  </data>
-  <data name="fileToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>37, 20</value>
-  </data>
-  <data name="fileToolStripMenuItem.Text" xml:space="preserve">
-    <value>&amp;File</value>
-  </data>
   <data name="newToolStripMenuItem.AccessibleName" xml:space="preserve">
     <value>newToolStripMenuItem</value>
   </data>
   <data name="newToolStripMenuItem.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAELSURBVDhPrZDJasJQGIXzUvoO9TX0jcQuSulCLUUECwot
-        KtrSAbQWRDTg0CLBCY1xqmkcYo7c8ItJYy9Z+MHhLu453+IXzkbypY6/SeRriKXLiKaKZqh6Gjb4j+v4
-        M7y+AF9y/yRS3UkomkbmvcaXxLMVqjsJhh/N8SE0sXP38El1J1t9Z0oOIprYiSQLVLdjGAZUbYOhopoC
-        z4X/tOAm8UoTO+uNjslcgzSY8wVXsTxNjug7Awt1jb68RFOa8AWXtxmaHdFWW8jTX7R7M1RbMl/APq2w
-        w81+VugMF6i3FZTEgXuB9XBfnSkqjRHeyl33AuvhxO8xitU+ch+SOwF7eeEK2Keb0OQcCMIe3/X1lqrb
-        NIsAAAAASUVORK5CYII=
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEFSURBVDhPrZHZasJQFEX9KfsP+hv2j8Q+iPjQWkQEBQVF
+        S22xFRwKIhqwDkhwwsZZ0zjEbMmFhHjQS6BdsJ8uaz2c63D8F4l8E3SxXAORTBWhZImNOhfowi0C0Xfc
+        ue/5kfibQD0TXyiDbKHBj0RfatQz8T6mmWyMuoxw6ot6Jkf1xCJGiLqMp0SRegxN0yArB0xmMgs4XZ7r
+        gWDsg7qM/UHFfKVAHK/4AX8kR12oJw1reY+RtEVLnPMDD89Z6kPZHSEtftEbLlFvS/yA/mhFP9xys0N/
+        skazN0NFGNsPWA/X6S9Q+/7BZ3VgP2A9nNCdolQf4bUs2gsY/31r3ID+aGfU/RNn3/X1lhW3+F8AAAAA
+        SUVORK5CYII=
 </value>
   </data>
   <data name="newToolStripMenuItem.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
@@ -641,17 +608,17 @@
   <data name="openToolStripMenuItem.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJYSURBVDhPvZFbSBNQHIf30ENPFmlRCEWWhD0MA0Oqh5Ck
-        m6KUZoWRJpS3LhiKbVPbvE53c+pKh7lN19RptTIMK4RCkQgtdZSYmgVFpZgZKnn7GptokkEP0R9+L+ec
-        7zs/zhH8l8kpMSPTWriSbyJPZ0WiNDK/9XcTnawjLF7lhC6IKsh0yFKyDUQllyCoN2tYLo218j/ekiAp
-        JTxRRWh8oUvQ22VkcrTOmR8jFqaHDFhNKmzm7GUlYQlqQuO0BMcWI6irVDMxUr0Env1UyrQ9ieqKfKrK
-        cjGUZKIvzOC6UkyxPHWptMaoYOKLcQGec8D0isEeu2x+E9wsl/P9o34BbqpXOPPAWkCDRc6dqlyshiws
-        ehkm3VVuaNMoU4vRKUQuWZU+l7F3Rc7aAy1SbNVqZgdkMJi9NG8da/0S6EmGV4l01kZwKSYEgUGXxbe+
-        fHiv5G6NiraHStehX6u/jIL2cGZag5h8FMCbSiHnTx9wCcq1Ur6+ljHYmo7NomSuXwrdcS6wM8YBnmCm
-        LYTJ5v2MNe5huH4HsnhvTgZ6uN6iVJ3OcJeIW2YFHU8dTXqSHIKz0HGKuWdHmHpyiPGmvYzY/Phc40N7
-        zmoig7zw2+bmEugKxHQ3Z3DbXAB9GfDCUff5MaZaghl/HMBogz9DViEfjFuxK92Rxm7Bd7vn4k8U5aVS
-        Z8rHfi+Bdo1gIW3KFTTLV3I/cxW1aWsxpHpy7fImIg9vxt9346JAk52CRnqOPFE0kovHnQ9zJiKQowd3
-        sW+3kJ1Cb3y8PNm4wYN1a9xY7z5f/d+MQPATMS7uX9kMtOAAAAAASUVORK5CYII=
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJUSURBVDhPvZFbSBNgGIZ30UVXFmlRCEaWhF0MA0Oqi5Ck
+        k6KUZoWRJpSnDhiKbR7adOrmTk5dTTG36Zo6rSzDsEIoFImYpY4SU7OgsBQzQyVPT7CFZllX0QvP3fc+
+        /8f3CwT/I7klFqQ6K5cVZvL1NtJVJn6d+WtiUvSEJ6idpfOiCrJ1VlJlRqJTShDUW7QsR1Ot/I+vJKYb
+        iEhSE5ZQ6BL0dpmYGqtz8m3UysywEZtZTYNFtqwkPFFDWLyOkLhiBHWVGiZHq5eU54YMzDiSqa5QUFWa
+        h7Ekm7LCLK6pxBTL05ZKa0xKJj+ZFsrzQwboFYMjbll+E9wol/P1Q9lCuble6eS+rYBGq5zbVXnYjDlY
+        y6SY9Ve4rsugVCNGrxS5ZFVleYy/LXKuPdAqoaFaw9yAFAZlS3kjhf506EmBl0l01kZyMTYUgVGfw5c+
+        BbxTcadGTfsDlWvo59VfRIM9gtm2YKYeBvK6Usi5U/tdgnKdhM+vpAy2ZdJgVTHfL4HueFexMxbsx5lt
+        D2WqZR/jTbsZqd+ONMGHE0EerlsYNJmMdIm4aVHS8UQBPcnQfQY6TjL/9DDTjw8y0byH0QZ/Ptb4Ys9d
+        TVSwN/5b3VwCfYGY7pYsblkKoC8LnkfDs6NMt4Yw8SiQscYAhm1C3pu24FC5I4nbjN82z8WfKMpPo86s
+        wHE3EbtWsEC7agUt8pXcy15FbcZajGmeXL20kahDmwjw81oUaGWpaCVnyRfFkH7hmPMwpyODOHJgJ3t3
+        Cdkh9MHX2xOvDR6sW+PGevcfq/+rfAcxLu5fOUX98QAAAABJRU5ErkJggg==
 </value>
   </data>
   <data name="openToolStripMenuItem.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
@@ -705,17 +672,16 @@
   <data name="saveToolStripMenuItem.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIvSURBVDhPrZLdS9NRGMd//0L33QRddFtTYzgXq8GvXENZ
-        Ngwrwl5+kWZpukwTFSvTqPkG2QqXTlqtJuGkIl/AFCkRZSpZmrmiJQ41xSaCwdfznP3yuIouogeem8P5
-        fM55XqT/Es+fhUHpa11Ci3cRD93zaGoM4a5jGnW1X2C/FcD18kmUloyjsOAt8nJHcP6cHyouSQR2dQK1
-        NSv4WyyvrMKU2oVDqU95qrgkeZ8scEFlxTf16u9BcGh+GbssL6DRKLAe9AiB+8EcF5SWfFWvR8dP+GNw
-        ATFmHwouTeGApVkInA0zXHDR9kFFRGyEhydC2CZ7kZM9huQkpxDU3w5yQdbZERWLxK9wnz+IzQY3FGUA
-        ZrNDCGqqP3OBcmpARf8Md/Z/wqb4Rhw+8gqJiXVCcKNyCh3tYKMEjh1/A+vRXt5tahjVTN+mlyNwN1Ks
-        LyHLdiG4UjaBNh/YDgDNrh9s7t9Rfm2WN5UaRjVnZvjX4f3JrTAaK4TgcuEYPI+A+85VtjhhmNKyo9KS
-        bkPamaIInMTgfR4YDGVCYMsbZTBQXRXmLxPEjhGjkzH4fgajk7NQcq9ij6mFw7rdLuj1RUJAa+m4g/Vv
-        k4Dg0/k38S4wh8D0Ii4U2xFrcDG4CbEJ96CLzxeCzIwhVvcSh7caPdiyQ8bjth742vvQ0d2P3teD2Gu2
-        QqNvQByDt2vrodXmRAtOnujh60kbRktCc6ZRUbepYVQzvUpJ8M64LCH495CkNZROO2pGLBMuAAAAAElF
-        TkSuQmCC
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAImSURBVDhPrZLfS5NhFMfff8H7boIuuq2pMZyL6eAt11BW
+        DcOK6NcbaZamyzRJsTKN9qYbaFOcOmm12ohNNPIHmCIlokwlKzNXtMShpthEMPjGeaT3YbvYTR04l5/P
+        ec73OYLwP6q3JwrqgH8DPu86nrpX0dkRQYtjEXbbd8jWEO7XzqO66hMqyt+jtGQa164GoQgIHBwAbI1b
+        SFSbW9sw5A7iRO5L1orA+2KNCerrfsYzShEcWd3EQdMrqFQSzMc9XOB+ssIE1VU/4jlWf+Ev4TUkGwMo
+        v7mAo6YuLnC2LTHBDcvneDYGnpqLYK/oRXHRLHKynVzQ3BRmgsIr0wnh0WAYu3RuSNI4jEYHFzQ2fGMC
+        6eJ4Qnhg7CuS0jpw8tQbZGXZueBB/QL6+4DeHuDMuXcwnx5haVNgtDM9mybvwEM4Zn4NUZS54E7NHLoD
+        gM8LdLl+Q7b+Qu29ZRYqBUY7F+QHFfhIjh96fR0X3KqYhecZ0O7cht0WhSGvKKZNZy3Iu1y5A2f7oT/s
+        gU5XwwWW0hm0O4GGR1E2mSBBEJCsETHxcQkz88uQSu4i0+BjsCbDBa22kgvoLB2PoTybBARfKnuID6EV
+        hBbXcf22jBSdC5qMTqSkt0KTVsYFBfmTkK0bDN6j92D3fhHPu4cR6BtF/9AYRt5O4JDRDJW2Danprdin
+        boZaXRwruHB+mJ0nXRgdCf0zfRWlTYHRzjSVmuADqYVc8C/1B5ROO2qUNK0BAAAAAElFTkSuQmCC
 </value>
   </data>
   <data name="saveToolStripMenuItem.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
@@ -793,11 +759,11 @@
   <data name="exitToolStripMenuItem.ToolTipText" xml:space="preserve">
     <value>Close XML notepad.</value>
   </data>
-  <data name="editToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>39, 20</value>
+  <data name="fileToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>37, 20</value>
   </data>
-  <data name="editToolStripMenuItem.Text" xml:space="preserve">
-    <value>&amp;Edit</value>
+  <data name="fileToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;File</value>
   </data>
   <data name="undoToolStripMenuItem.AccessibleName" xml:space="preserve">
     <value>undoToolStripMenuItem</value>
@@ -805,13 +771,13 @@
   <data name="undoToolStripMenuItem.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFQSURBVDhPzZC/S8NAHMXzJ2Xvktkpk9TJdssiZOyizSAi
-        CJJF6aDYobZaHCJRWxIhlUZBS9PQIungj4iYreb+g+fdpYgllRInH9xy3+/7vHcn/G/5rwSnNwRNh+Cy
-        TzAICKajxWJG3SA4aBPsnieHgS66v0D0E4JoEvPh1UPMzcp+DEn1ISkGcoqJpXKIYztG+y7Zm5FGAcZ9
-        DNtLzAU9pOYONXdQ3HSwrLUgFaqQt2mTeQC1EkKtEKhVmrxHkwsGP0fmkC+/RR/IFWu8xSFtwU0/xRJl
-        jSUnkLX1M7je08wia8MB1hyArIUQ1QTCmjDg+GWSAqxshag5n2mAVGJvZh/WgUiri3l6ZP178Tl85zP2
-        B3YvSgMWyXY9sBD2xOlVNq2Wb3l63QqyAUbBGPXWiJvzG372dKs75Ga55KNhutkBzetH7DR66A/+YF4s
-        QfgCArELpk3gWdoAAAAASUVORK5CYII=
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFOSURBVDhPzZA9S8NgFIX7k7J3eWenTFIn0y2LkLGLNoOI
+        IEgWpYNih9rW4hCJ2pIIrTQKWpqGFkkHPyJit5r3Hxy5b0Bom2Lr5IE73XOe+5FK/Wv5bxxntxy1JsdV
+        l6MXcEx75oqChslx1ODYv4iLQJftORCjyjEaR6J5/RiJsHoYgWk+mGoirVpYyYc4dSI07mPfhPQqh/kQ
+        wfHisGKEYFoLTG0hu93Eql4HU4qQdzlqSQCtEEIrcGhFDvUgAlNMUSdWX5jfR59IZ0tii2MnAUATZZ0m
+        x5CNzXO43vOEkbYRADsBIOshJC2G0CYEHL6OZwBrOyFKza9ZAMvRzfSwFiTFhJQxIcnGj/El/BA9+oHT
+        Gc0CfpPjeqAhdOJ0byGt5+/E9LIdLAcYBEOU6wMRzmz5y4VJdrsvwnLOR8VylwfUbp6wV+mg2/tDeBF9
+        AwKxC6YaCNLNAAAAAElFTkSuQmCC
 </value>
   </data>
   <data name="undoToolStripMenuItem.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
@@ -835,13 +801,13 @@
   <data name="redoToolStripMenuItem.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFkSURBVDhPzZBBSwJRFIX9Kf0E17lxGa5cRBgUKbQYgmBw
-        Y5vSRVQEhZsiEElIXUjBhIXiBEZaUJaJkxjkwqLMRc27/YLTvDdDJkqZqw681b3nO+dd2/+RToTbOuH4
-        hpDKEyoNAn0QrPHP0hnhqGAaNw87bzVBuKoNAMleMCRUBlewCYeUhlNS4AqcQdpmCCQYrh+YgLTeGZxy
-        pReYMgDuNYLdE8NEKAPfcl6A7F4F3jDBv8dQrOlQLg2AdNoLiFrpo9MRPLZexMJuugqHLw67O4bZLQY5
-        RpB3jBADKkzfFc2ZgHF/smtYLDcwv7gvzLyJO2S2tMYdxfM6JlcYxqYiXcOn9hvCWTNZmOWm0SjcC1BL
-        LesGCtqvz18L/GD8z7w2T+bmkbE+AC5e0bnQhFos91/4TclcXbSYCZ4PB+DyLFUEJJnRoNXv/w7S7kqY
-        W2/As6EjV6gO3+RA1ZA6qQ0PGFw22yeskwzRLTv71wAAAABJRU5ErkJggg==
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFkSURBVDhPzZBPSwJRFMX9KH0E17mZZbiaRYRBkUKLIQgG
+        N7YpXURFULgpApGE1IUUTFgoTmCkCWWZOIlBLizKXNS82yc48d7YH/9A6aoDb3XP+d3zrs32b2QS4aZG
+        OL4mJLKEcp1A74RuX1+ZjHCUs4Kbh99vNUa4rP4Bki4wxHQGp78Bh5KEpGhw+s6gbDP4YgxX90xAmm8M
+        klruBSYKDPIawe6KYCKQgmc5K0B2twZ3kODdY8hXTWgXDJJy2gsIt7ePTofw0HwWht1kBQ5PFHY5gtkt
+        BjVCUHdIQLvztnDGAox74x3DfKmO+cV9EeZN5IDV8qdHKJo1MbnCMDYV6hg+tl4RTFubRVhtwC4HewF6
+        sdm+gYbWy9OXgR+M/5nX5pt5eGSsD4CLV5QWGtDzpf6G3xTP1ESLGf/5cAAu11JZQOIpA0btbnCQcVvE
+        3Hodrg0TmVxlcMCnDnQDiZPq8IBB9AGskwzRX7zCPAAAAABJRU5ErkJggg==
 </value>
   </data>
   <data name="redoToolStripMenuItem.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
@@ -868,13 +834,13 @@
   <data name="cutToolStripMenuItem.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFhSURBVDhPrZDNSwJBGMb378lLp8DbRofALnvdSyxEsnba
-        m17ChUD6lD0kSJIIJaKQbCRJobWshF0y+wJdytzMEII8dPD4NDsugVDbBj4w8M47z/ObeYcZu65rD8gd
-        FmFvqUzTRDqXH+n9qtduB0o8hV6vSwOfgwFUVcNZ5cIdwJISV3GsVWnA7PUhSDKM5p17QKGgQ1FS6Ly0
-        oF3WwQkSjMate8Dp+RUdI5s/giQr4HnRfdjSo9GgQevp1u2hZfl/AEtiMELDnCijWKq4BzRb74hmP8DJ
-        bawkG+BCdfDhG2ylDZSqT86ge+MNYqwPPtKGT9jH7MIOfEGdQlhRw+Zu2RkQTj+DW20Ts4pJTkEgnKFh
-        +5ixenb5s6ywXX6bRwCs9AeAzG2XBDD8+aV1HaxAXsQK8Hi8zoDAWm1oJrdPzc1Tc/KgDO+0HxNkRRMZ
-        Z0Aie4IZf4wEFrGxvedsHo8Y5gtlstxyKLnfnwAAAABJRU5ErkJggg==
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFZSURBVDhPrZDNSwJBHIb9e/LiKfC20iGwy1z3EguRrJ32
+        ppdwIZA+ZQ4JkiRCiSgkG0lSaC1K2CWzL9ClzM0MIchDB49vzIigQdsGvafhN+/zzIfD8d+5rj0ge1jA
+        +Mw0TaSyuYnZj3ntdkBjSfR6XQ58DgbQNB1nlQt7AhYa03CsVzlg9vqQFBVG886+IJ8vg9IkOi8t6Jd1
+        EEmB0bi1Lzg9v+LPyOSOoKgUoijbh1kejQYH2dXZ6cFl9W8CFjkQ5jCRVRSKFfuCZusdkcwHiNrGSqIB
+        EqxDDN1gK2WgWH2yFt0bb5CjfYjhNrzSPmYXduANlLlEkHVs7pasBaHUM8hqG4KswUUo/KE0h0f7bDZJ
+        fAuDR+tReUIgKL8I1HHB8OeX1ssQJA0uQYLT6bYW+NdqwzKhmJ6b5+XEQQlujw9THh8i8bS1IJ45wYwv
+        CrdnERvbe9bl/8oXZbLccs9IXBMAAAAASUVORK5CYII=
 </value>
   </data>
   <data name="cutToolStripMenuItem.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
@@ -895,15 +861,15 @@
   <data name="copyToolStripMenuItem.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHgSURBVDhPvZHdS1pxGMfPn7IKieq63Y/RKw0aFF1ssEEv
-        dOVFXXUVFQ3Wlg4H2dSo7A21jnUiKiPFylwttMy9GXMNNgUrzinLrGN98zxaVgu7GOwLn5vf+X0/D8/v
-        MP8cbuEbJFiblzDMuDDAfcQbLYfklfSRyrejn3CirnUID0tr7peYrd5kLZHY2Tm6hudgcXjxrEF5v8Qw
-        66aixQew64DHL+C9fhrskgDTAg+jnUffLA/V+B7xojNwUzjAOUkg5eQ0BuEgikAoTILbaR/ZQX6tg0jW
-        GUZnstPHXscpFDMCWtg/aOz3Y3h+l86vp0ETArciIK9qgiCBOr6vtPdRRMQOH8F2YB9f/LvQTQWp1MHG
-        CM/WPl4qgsitmkROxSiyywcTAmnf46h4NVmu86Fe/RnvjNskuIxwKGLr9zEcmwfQsGuQPelJCYRwFF9/
-        huD+HoDT8wu2Tz/Q2pv4vc0jYcjVQTx/68PTtg1Cw65CVtqdEuSXVP9Fo2qDBGJ8vRAvYtN/BKtLgHlx
-        Dx9GncgqUqUe8q7UtK+Q4PrkS7pNy8gsUKQXVDbZETk5g27cBa15DZqxVZosldWGJWQ8fp1eUCS3xF/b
-        SGSX6yEr0yKruAuZhcp4uQMPHr1KL/hPYZgL78LfVeQiZg4AAAAASUVORK5CYII=
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHXSURBVDhPvZHfS5NRAIb9U1IZYl3rfUhZUmCgeFFQkEZX
+        u9CrriLDIKsZC5xtC2vaZJt90y8inaTMXMsfTJ3r16RlUBtM5ft0Oaff5hM70mwr5kXQC8/VOe/zcjgl
+        Jf8aefIjWaSJkMAxEqBPfssdi0zh3b8mWy6MbdjPlfanVNc1Hy5xj4fyyunMHt32MTy+EOdbuw6XOEbn
+        RdETBmkBghGVB7aXSFMqrkkFp1fh8aiCcWhdcPFeNF/YJ/tz6zu7adTNFNF4QggK0zGwSlWLT5ATWF1e
+        cdjr28UwonJD+k7bkwj2V2uFfVrNceRplWNNwwIhMNnHxLu3khqrSpKV6AbvI2tYX8REqVNKC4LLG1wy
+        xDja9JzKhkEq6vv3Bdn3bqe03LLeGuaq6R33nSt56+oPjeVv2/iWNjFLc+jOPjoQqIkUH77Emf8UxR/8
+        ysTsZ9p797/3+kACvSnGhbthzt1cFJilGXR1PQeCqtOX/6DNuCgEWmaPuKKxFNliPKDifr3Ow0E/5bXG
+        4t/b3DEtBL8v/6LH9YayE4bigsZrXpI7GaxDASzuOczPZsRytmxyTFFac7u4oFbvobLBKaiot6E7Y6H8
+        VDdlJ7sorenkyPFbxQX/LT8B78LfVXHdDXoAAAAASUVORK5CYII=
 </value>
   </data>
   <data name="copyToolStripMenuItem.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
@@ -918,36 +884,50 @@
   <data name="copyToolStripMenuItem.ToolTipText" xml:space="preserve">
     <value>Copy the selected node to the clipboard (and its children).</value>
   </data>
+  <data name="copyXPathToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>212, 22</value>
+  </data>
+  <data name="copyXPathToolStripMenuItem.Text" xml:space="preserve">
+    <value>Copy &amp;XPath</value>
+  </data>
   <data name="pasteToolStripMenuItem.AccessibleName" xml:space="preserve">
     <value>pasteToolStripMenuItem</value>
-  </data>
-  <data name="pasteToolStripMenuItem.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJXSURBVDhPtZJdSFNhHMYPdGE3RR/UVVcF0U0UEVQXGYWt
-        sNlikdii5SK2SckmS9tGas0cunRzadoW+THUprMSpUnREBqOvmdsRh8SOSPXsnY2N+eyeDrn3UaujCDo
-        gYcD73mf3/+Dl/ovcvZr4bihQW+LCrL8fUgez6+edgPmuqX2CIL+DkT8V+EbqUGJmANDpQKXdWoYK4uJ
-        k9GE2FCMtiEe6kYs2AlLkwLRyTaUSHh4MaTE2VNcKEWb4Xcew6R9NWTC/b8D2HA8ZEWj9ijcrhrQ7+sx
-        MaLGW9dx9Jl5kAgy0VG6Ck8NFAoO/zJSd1ttAkBfh65UiHJFHtSFuThTwIdCzINcxIVUkIU62RoCyMvO
-        TAd0NuswQ3dhJmBCdLwKgeeF8LYtJ/a0LoO7aREeGTNImHXWto3pAItJi+lAC6bHKhB9eRKRZwdB9y+G
-        vtWOKlMvzl3qglJngVxjhkRlhLCoOh3Q3KDBlM+IyIgYU4+5CN/fhI+3VpBwSvHZbwiGYhibCCJXeh45
-        +eqfELO+DPSrCoQfchAeXI/QwEr4WilSmVXzTSexyeqAZ9RPwneHvNjDFyUgDdUqfB4+jZBjHejbSxGw
-        ZWD0GkXa/jr7HV/CTOUPQXje+OEafodsgRwcJrxr7wFkbt8Bqu5CMQIPpEx4CT71LMR4+wJ4GynImJnZ
-        tlMdXGE6qLcMoG/QS76st25YC+pieRF5IKktpyxmFja38j3XaxK23XHDan+SDtCXnWBeGA8i/m7k7NxC
-        frDbZmdOVZvPBPAnHWK2zV74m5PX/1UU9QOTNfjZ1V1+MwAAAABJRU5ErkJggg==
-</value>
-  </data>
-  <data name="pasteToolStripMenuItem.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
-    <value>Fuchsia</value>
   </data>
   <data name="pasteToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>212, 22</value>
   </data>
   <data name="pasteToolStripMenuItem.Text" xml:space="preserve">
-    <value>&amp;Paste</value>
+    <value>&amp;Paste Child</value>
   </data>
-  <data name="pasteToolStripMenuItem.ToolTipText" xml:space="preserve">
-    <value>Parse the XML in the clipboard and create new nodes in the tree under the selected node</value>
+  <data name="pasteBeforeToolStripMenuItem.AccessibleName" xml:space="preserve">
+    <value>pasteBeforeToolStripMenuItem</value>
+  </data>
+  <data name="pasteBeforeToolStripMenuItem.ShortcutKeys" type="System.Windows.Forms.Keys, System.Windows.Forms">
+    <value>Ctrl+Shift+V</value>
+  </data>
+  <data name="pasteBeforeToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>212, 22</value>
+  </data>
+  <data name="pasteBeforeToolStripMenuItem.Text" xml:space="preserve">
+    <value>Paste &amp;Before</value>
+  </data>
+  <data name="pasteAfterToolStripMenuItem.AccessibleName" xml:space="preserve">
+    <value>pasteAfterToolStripMenuItem</value>
+  </data>
+  <data name="pasteAfterToolStripMenuItem.ShortcutKeys" type="System.Windows.Forms.Keys, System.Windows.Forms">
+    <value>Ctrl+Alt+V</value>
+  </data>
+  <data name="pasteAfterToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>212, 22</value>
+  </data>
+  <data name="pasteAfterToolStripMenuItem.Text" xml:space="preserve">
+    <value>Paste &amp;After</value>
+  </data>
+  <data name="toolStripMenuItem14.Size" type="System.Drawing.Size, System.Drawing">
+    <value>212, 22</value>
+  </data>
+  <data name="toolStripMenuItem14.Text" xml:space="preserve">
+    <value>&amp;Paste</value>
   </data>
   <data name="toolStripMenuItem5.Size" type="System.Drawing.Size, System.Drawing">
     <value>209, 6</value>
@@ -958,13 +938,13 @@
   <data name="deleteToolStripMenuItem.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFtSURBVDhPrY89T8JQFIZ7/0H/AT9A6/dgxK/NyKjxA6JO
-        LrojfszuxjC6ORhdTBzcNLKDJpoYgViCpRBESlssBMG8ntZKJBYJ6Ju8ubn3nPO853L/pkowgOrqKIyb
-        EOyn9lWb5PE+xFCd4FGMdAgyToJ4G2SWKwQy73bph8pUqy0IznU9dAZjnAADzHLxuBGkp0WUdnyo0cal
-        X0I4nb6iTbug9bNP2yD9OgRjXkCZtnw9P2wO+JImi1DmBCgEMV3Y9kGnUx/joRHMbmstVXtBfsuHXB+r
-        W20HYKpAA5kpF+ReVneWoHa5tZ73ApBoyHR6VkDuYBdPIzySPQyZzRYgVY5BWnFDFJjl1LoHqhy3hpTw
-        JRIEEgmU2vA6g/LhC8SGeTx0M8tJh0YlGkFiRkCcAiQnUGzJjbsuZjnhX2y6coE2E9c8uKegx2V3Y1/2
-        6hRRAslH+00B3yX6vbilQDPcfupMZmCctrKvfxXHfQCM6/rOB2jPzgAAAABJRU5ErkJggg==
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFtSURBVDhPrZA/SwJxGMd93sHvHfgC9DTLIbSyLXIs+qNY
+        U4vtZtbcHuHY1hC5BA1tRbenQUGk0onpKWb+ubNTTOMbXipqWlp94DMcz3OfB34azX9R9XtR25iCcsOj
+        dzY09VmGdzOhZmMoBX8ZUgJ+vE2QatXG0Pju3WlRCfhRX+H6z2X+DMoMgzJOqqWT7pCcElDedaJuJpS/
+        OaKRgzykeS0kE33aDMkhHsoyh4qN4fX8aHCghSQKyC9xyJtItbDjhGwiyNMMUmiE9ypKL8j5nMiOUdvi
+        KIEGhRCP9JwWopHaZnzO4SPP+14kjKSaWuSQPdzDk4UhbiCkt38IFcUIEutWCBypJjftKIpR9af89SVi
+        FgbBQEhuOfqHctcXiEwyPOhJNd5nMR8OIrbAIcoREn3mmojLijsdqcY8q18XmhTEKAS3Hfd6wuOatXsv
+        c3WKsMsK8fhgYKATwePArY7QON47G4nGwajb/rdIJx+M6/rOBqjYiQAAAABJRU5ErkJggg==
 </value>
   </data>
   <data name="deleteToolStripMenuItem.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
@@ -1026,12 +1006,6 @@
   </data>
   <data name="changeToToolStripMenuItem.AccessibleName" xml:space="preserve">
     <value>changeToToolStripMenuItem</value>
-  </data>
-  <data name="changeToToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>212, 22</value>
-  </data>
-  <data name="changeToToolStripMenuItem.Text" xml:space="preserve">
-    <value>C&amp;hange To</value>
   </data>
   <data name="changeToElementToolStripMenuItem1.AccessibleName" xml:space="preserve">
     <value>changeToElementToolStripMenuItem1</value>
@@ -1105,6 +1079,12 @@
   <data name="changeToProcessingInstructionToolStripMenuItem.ToolTipText" xml:space="preserve">
     <value>Change the selected node into an XML processing instruction</value>
   </data>
+  <data name="changeToToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>212, 22</value>
+  </data>
+  <data name="changeToToolStripMenuItem.Text" xml:space="preserve">
+    <value>C&amp;hange To</value>
+  </data>
   <data name="toolStripMenuItem12.Size" type="System.Drawing.Size, System.Drawing">
     <value>209, 6</value>
   </data>
@@ -1143,12 +1123,6 @@
   </data>
   <data name="toolStripMenuItem6.Size" type="System.Drawing.Size, System.Drawing">
     <value>209, 6</value>
-  </data>
-  <data name="nudgeToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>212, 22</value>
-  </data>
-  <data name="nudgeToolStripMenuItem.Text" xml:space="preserve">
-    <value>&amp;Nudge</value>
   </data>
   <data name="upToolStripMenuItem.AccessibleName" xml:space="preserve">
     <value>upToolStripMenuItem</value>
@@ -1197,6 +1171,12 @@
   </data>
   <data name="rightToolStripMenuItem.ToolTipText" xml:space="preserve">
     <value>Move the selected node so it becomes the last child of the previous sibling.</value>
+  </data>
+  <data name="nudgeToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>212, 22</value>
+  </data>
+  <data name="nudgeToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Nudge</value>
   </data>
   <data name="toolStripMenuItem7.Size" type="System.Drawing.Size, System.Drawing">
     <value>209, 6</value>
@@ -1249,14 +1229,11 @@
   <data name="gCCollectToolStripMenuItem.Text" xml:space="preserve">
     <value>GC.Collect</value>
   </data>
-  <data name="viewToolStripMenuItem.ShortcutKeys" type="System.Windows.Forms.Keys, System.Windows.Forms">
-    <value>F12</value>
+  <data name="editToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>39, 20</value>
   </data>
-  <data name="viewToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>44, 20</value>
-  </data>
-  <data name="viewToolStripMenuItem.Text" xml:space="preserve">
-    <value>&amp;View</value>
+  <data name="editToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Edit</value>
   </data>
   <data name="expandAllToolStripMenuItem.AccessibleName" xml:space="preserve">
     <value>expandAllToolStripMenuItem</value>
@@ -1381,20 +1358,17 @@
   <data name="compareXMLFilesToolStripMenuItem.ToolTipText" xml:space="preserve">
     <value>Compare the current document with another document on disk and display the differences.</value>
   </data>
+  <data name="viewToolStripMenuItem.ShortcutKeys" type="System.Windows.Forms.Keys, System.Windows.Forms">
+    <value>F12</value>
+  </data>
+  <data name="viewToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>44, 20</value>
+  </data>
+  <data name="viewToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;View</value>
+  </data>
   <data name="insertToolStripMenuItem.AccessibleName" xml:space="preserve">
     <value>insertToolStripMenuItem</value>
-  </data>
-  <data name="insertToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>48, 20</value>
-  </data>
-  <data name="insertToolStripMenuItem.Text" xml:space="preserve">
-    <value>&amp;Insert</value>
-  </data>
-  <data name="elementToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>191, 22</value>
-  </data>
-  <data name="elementToolStripMenuItem.Text" xml:space="preserve">
-    <value>&amp;Element</value>
   </data>
   <data name="elementBeforeToolStripMenuItem.AccessibleName" xml:space="preserve">
     <value>elementBeforeToolStripMenuItem</value>
@@ -1426,11 +1400,11 @@
   <data name="elementChildToolStripMenuItem.Text" xml:space="preserve">
     <value>&amp;Child</value>
   </data>
-  <data name="attributeToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="elementToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>191, 22</value>
   </data>
-  <data name="attributeToolStripMenuItem.Text" xml:space="preserve">
-    <value>&amp;Attribute</value>
+  <data name="elementToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Element</value>
   </data>
   <data name="attributeBeforeToolStripMenuItem.AccessibleName" xml:space="preserve">
     <value>attributeBeforeToolStripMenuItem</value>
@@ -1462,11 +1436,11 @@
   <data name="attributeChildToolStripMenuItem.Text" xml:space="preserve">
     <value>&amp;Child</value>
   </data>
-  <data name="textToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="attributeToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>191, 22</value>
   </data>
-  <data name="textToolStripMenuItem.Text" xml:space="preserve">
-    <value>&amp;Text</value>
+  <data name="attributeToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Attribute</value>
   </data>
   <data name="textBeforeToolStripMenuItem.AccessibleName" xml:space="preserve">
     <value>textBeforeToolStripMenuItem</value>
@@ -1495,14 +1469,14 @@
   <data name="textChildToolStripMenuItem.Text" xml:space="preserve">
     <value>&amp;Child</value>
   </data>
-  <data name="commentToolStripMenuItem.AccessibleName" xml:space="preserve">
-    <value>commentToolStripMenuItem</value>
-  </data>
-  <data name="commentToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="textToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>191, 22</value>
   </data>
-  <data name="commentToolStripMenuItem.Text" xml:space="preserve">
-    <value>&amp;Comment</value>
+  <data name="textToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Text</value>
+  </data>
+  <data name="commentToolStripMenuItem.AccessibleName" xml:space="preserve">
+    <value>commentToolStripMenuItem</value>
   </data>
   <data name="commentBeforeToolStripMenuItem.AccessibleName" xml:space="preserve">
     <value>commentBeforeToolStripMenuItem</value>
@@ -1531,11 +1505,11 @@
   <data name="commentChildToolStripMenuItem.Text" xml:space="preserve">
     <value>&amp;Child</value>
   </data>
-  <data name="CDATAToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="commentToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>191, 22</value>
   </data>
-  <data name="CDATAToolStripMenuItem.Text" xml:space="preserve">
-    <value>C&amp;DATA</value>
+  <data name="commentToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Comment</value>
   </data>
   <data name="cdataBeforeToolStripMenuItem.AccessibleName" xml:space="preserve">
     <value>cdataBeforeToolStripMenuItem</value>
@@ -1564,11 +1538,11 @@
   <data name="cdataChildToolStripMenuItem.Text" xml:space="preserve">
     <value>&amp;Child</value>
   </data>
-  <data name="PIToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="CDATAToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>191, 22</value>
   </data>
-  <data name="PIToolStripMenuItem.Text" xml:space="preserve">
-    <value>&amp;Processing Instruction</value>
+  <data name="CDATAToolStripMenuItem.Text" xml:space="preserve">
+    <value>C&amp;DATA</value>
   </data>
   <data name="PIBeforeToolStripMenuItem.AccessibleName" xml:space="preserve">
     <value>PIBeforeToolStripMenuItem</value>
@@ -1597,14 +1571,20 @@
   <data name="PIChildToolStripMenuItem.Text" xml:space="preserve">
     <value>&amp;Child</value>
   </data>
+  <data name="PIToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>191, 22</value>
+  </data>
+  <data name="PIToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Processing Instruction</value>
+  </data>
+  <data name="insertToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>48, 20</value>
+  </data>
+  <data name="insertToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Insert</value>
+  </data>
   <data name="windowToolStripMenuItem.AccessibleName" xml:space="preserve">
     <value>windowToolStripMenuItem</value>
-  </data>
-  <data name="windowToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>63, 20</value>
-  </data>
-  <data name="windowToolStripMenuItem.Text" xml:space="preserve">
-    <value>&amp;Window</value>
   </data>
   <data name="newWindowToolStripMenuItem.AccessibleName" xml:space="preserve">
     <value>newWindowToolStripMenuItem</value>
@@ -1618,14 +1598,14 @@
   <data name="newWindowToolStripMenuItem.ToolTipText" xml:space="preserve">
     <value>Launch another instance of XML notepad</value>
   </data>
+  <data name="windowToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>63, 20</value>
+  </data>
+  <data name="windowToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Window</value>
+  </data>
   <data name="helpToolStripMenuItem.AccessibleName" xml:space="preserve">
     <value>helpToolStripMenuItem</value>
-  </data>
-  <data name="helpToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>44, 20</value>
-  </data>
-  <data name="helpToolStripMenuItem.Text" xml:space="preserve">
-    <value>&amp;Help</value>
   </data>
   <data name="contentsToolStripMenuItem.AccessibleName" xml:space="preserve">
     <value>contentsToolStripMenuItem</value>
@@ -1660,6 +1640,12 @@
   <data name="aboutXMLNotepadToolStripMenuItem.Text" xml:space="preserve">
     <value>&amp;About XML Notepad</value>
   </data>
+  <data name="helpToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>44, 20</value>
+  </data>
+  <data name="helpToolStripMenuItem.Text" xml:space="preserve">
+    <value>&amp;Help</value>
+  </data>
   <data name="toolStripMenuItemUpdate.AccessibleName" xml:space="preserve">
     <value>toolStripMenuItemUpdate</value>
   </data>
@@ -1672,9 +1658,367 @@
   <data name="toolStripMenuItemUpdate.ToolTipText" xml:space="preserve">
     <value>Click here to read message about software updates.</value>
   </data>
+  <data name="menuStrip1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="menuStrip1.ShowHelp" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="menuStrip1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>736, 24</value>
+  </data>
+  <data name="menuStrip1.TabIndex" type="System.Int32, mscorlib">
+    <value>7</value>
+  </data>
+  <data name="menuStrip1.Text" xml:space="preserve">
+    <value>menuStrip1</value>
+  </data>
+  <data name="&gt;&gt;menuStrip1.Name" xml:space="preserve">
+    <value>menuStrip1</value>
+  </data>
+  <data name="&gt;&gt;menuStrip1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.MenuStrip, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;menuStrip1.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;menuStrip1.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
   <metadata name="toolStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>0, 24</value>
   </metadata>
+  <data name="toolStripButtonNew.AccessibleName" xml:space="preserve">
+    <value>toolStripButtonNew</value>
+  </data>
+  <data name="toolStripButtonNew.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEFSURBVDhPrZHZasJQFEX9KfsP+hv2j8Q+iPjQWkQEBQVF
+        S22xFRwKIhqwDkhwwsZZ0zjEbMmFhHjQS6BdsJ8uaz2c63D8F4l8E3SxXAORTBWhZImNOhfowi0C0Xfc
+        ue/5kfibQD0TXyiDbKHBj0RfatQz8T6mmWyMuoxw6ot6Jkf1xCJGiLqMp0SRegxN0yArB0xmMgs4XZ7r
+        gWDsg7qM/UHFfKVAHK/4AX8kR12oJw1reY+RtEVLnPMDD89Z6kPZHSEtftEbLlFvS/yA/mhFP9xys0N/
+        skazN0NFGNsPWA/X6S9Q+/7BZ3VgP2A9nNCdolQf4bUs2gsY/31r3ID+aGfU/RNn3/X1lhW3+F8AAAAA
+        SUVORK5CYII=
+</value>
+  </data>
+  <data name="toolStripButtonNew.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
+    <value>Magenta</value>
+  </data>
+  <data name="toolStripButtonNew.Size" type="System.Drawing.Size, System.Drawing">
+    <value>23, 22</value>
+  </data>
+  <data name="toolStripButtonNew.Text" xml:space="preserve">
+    <value>&amp;New</value>
+  </data>
+  <data name="toolStripButtonNew.ToolTipText" xml:space="preserve">
+    <value>New file</value>
+  </data>
+  <data name="toolStripButtonOpen.AccessibleName" xml:space="preserve">
+    <value>toolStripButtonOpen</value>
+  </data>
+  <data name="toolStripButtonOpen.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJUSURBVDhPvZFbSBNgGIZ30UVXFmlRCEaWhF0MA0Oqi5Ck
+        k6KUZoWRJpSnDhiKbR7adOrmTk5dTTG36Zo6rSzDsEIoFImYpY4SU7OgsBQzQyVPT7CFZllX0QvP3fc+
+        /8f3CwT/I7klFqQ6K5cVZvL1NtJVJn6d+WtiUvSEJ6idpfOiCrJ1VlJlRqJTShDUW7QsR1Ot/I+vJKYb
+        iEhSE5ZQ6BL0dpmYGqtz8m3UysywEZtZTYNFtqwkPFFDWLyOkLhiBHWVGiZHq5eU54YMzDiSqa5QUFWa
+        h7Ekm7LCLK6pxBTL05ZKa0xKJj+ZFsrzQwboFYMjbll+E9wol/P1Q9lCuble6eS+rYBGq5zbVXnYjDlY
+        y6SY9Ve4rsugVCNGrxS5ZFVleYy/LXKuPdAqoaFaw9yAFAZlS3kjhf506EmBl0l01kZyMTYUgVGfw5c+
+        BbxTcadGTfsDlWvo59VfRIM9gtm2YKYeBvK6Usi5U/tdgnKdhM+vpAy2ZdJgVTHfL4HueFexMxbsx5lt
+        D2WqZR/jTbsZqd+ONMGHE0EerlsYNJmMdIm4aVHS8UQBPcnQfQY6TjL/9DDTjw8y0byH0QZ/Ptb4Ys9d
+        TVSwN/5b3VwCfYGY7pYsblkKoC8LnkfDs6NMt4Yw8SiQscYAhm1C3pu24FC5I4nbjN82z8WfKMpPo86s
+        wHE3EbtWsEC7agUt8pXcy15FbcZajGmeXL20kahDmwjw81oUaGWpaCVnyRfFkH7hmPMwpyODOHJgJ3t3
+        Cdkh9MHX2xOvDR6sW+PGevcfq/+rfAcxLu5fOUX98QAAAABJRU5ErkJggg==
+</value>
+  </data>
+  <data name="toolStripButtonOpen.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
+    <value>Magenta</value>
+  </data>
+  <data name="toolStripButtonOpen.Size" type="System.Drawing.Size, System.Drawing">
+    <value>23, 22</value>
+  </data>
+  <data name="toolStripButtonOpen.Text" xml:space="preserve">
+    <value>&amp;Open</value>
+  </data>
+  <data name="toolStripButtonOpen.ToolTipText" xml:space="preserve">
+    <value>Open a file</value>
+  </data>
+  <data name="toolStripButtonSave.AccessibleName" xml:space="preserve">
+    <value>toolStripButtonSave</value>
+  </data>
+  <data name="toolStripButtonSave.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAImSURBVDhPrZLfS5NhFMfff8H7boIuuq2pMZyL6eAt11BW
+        DcOK6NcbaZamyzRJsTKN9qYbaFOcOmm12ohNNPIHmCIlokwlKzNXtMShpthEMPjGeaT3YbvYTR04l5/P
+        ec73OYLwP6q3JwrqgH8DPu86nrpX0dkRQYtjEXbbd8jWEO7XzqO66hMqyt+jtGQa164GoQgIHBwAbI1b
+        SFSbW9sw5A7iRO5L1orA+2KNCerrfsYzShEcWd3EQdMrqFQSzMc9XOB+ssIE1VU/4jlWf+Ev4TUkGwMo
+        v7mAo6YuLnC2LTHBDcvneDYGnpqLYK/oRXHRLHKynVzQ3BRmgsIr0wnh0WAYu3RuSNI4jEYHFzQ2fGMC
+        6eJ4Qnhg7CuS0jpw8tQbZGXZueBB/QL6+4DeHuDMuXcwnx5haVNgtDM9mybvwEM4Zn4NUZS54E7NHLoD
+        gM8LdLl+Q7b+Qu29ZRYqBUY7F+QHFfhIjh96fR0X3KqYhecZ0O7cht0WhSGvKKZNZy3Iu1y5A2f7oT/s
+        gU5XwwWW0hm0O4GGR1E2mSBBEJCsETHxcQkz88uQSu4i0+BjsCbDBa22kgvoLB2PoTybBARfKnuID6EV
+        hBbXcf22jBSdC5qMTqSkt0KTVsYFBfmTkK0bDN6j92D3fhHPu4cR6BtF/9AYRt5O4JDRDJW2Danprdin
+        boZaXRwruHB+mJ0nXRgdCf0zfRWlTYHRzjSVmuADqYVc8C/1B5ROO2qUNK0BAAAAAElFTkSuQmCC
+</value>
+  </data>
+  <data name="toolStripButtonSave.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
+    <value>Magenta</value>
+  </data>
+  <data name="toolStripButtonSave.Size" type="System.Drawing.Size, System.Drawing">
+    <value>23, 22</value>
+  </data>
+  <data name="toolStripButtonSave.Text" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="toolStripButtonSave.ToolTipText" xml:space="preserve">
+    <value>Save current file</value>
+  </data>
+  <data name="toolStripButtonUndo.AccessibleName" xml:space="preserve">
+    <value>toolStripButtonUndo</value>
+  </data>
+  <data name="toolStripButtonUndo.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFOSURBVDhPzZA9S8NgFIX7k7J3eWenTFIn0y2LkLGLNoOI
+        IEgWpYNih9rW4hCJ2pIIrTQKWpqGFkkHPyJit5r3Hxy5b0Bom2Lr5IE73XOe+5FK/Wv5bxxntxy1JsdV
+        l6MXcEx75oqChslx1ODYv4iLQJftORCjyjEaR6J5/RiJsHoYgWk+mGoirVpYyYc4dSI07mPfhPQqh/kQ
+        wfHisGKEYFoLTG0hu93Eql4HU4qQdzlqSQCtEEIrcGhFDvUgAlNMUSdWX5jfR59IZ0tii2MnAUATZZ0m
+        x5CNzXO43vOEkbYRADsBIOshJC2G0CYEHL6OZwBrOyFKza9ZAMvRzfSwFiTFhJQxIcnGj/El/BA9+oHT
+        Gc0CfpPjeqAhdOJ0byGt5+/E9LIdLAcYBEOU6wMRzmz5y4VJdrsvwnLOR8VylwfUbp6wV+mg2/tDeBF9
+        AwKxC6YaCNLNAAAAAElFTkSuQmCC
+</value>
+  </data>
+  <data name="toolStripButtonUndo.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
+    <value>Magenta</value>
+  </data>
+  <data name="toolStripButtonUndo.Size" type="System.Drawing.Size, System.Drawing">
+    <value>23, 22</value>
+  </data>
+  <data name="toolStripButtonUndo.Text" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="toolStripButtonRedo.AccessibleName" xml:space="preserve">
+    <value>toolStripButtonRedo</value>
+  </data>
+  <data name="toolStripButtonRedo.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFkSURBVDhPzZBPSwJRFMX9KH0E17mZZbiaRYRBkUKLIQgG
+        N7YpXURFULgpApGE1IUUTFgoTmCkCWWZOIlBLizKXNS82yc48d7YH/9A6aoDb3XP+d3zrs32b2QS4aZG
+        OL4mJLKEcp1A74RuX1+ZjHCUs4Kbh99vNUa4rP4Bki4wxHQGp78Bh5KEpGhw+s6gbDP4YgxX90xAmm8M
+        klruBSYKDPIawe6KYCKQgmc5K0B2twZ3kODdY8hXTWgXDJJy2gsIt7ePTofw0HwWht1kBQ5PFHY5gtkt
+        BjVCUHdIQLvztnDGAox74x3DfKmO+cV9EeZN5IDV8qdHKJo1MbnCMDYV6hg+tl4RTFubRVhtwC4HewF6
+        sdm+gYbWy9OXgR+M/5nX5pt5eGSsD4CLV5QWGtDzpf6G3xTP1ESLGf/5cAAu11JZQOIpA0btbnCQcVvE
+        3Hodrg0TmVxlcMCnDnQDiZPq8IBB9AGskwzRX7zCPAAAAABJRU5ErkJggg==
+</value>
+  </data>
+  <data name="toolStripButtonRedo.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
+    <value>Magenta</value>
+  </data>
+  <data name="toolStripButtonRedo.Size" type="System.Drawing.Size, System.Drawing">
+    <value>23, 22</value>
+  </data>
+  <data name="toolStripButtonRedo.Text" xml:space="preserve">
+    <value>Redo</value>
+  </data>
+  <data name="toolStripButtonCut.AccessibleName" xml:space="preserve">
+    <value>toolStripButtonCut</value>
+  </data>
+  <data name="toolStripButtonCut.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFZSURBVDhPrZDNSwJBHIb9e/LiKfC20iGwy1z3EguRrJ32
+        ppdwIZA+ZQ4JkiRCiSgkG0lSaC1K2CWzL9ClzM0MIchDB49vzIigQdsGvafhN+/zzIfD8d+5rj0ge1jA
+        +Mw0TaSyuYnZj3ntdkBjSfR6XQ58DgbQNB1nlQt7AhYa03CsVzlg9vqQFBVG886+IJ8vg9IkOi8t6Jd1
+        EEmB0bi1Lzg9v+LPyOSOoKgUoijbh1kejQYH2dXZ6cFl9W8CFjkQ5jCRVRSKFfuCZusdkcwHiNrGSqIB
+        EqxDDN1gK2WgWH2yFt0bb5CjfYjhNrzSPmYXduANlLlEkHVs7pasBaHUM8hqG4KswUUo/KE0h0f7bDZJ
+        fAuDR+tReUIgKL8I1HHB8OeX1ssQJA0uQYLT6bYW+NdqwzKhmJ6b5+XEQQlujw9THh8i8bS1IJ45wYwv
+        CrdnERvbe9bl/8oXZbLccs9IXBMAAAAASUVORK5CYII=
+</value>
+  </data>
+  <data name="toolStripButtonCut.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
+    <value>Magenta</value>
+  </data>
+  <data name="toolStripButtonCut.Size" type="System.Drawing.Size, System.Drawing">
+    <value>23, 22</value>
+  </data>
+  <data name="toolStripButtonCut.Text" xml:space="preserve">
+    <value>Cut the selected node onto the clipboard</value>
+  </data>
+  <data name="toolStripButtonCopy.AccessibleName" xml:space="preserve">
+    <value>toolStripButtonCopy</value>
+  </data>
+  <data name="toolStripButtonCopy.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHXSURBVDhPvZHfS5NRAIb9U1IZYl3rfUhZUmCgeFFQkEZX
+        u9CrriLDIKsZC5xtC2vaZJt90y8inaTMXMsfTJ3r16RlUBtM5ft0Oaff5hM70mwr5kXQC8/VOe/zcjgl
+        Jf8aefIjWaSJkMAxEqBPfssdi0zh3b8mWy6MbdjPlfanVNc1Hy5xj4fyyunMHt32MTy+EOdbuw6XOEbn
+        RdETBmkBghGVB7aXSFMqrkkFp1fh8aiCcWhdcPFeNF/YJ/tz6zu7adTNFNF4QggK0zGwSlWLT5ATWF1e
+        cdjr28UwonJD+k7bkwj2V2uFfVrNceRplWNNwwIhMNnHxLu3khqrSpKV6AbvI2tYX8REqVNKC4LLG1wy
+        xDja9JzKhkEq6vv3Bdn3bqe03LLeGuaq6R33nSt56+oPjeVv2/iWNjFLc+jOPjoQqIkUH77Emf8UxR/8
+        ysTsZ9p797/3+kACvSnGhbthzt1cFJilGXR1PQeCqtOX/6DNuCgEWmaPuKKxFNliPKDifr3Ow0E/5bXG
+        4t/b3DEtBL8v/6LH9YayE4bigsZrXpI7GaxDASzuOczPZsRytmxyTFFac7u4oFbvobLBKaiot6E7Y6H8
+        VDdlJ7sorenkyPFbxQX/LT8B78LfVXHdDXoAAAAASUVORK5CYII=
+</value>
+  </data>
+  <data name="toolStripButtonCopy.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
+    <value>Magenta</value>
+  </data>
+  <data name="toolStripButtonCopy.Size" type="System.Drawing.Size, System.Drawing">
+    <value>23, 22</value>
+  </data>
+  <data name="toolStripButtonCopy.Text" xml:space="preserve">
+    <value>Copy the selected node onto the clipboard</value>
+  </data>
+  <data name="toolStripButtonPaste.AccessibleName" xml:space="preserve">
+    <value>toolStripButtonPaste</value>
+  </data>
+  <data name="toolStripButtonPaste.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJPSURBVDhPtZJbSNNhGMb/0IXdFB2oq64KopsoIqguMgqz
+        MG2xSMxouYg5KZmyNDdSc6bo8rQ0bYs8DLV5qERRKRpC4uis4YwOEqmRa1k7eJhm8Yv9ZdS0iC564OG7
+        eL/n977vxycI/0PdbblYb+poqdKgijvA/HqQmmuL+dVVhcdwOeqYcFxjeKCAVEU4xTlqrui1GHJSRC8A
+        +NxNzHga8bnqMVeomRyrITVewoueNM6fiSRNvhVH9wnGOtaikh1cCPCHZzwWynOP02srwP2+lNEBLW9t
+        J2k1SYiPDaUufQ1PiwUSjs5bqbGmcA7gvoE+XUamOgZtYjTnEqSoFRKS5JEoY8MoUa0TATERocGA+ko9
+        0+4Gpp1GJkfycD5PxF6zUnR/9Qp6K5bwyBAihv0O27E5GGA25jLlrGJqKJvJl6eZeHYYd9tSiqo7yDO2
+        cOFyA2l6M0k6E/EaA7Lk/GBAZZmO8WEDEwMKxh9H4r2/hY+3V4nhgGZmv+Hy+BgadRGtzCIqTvsTYirK
+        wP0qG+/DcLxdG/F0rma4WhA7+1V5q1u00WKlf9Ahhu/22Nknlc9ByvI1fO47i8e6AXf7cpxNIQxeF8Sx
+        v85+54vXx9AHF/1vHNj63hERm0S4VM6e/YcI3bkLoeRiCs4HStzty/jUvJiR2kXYywVUOpM4dmCCqxYr
+        peZOWrvs4un39k3rES5lJosfJPDKASs0hqDO92yvxXDTnV4sHU+CAUUZp1DJJMile4navU0s+F/bv3Og
+        2+8sAv6kI8os8cLfPD/3z/oBkzX42aEC5yQAAAAASUVORK5CYII=
+</value>
+  </data>
+  <data name="toolStripButtonPaste.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
+    <value>Magenta</value>
+  </data>
+  <data name="toolStripButtonPaste.Size" type="System.Drawing.Size, System.Drawing">
+    <value>23, 22</value>
+  </data>
+  <data name="toolStripButtonPaste.Text" xml:space="preserve">
+    <value>Paste the clipboard XML fragment as children of the selected node</value>
+  </data>
+  <data name="toolStripButtonDelete.AccessibleName" xml:space="preserve">
+    <value>toolStripButtonDelete</value>
+  </data>
+  <data name="toolStripButtonDelete.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFtSURBVDhPrZA/SwJxGMd93sHvHfgC9DTLIbSyLXIs+qNY
+        U4vtZtbcHuHY1hC5BA1tRbenQUGk0onpKWb+ubNTTOMbXipqWlp94DMcz3OfB34azX9R9XtR25iCcsOj
+        dzY09VmGdzOhZmMoBX8ZUgJ+vE2QatXG0Pju3WlRCfhRX+H6z2X+DMoMgzJOqqWT7pCcElDedaJuJpS/
+        OaKRgzykeS0kE33aDMkhHsoyh4qN4fX8aHCghSQKyC9xyJtItbDjhGwiyNMMUmiE9ypKL8j5nMiOUdvi
+        KIEGhRCP9JwWopHaZnzO4SPP+14kjKSaWuSQPdzDk4UhbiCkt38IFcUIEutWCBypJjftKIpR9af89SVi
+        FgbBQEhuOfqHctcXiEwyPOhJNd5nMR8OIrbAIcoREn3mmojLijsdqcY8q18XmhTEKAS3Hfd6wuOatXsv
+        c3WKsMsK8fhgYKATwePArY7QON47G4nGwajb/rdIJx+M6/rOBqjYiQAAAABJRU5ErkJggg==
+</value>
+  </data>
+  <data name="toolStripButtonDelete.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
+    <value>Magenta</value>
+  </data>
+  <data name="toolStripButtonDelete.Size" type="System.Drawing.Size, System.Drawing">
+    <value>23, 22</value>
+  </data>
+  <data name="toolStripButtonDelete.Text" xml:space="preserve">
+    <value>Delete the selected node</value>
+  </data>
+  <data name="toolStripSeparator4.Size" type="System.Drawing.Size, System.Drawing">
+    <value>6, 25</value>
+  </data>
+  <data name="toolStripButtonNudgeUp.AccessibleName" xml:space="preserve">
+    <value>toolStripButtonNudgeUp</value>
+  </data>
+  <data name="toolStripButtonNudgeUp.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADdSURBVDhPY2CgJliw/uh/dDx3zaH/M1fs/T992W4wja4H
+        BSzedOL/7z//wfjbz39g/P7L3/8vPvz5/+D17/+mnsn4DVi65SSKASxMLXAD1u4+T9gAZBeANMMw0QaA
+        XPAdajM6JsoAkAs+fvsLxq8+/AFrvPvix/+TNz7+7196iLABoFB/9fEPBEMNOHnt0/+tJ14RZ8Cc1QfB
+        GjceuArGIAPmbzgF1kyUATOW7/2fVLsajCNLl4INcE2Z9d8masp/o+A+wgagA5AB6GJ4AboN6Aagy1Mf
+        wGwgRA8uAAD17vvlGQL3XQAAAABJRU5ErkJggg==
+</value>
+  </data>
+  <data name="toolStripButtonNudgeUp.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
+    <value>Magenta</value>
+  </data>
+  <data name="toolStripButtonNudgeUp.Size" type="System.Drawing.Size, System.Drawing">
+    <value>23, 22</value>
+  </data>
+  <data name="toolStripButtonNudgeUp.Text" xml:space="preserve">
+    <value>Nudge up - move the selected node before its previous sibling or before its parent if it has no previous sibling</value>
+  </data>
+  <data name="toolStripButtonNudgeDown.AccessibleName" xml:space="preserve">
+    <value>toolStripButtonNudgeDown</value>
+  </data>
+  <data name="toolStripButtonNudgeDown.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADRSURBVDhPY2CgJjD1TP5PDE07gG4DC1MLCh9dniBAN4Ag
+        WLD+6H9kDDJg7ppD/2eu2Pt/+rLdYBpdDwpYvOnE/99//oPxt5//wAa8//L3/4sPf/4/eP37P0EvLN1y
+        EqcBa3efJ2wAPhcQZQDIBd+hGtExUQaAXPDx218wRtZ88sbH//1LDxE2ABTyrz7+geAPfyCar336v/XE
+        K+IMmLP6IFjjxgNX4Xj+hlNgzUQZMGP53v9JtavBOLJ06X//nAX/XVNm/beJmvLfKLiPsAEDAgAThvq/
+        YHtB/QAAAABJRU5ErkJggg==
+</value>
+  </data>
+  <data name="toolStripButtonNudgeDown.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
+    <value>Magenta</value>
+  </data>
+  <data name="toolStripButtonNudgeDown.Size" type="System.Drawing.Size, System.Drawing">
+    <value>23, 22</value>
+  </data>
+  <data name="toolStripButtonNudgeDown.Text" xml:space="preserve">
+    <value>Nudge down - move the selected node after its next sibling, or after its parent if it has no next sibling</value>
+  </data>
+  <data name="toolStripButtonNudgeLeft.AccessibleName" xml:space="preserve">
+    <value>toolStripButtonNudgeLeft</value>
+  </data>
+  <data name="toolStripButtonNudgeLeft.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADWSURBVDhPY2AYHmDB+qP/0fHcNYf+z1yx9//0ZbvBNEid
+        qWcyCg0Hized+P/7z38w/vbzHxi///L3/4sPf/4/eP37P4YGdLB0y0kUA1iYWuAGrN19HsMAdD6KC0Ca
+        CRmAAUAu+A61mRAGqccwEOSCj9/+gjFM4d0XP/6fvPHxf//SQ4RdAAr1Vx//QPCHP2ADTl779H/riVdY
+        DUDnM8xZfRCsceOBq3A8f8MpsGZsBmCAGcv3/k+qXQ3GkaVL//vnLPjvmjLrv03UlP9GwX1wA9DpUQAB
+        AHhP/HjUX4lCAAAAAElFTkSuQmCC
+</value>
+  </data>
+  <data name="toolStripButtonNudgeLeft.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
+    <value>Magenta</value>
+  </data>
+  <data name="toolStripButtonNudgeLeft.Size" type="System.Drawing.Size, System.Drawing">
+    <value>23, 22</value>
+  </data>
+  <data name="toolStripButtonNudgeLeft.Text" xml:space="preserve">
+    <value>Nudge left - move the selected node out to the same level as its parent</value>
+  </data>
+  <data name="toolStripButtonNudgeRight.AccessibleName" xml:space="preserve">
+    <value>toolStripButtonNudgeRight</value>
+  </data>
+  <data name="toolStripButtonNudgeRight.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADTSURBVDhPY2AYHsDUM/k/Mr1g/dH/6HjumkP/Z67Y+3/6
+        st1gGt0MFLB404n/v//8B+NvP/+B8fsvf/+/+PDn/4PXv//DLIIDdIGlW06iGMDC1AI3YO3u85gGoAN0
+        F4AMAGGcBsAEYArxYawGoAOQCz5++wvGrz78gWs+eePj//6lhzANQBcAhfqrj38gGGrAyWuf/m898Qq7
+        AehgzuqDYI0bD1yF4/kbToE1YzUAPR3MWL73f1LtajCOLF363z9nwX/XlFn/baKm/DcK7sM0YIQDADFT
+        +qZYTqoUAAAAAElFTkSuQmCC
+</value>
+  </data>
+  <data name="toolStripButtonNudgeRight.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
+    <value>Magenta</value>
+  </data>
+  <data name="toolStripButtonNudgeRight.Size" type="System.Drawing.Size, System.Drawing">
+    <value>23, 22</value>
+  </data>
+  <data name="toolStripButtonNudgeRight.Text" xml:space="preserve">
+    <value>Nudge right - move the selected node to become the last child of its previous sibling</value>
+  </data>
+  <data name="toolStripSeparator1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>6, 25</value>
+  </data>
   <data name="toolStrip1.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 24</value>
   </data>
@@ -1701,338 +2045,6 @@
   </data>
   <data name="&gt;&gt;toolStrip1.ZOrder" xml:space="preserve">
     <value>4</value>
-  </data>
-  <data name="toolStripButtonNew.AccessibleName" xml:space="preserve">
-    <value>toolStripButtonNew</value>
-  </data>
-  <data name="toolStripButtonNew.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAELSURBVDhPrZDJasJQGIXzUvoO9TX0jcQuSulCLUUECwot
-        KtrSAbQWRDTg0CLBCY1xqmkcYo7c8ItJYy9Z+MHhLu453+IXzkbypY6/SeRriKXLiKaKZqh6Gjb4j+v4
-        M7y+AF9y/yRS3UkomkbmvcaXxLMVqjsJhh/N8SE0sXP38El1J1t9Z0oOIprYiSQLVLdjGAZUbYOhopoC
-        z4X/tOAm8UoTO+uNjslcgzSY8wVXsTxNjug7Awt1jb68RFOa8AWXtxmaHdFWW8jTX7R7M1RbMl/APq2w
-        w81+VugMF6i3FZTEgXuB9XBfnSkqjRHeyl33AuvhxO8xitU+ch+SOwF7eeEK2Keb0OQcCMIe3/X1lqrb
-        NIsAAAAASUVORK5CYII=
-</value>
-  </data>
-  <data name="toolStripButtonNew.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
-    <value>Magenta</value>
-  </data>
-  <data name="toolStripButtonNew.Size" type="System.Drawing.Size, System.Drawing">
-    <value>23, 22</value>
-  </data>
-  <data name="toolStripButtonNew.Text" xml:space="preserve">
-    <value>&amp;New</value>
-  </data>
-  <data name="toolStripButtonNew.ToolTipText" xml:space="preserve">
-    <value>New file</value>
-  </data>
-  <data name="toolStripButtonOpen.AccessibleName" xml:space="preserve">
-    <value>toolStripButtonOpen</value>
-  </data>
-  <data name="toolStripButtonOpen.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJYSURBVDhPvZFbSBNQHIf30ENPFmlRCEWWhD0MA0Oqh5Ck
-        m6KUZoWRJpS3LhiKbVPbvE53c+pKh7lN19RptTIMK4RCkQgtdZSYmgVFpZgZKnn7GptokkEP0R9+L+ec
-        7zs/zhH8l8kpMSPTWriSbyJPZ0WiNDK/9XcTnawjLF7lhC6IKsh0yFKyDUQllyCoN2tYLo218j/ekiAp
-        JTxRRWh8oUvQ22VkcrTOmR8jFqaHDFhNKmzm7GUlYQlqQuO0BMcWI6irVDMxUr0Env1UyrQ9ieqKfKrK
-        cjGUZKIvzOC6UkyxPHWptMaoYOKLcQGec8D0isEeu2x+E9wsl/P9o34BbqpXOPPAWkCDRc6dqlyshiws
-        ehkm3VVuaNMoU4vRKUQuWZU+l7F3Rc7aAy1SbNVqZgdkMJi9NG8da/0S6EmGV4l01kZwKSYEgUGXxbe+
-        fHiv5G6NiraHStehX6u/jIL2cGZag5h8FMCbSiHnTx9wCcq1Ur6+ljHYmo7NomSuXwrdcS6wM8YBnmCm
-        LYTJ5v2MNe5huH4HsnhvTgZ6uN6iVJ3OcJeIW2YFHU8dTXqSHIKz0HGKuWdHmHpyiPGmvYzY/Phc40N7
-        zmoig7zw2+bmEugKxHQ3Z3DbXAB9GfDCUff5MaZaghl/HMBogz9DViEfjFuxK92Rxm7Bd7vn4k8U5aVS
-        Z8rHfi+Bdo1gIW3KFTTLV3I/cxW1aWsxpHpy7fImIg9vxt9346JAk52CRnqOPFE0kovHnQ9zJiKQowd3
-        sW+3kJ1Cb3y8PNm4wYN1a9xY7z5f/d+MQPATMS7uX9kMtOAAAAAASUVORK5CYII=
-</value>
-  </data>
-  <data name="toolStripButtonOpen.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
-    <value>Magenta</value>
-  </data>
-  <data name="toolStripButtonOpen.Size" type="System.Drawing.Size, System.Drawing">
-    <value>23, 22</value>
-  </data>
-  <data name="toolStripButtonOpen.Text" xml:space="preserve">
-    <value>&amp;Open</value>
-  </data>
-  <data name="toolStripButtonOpen.ToolTipText" xml:space="preserve">
-    <value>Open a file</value>
-  </data>
-  <data name="toolStripButtonSave.AccessibleName" xml:space="preserve">
-    <value>toolStripButtonSave</value>
-  </data>
-  <data name="toolStripButtonSave.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIvSURBVDhPrZLdS9NRGMd//0L33QRddFtTYzgXq8GvXENZ
-        Ngwrwl5+kWZpukwTFSvTqPkG2QqXTlqtJuGkIl/AFCkRZSpZmrmiJQ41xSaCwdfznP3yuIouogeem8P5
-        fM55XqT/Es+fhUHpa11Ci3cRD93zaGoM4a5jGnW1X2C/FcD18kmUloyjsOAt8nJHcP6cHyouSQR2dQK1
-        NSv4WyyvrMKU2oVDqU95qrgkeZ8scEFlxTf16u9BcGh+GbssL6DRKLAe9AiB+8EcF5SWfFWvR8dP+GNw
-        ATFmHwouTeGApVkInA0zXHDR9kFFRGyEhydC2CZ7kZM9huQkpxDU3w5yQdbZERWLxK9wnz+IzQY3FGUA
-        ZrNDCGqqP3OBcmpARf8Md/Z/wqb4Rhw+8gqJiXVCcKNyCh3tYKMEjh1/A+vRXt5tahjVTN+mlyNwN1Ks
-        LyHLdiG4UjaBNh/YDgDNrh9s7t9Rfm2WN5UaRjVnZvjX4f3JrTAaK4TgcuEYPI+A+85VtjhhmNKyo9KS
-        bkPamaIInMTgfR4YDGVCYMsbZTBQXRXmLxPEjhGjkzH4fgajk7NQcq9ij6mFw7rdLuj1RUJAa+m4g/Vv
-        k4Dg0/k38S4wh8D0Ii4U2xFrcDG4CbEJ96CLzxeCzIwhVvcSh7caPdiyQ8bjth742vvQ0d2P3teD2Gu2
-        QqNvQByDt2vrodXmRAtOnujh60kbRktCc6ZRUbepYVQzvUpJ8M64LCH495CkNZROO2pGLBMuAAAAAElF
-        TkSuQmCC
-</value>
-  </data>
-  <data name="toolStripButtonSave.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
-    <value>Magenta</value>
-  </data>
-  <data name="toolStripButtonSave.Size" type="System.Drawing.Size, System.Drawing">
-    <value>23, 22</value>
-  </data>
-  <data name="toolStripButtonSave.Text" xml:space="preserve">
-    <value>Save</value>
-  </data>
-  <data name="toolStripButtonSave.ToolTipText" xml:space="preserve">
-    <value>Save current file</value>
-  </data>
-  <data name="toolStripButtonUndo.AccessibleName" xml:space="preserve">
-    <value>toolStripButtonUndo</value>
-  </data>
-  <data name="toolStripButtonUndo.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFQSURBVDhPzZC/S8NAHMXzJ2Xvktkpk9TJdssiZOyizSAi
-        CJJF6aDYobZaHCJRWxIhlUZBS9PQIungj4iYreb+g+fdpYgllRInH9xy3+/7vHcn/G/5rwSnNwRNh+Cy
-        TzAICKajxWJG3SA4aBPsnieHgS66v0D0E4JoEvPh1UPMzcp+DEn1ISkGcoqJpXKIYztG+y7Zm5FGAcZ9
-        DNtLzAU9pOYONXdQ3HSwrLUgFaqQt2mTeQC1EkKtEKhVmrxHkwsGP0fmkC+/RR/IFWu8xSFtwU0/xRJl
-        jSUnkLX1M7je08wia8MB1hyArIUQ1QTCmjDg+GWSAqxshag5n2mAVGJvZh/WgUiri3l6ZP178Tl85zP2
-        B3YvSgMWyXY9sBD2xOlVNq2Wb3l63QqyAUbBGPXWiJvzG372dKs75Ga55KNhutkBzetH7DR66A/+YF4s
-        QfgCArELpk3gWdoAAAAASUVORK5CYII=
-</value>
-  </data>
-  <data name="toolStripButtonUndo.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
-    <value>Magenta</value>
-  </data>
-  <data name="toolStripButtonUndo.Size" type="System.Drawing.Size, System.Drawing">
-    <value>23, 22</value>
-  </data>
-  <data name="toolStripButtonUndo.Text" xml:space="preserve">
-    <value>Undo</value>
-  </data>
-  <data name="toolStripButtonRedo.AccessibleName" xml:space="preserve">
-    <value>toolStripButtonRedo</value>
-  </data>
-  <data name="toolStripButtonRedo.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFkSURBVDhPzZBBSwJRFIX9Kf0E17lxGa5cRBgUKbQYgmBw
-        Y5vSRVQEhZsiEElIXUjBhIXiBEZaUJaJkxjkwqLMRc27/YLTvDdDJkqZqw681b3nO+dd2/+RToTbOuH4
-        hpDKEyoNAn0QrPHP0hnhqGAaNw87bzVBuKoNAMleMCRUBlewCYeUhlNS4AqcQdpmCCQYrh+YgLTeGZxy
-        pReYMgDuNYLdE8NEKAPfcl6A7F4F3jDBv8dQrOlQLg2AdNoLiFrpo9MRPLZexMJuugqHLw67O4bZLQY5
-        RpB3jBADKkzfFc2ZgHF/smtYLDcwv7gvzLyJO2S2tMYdxfM6JlcYxqYiXcOn9hvCWTNZmOWm0SjcC1BL
-        LesGCtqvz18L/GD8z7w2T+bmkbE+AC5e0bnQhFos91/4TclcXbSYCZ4PB+DyLFUEJJnRoNXv/w7S7kqY
-        W2/As6EjV6gO3+RA1ZA6qQ0PGFw22yeskwzRLTv71wAAAABJRU5ErkJggg==
-</value>
-  </data>
-  <data name="toolStripButtonRedo.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
-    <value>Magenta</value>
-  </data>
-  <data name="toolStripButtonRedo.Size" type="System.Drawing.Size, System.Drawing">
-    <value>23, 22</value>
-  </data>
-  <data name="toolStripButtonRedo.Text" xml:space="preserve">
-    <value>Redo</value>
-  </data>
-  <data name="toolStripButtonCut.AccessibleName" xml:space="preserve">
-    <value>toolStripButtonCut</value>
-  </data>
-  <data name="toolStripButtonCut.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFhSURBVDhPrZDNSwJBGMb378lLp8DbRofALnvdSyxEsnba
-        m17ChUD6lD0kSJIIJaKQbCRJobWshF0y+wJdytzMEII8dPD4NDsugVDbBj4w8M47z/ObeYcZu65rD8gd
-        FmFvqUzTRDqXH+n9qtduB0o8hV6vSwOfgwFUVcNZ5cIdwJISV3GsVWnA7PUhSDKM5p17QKGgQ1FS6Ly0
-        oF3WwQkSjMate8Dp+RUdI5s/giQr4HnRfdjSo9GgQevp1u2hZfl/AEtiMELDnCijWKq4BzRb74hmP8DJ
-        bawkG+BCdfDhG2ylDZSqT86ge+MNYqwPPtKGT9jH7MIOfEGdQlhRw+Zu2RkQTj+DW20Ts4pJTkEgnKFh
-        +5ixenb5s6ywXX6bRwCs9AeAzG2XBDD8+aV1HaxAXsQK8Hi8zoDAWm1oJrdPzc1Tc/KgDO+0HxNkRRMZ
-        Z0Aie4IZf4wEFrGxvedsHo8Y5gtlstxyKLnfnwAAAABJRU5ErkJggg==
-</value>
-  </data>
-  <data name="toolStripButtonCut.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
-    <value>Magenta</value>
-  </data>
-  <data name="toolStripButtonCut.Size" type="System.Drawing.Size, System.Drawing">
-    <value>23, 22</value>
-  </data>
-  <data name="toolStripButtonCut.Text" xml:space="preserve">
-    <value>Cut the selected node onto the clipboard</value>
-  </data>
-  <data name="toolStripButtonCopy.AccessibleName" xml:space="preserve">
-    <value>toolStripButtonCopy</value>
-  </data>
-  <data name="toolStripButtonCopy.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHgSURBVDhPvZHdS1pxGMfPn7IKieq63Y/RKw0aFF1ssEEv
-        dOVFXXUVFQ3Wlg4H2dSo7A21jnUiKiPFylwttMy9GXMNNgUrzinLrGN98zxaVgu7GOwLn5vf+X0/D8/v
-        MP8cbuEbJFiblzDMuDDAfcQbLYfklfSRyrejn3CirnUID0tr7peYrd5kLZHY2Tm6hudgcXjxrEF5v8Qw
-        66aixQew64DHL+C9fhrskgDTAg+jnUffLA/V+B7xojNwUzjAOUkg5eQ0BuEgikAoTILbaR/ZQX6tg0jW
-        GUZnstPHXscpFDMCWtg/aOz3Y3h+l86vp0ETArciIK9qgiCBOr6vtPdRRMQOH8F2YB9f/LvQTQWp1MHG
-        CM/WPl4qgsitmkROxSiyywcTAmnf46h4NVmu86Fe/RnvjNskuIxwKGLr9zEcmwfQsGuQPelJCYRwFF9/
-        huD+HoDT8wu2Tz/Q2pv4vc0jYcjVQTx/68PTtg1Cw65CVtqdEuSXVP9Fo2qDBGJ8vRAvYtN/BKtLgHlx
-        Dx9GncgqUqUe8q7UtK+Q4PrkS7pNy8gsUKQXVDbZETk5g27cBa15DZqxVZosldWGJWQ8fp1eUCS3xF/b
-        SGSX6yEr0yKruAuZhcp4uQMPHr1KL/hPYZgL78LfVeQiZg4AAAAASUVORK5CYII=
-</value>
-  </data>
-  <data name="toolStripButtonCopy.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
-    <value>Magenta</value>
-  </data>
-  <data name="toolStripButtonCopy.Size" type="System.Drawing.Size, System.Drawing">
-    <value>23, 22</value>
-  </data>
-  <data name="toolStripButtonCopy.Text" xml:space="preserve">
-    <value>Copy the selected node onto the clipboard</value>
-  </data>
-  <data name="toolStripButtonPaste.AccessibleName" xml:space="preserve">
-    <value>toolStripButtonPaste</value>
-  </data>
-  <data name="toolStripButtonPaste.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJXSURBVDhPtZJdSFNhHMYPdGE3RR/UVVcF0U0UEVQXGYWt
-        sNlikdii5SK2SckmS9tGas0cunRzadoW+THUprMSpUnREBqOvmdsRh8SOSPXsnY2N+eyeDrn3UaujCDo
-        gYcD73mf3/+Dl/ovcvZr4bihQW+LCrL8fUgez6+edgPmuqX2CIL+DkT8V+EbqUGJmANDpQKXdWoYK4uJ
-        k9GE2FCMtiEe6kYs2AlLkwLRyTaUSHh4MaTE2VNcKEWb4Xcew6R9NWTC/b8D2HA8ZEWj9ijcrhrQ7+sx
-        MaLGW9dx9Jl5kAgy0VG6Ck8NFAoO/zJSd1ttAkBfh65UiHJFHtSFuThTwIdCzINcxIVUkIU62RoCyMvO
-        TAd0NuswQ3dhJmBCdLwKgeeF8LYtJ/a0LoO7aREeGTNImHXWto3pAItJi+lAC6bHKhB9eRKRZwdB9y+G
-        vtWOKlMvzl3qglJngVxjhkRlhLCoOh3Q3KDBlM+IyIgYU4+5CN/fhI+3VpBwSvHZbwiGYhibCCJXeh45
-        +eqfELO+DPSrCoQfchAeXI/QwEr4WilSmVXzTSexyeqAZ9RPwneHvNjDFyUgDdUqfB4+jZBjHejbSxGw
-        ZWD0GkXa/jr7HV/CTOUPQXje+OEafodsgRwcJrxr7wFkbt8Bqu5CMQIPpEx4CT71LMR4+wJ4GynImJnZ
-        tlMdXGE6qLcMoG/QS76st25YC+pieRF5IKktpyxmFja38j3XaxK23XHDan+SDtCXnWBeGA8i/m7k7NxC
-        frDbZmdOVZvPBPAnHWK2zV74m5PX/1UU9QOTNfjZ1V1+MwAAAABJRU5ErkJggg==
-</value>
-  </data>
-  <data name="toolStripButtonPaste.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
-    <value>Magenta</value>
-  </data>
-  <data name="toolStripButtonPaste.Size" type="System.Drawing.Size, System.Drawing">
-    <value>23, 22</value>
-  </data>
-  <data name="toolStripButtonPaste.Text" xml:space="preserve">
-    <value>Paste the clipboard XML fragment as children of the selected node</value>
-  </data>
-  <data name="toolStripButtonDelete.AccessibleName" xml:space="preserve">
-    <value>toolStripButtonDelete</value>
-  </data>
-  <data name="toolStripButtonDelete.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFtSURBVDhPrY89T8JQFIZ7/0H/AT9A6/dgxK/NyKjxA6JO
-        LrojfszuxjC6ORhdTBzcNLKDJpoYgViCpRBESlssBMG8ntZKJBYJ6Ju8ubn3nPO853L/pkowgOrqKIyb
-        EOyn9lWb5PE+xFCd4FGMdAgyToJ4G2SWKwQy73bph8pUqy0IznU9dAZjnAADzHLxuBGkp0WUdnyo0cal
-        X0I4nb6iTbug9bNP2yD9OgRjXkCZtnw9P2wO+JImi1DmBCgEMV3Y9kGnUx/joRHMbmstVXtBfsuHXB+r
-        W20HYKpAA5kpF+ReVneWoHa5tZ73ApBoyHR6VkDuYBdPIzySPQyZzRYgVY5BWnFDFJjl1LoHqhy3hpTw
-        JRIEEgmU2vA6g/LhC8SGeTx0M8tJh0YlGkFiRkCcAiQnUGzJjbsuZjnhX2y6coE2E9c8uKegx2V3Y1/2
-        6hRRAslH+00B3yX6vbilQDPcfupMZmCctrKvfxXHfQCM6/rOB2jPzgAAAABJRU5ErkJggg==
-</value>
-  </data>
-  <data name="toolStripButtonDelete.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
-    <value>Magenta</value>
-  </data>
-  <data name="toolStripButtonDelete.Size" type="System.Drawing.Size, System.Drawing">
-    <value>23, 22</value>
-  </data>
-  <data name="toolStripButtonDelete.Text" xml:space="preserve">
-    <value>Delete the selected node</value>
-  </data>
-  <data name="toolStripSeparator4.Size" type="System.Drawing.Size, System.Drawing">
-    <value>6, 25</value>
-  </data>
-  <data name="toolStripButtonNudgeUp.AccessibleName" xml:space="preserve">
-    <value>toolStripButtonNudgeUp</value>
-  </data>
-  <data name="toolStripButtonNudgeUp.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADcSURBVDhPY6AqWLD+6H90PHfNof8zV+z9P33ZbjANVYod
-        LN504v/vP//B+NvPf2D8/svf/y8+/Pn/4PXv/6aeyfgNWLrlJIoBLEwtcAPW7j5P2ABkF4A0wzDRBoBc
-        8B1qMzom2gUfv/0F41dAW0Ea77748f/kjY//+5ceImwAKNRfffwDwVADTl779H/riVfEGTBn9UGwxo0H
-        roIxyID5G06BNRNlwIzle/8n1a4G48jSpWADXFNm/beJmvLfKLiPsAHoAGQAlEkcQLcB3QCSXUAygNlA
-        iB5MgIEBAPXu++U6tqTDAAAAAElFTkSuQmCC
-</value>
-  </data>
-  <data name="toolStripButtonNudgeUp.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
-    <value>Magenta</value>
-  </data>
-  <data name="toolStripButtonNudgeUp.Size" type="System.Drawing.Size, System.Drawing">
-    <value>23, 22</value>
-  </data>
-  <data name="toolStripButtonNudgeUp.Text" xml:space="preserve">
-    <value>Nudge up - move the selected node before its previous sibling or before its parent if it has no previous sibling</value>
-  </data>
-  <data name="toolStripButtonNudgeDown.AccessibleName" xml:space="preserve">
-    <value>toolStripButtonNudgeDown</value>
-  </data>
-  <data name="toolStripButtonNudgeDown.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADPSURBVDhPY6AqMPVM/k8MTTuAbgMLUwsKn2QXoBtAECxY
-        f/Q/MgYZMHfNof8zV+z9P33ZbjANVYodLN504v/vP//B+NvPf2AD3n/5+//Fhz//H7z+/Z+gF5ZuOYnT
-        gLW7zxM2AJ8LiDIA5ILvUI3omGgXfPz2F4yRNZ+88fF//9JDhA0Ahfyrj38gGOhssOZrn/5vPfGKOAPm
-        rD4I1rjxwFU4nr/hFFgzUQbMWL73f1LtajCOLF363z9nwX/XlFn/baKm/DcK7iNswAAABgYAE4b6vyOp
-        a8EAAAAASUVORK5CYII=
-</value>
-  </data>
-  <data name="toolStripButtonNudgeDown.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
-    <value>Magenta</value>
-  </data>
-  <data name="toolStripButtonNudgeDown.Size" type="System.Drawing.Size, System.Drawing">
-    <value>23, 22</value>
-  </data>
-  <data name="toolStripButtonNudgeDown.Text" xml:space="preserve">
-    <value>Nudge down - move the selected node after its next sibling, or after its parent if it has no next sibling</value>
-  </data>
-  <data name="toolStripButtonNudgeLeft.AccessibleName" xml:space="preserve">
-    <value>toolStripButtonNudgeLeft</value>
-  </data>
-  <data name="toolStripButtonNudgeLeft.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADSSURBVDhPYxgmYMH6o//R8dw1h/7PXLH3//Rlu8E0SJ2p
-        ZzIKDQeLN534//vPfzD+9vMfGL//8vf/iw9//j94/fs/hgZ0sHTLSRQDWJha4Aas3X0ewwC8LgBpJmQA
-        BgC54DvUZkIYpB6rCz5++wvGMIV3X/z4f/LGx//9Sw8RdgEo1F99/APBQGeDDDh57dP/rSdeYTUAw8A5
-        qw+CNW48cBWO5284BdZMlAtmLN/7P6l2NRhHli7975+z4L9ryqz/NlFT/hsF98ENQKdHAQgwMAAAeE/8
-        eBOhXeQAAAAASUVORK5CYII=
-</value>
-  </data>
-  <data name="toolStripButtonNudgeLeft.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
-    <value>Magenta</value>
-  </data>
-  <data name="toolStripButtonNudgeLeft.Size" type="System.Drawing.Size, System.Drawing">
-    <value>23, 22</value>
-  </data>
-  <data name="toolStripButtonNudgeLeft.Text" xml:space="preserve">
-    <value>Nudge left - move the selected node out to the same level as its parent</value>
-  </data>
-  <data name="toolStripButtonNudgeRight.AccessibleName" xml:space="preserve">
-    <value>toolStripButtonNudgeRight</value>
-  </data>
-  <data name="toolStripButtonNudgeRight.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADOSURBVDhPYxgmwNQz+T8yvWD90f/oeO6aQ/9nrtj7f/qy
-        3WAapA4nWLzpxP/ff/6D8bef/8D4/Ze//198+PP/wevf/2EWwQG6wNItJ1EMYGFqgRuwdvd5TAPQAboL
-        QAaAME4DYAIwhfgw0S74+O0vGL8C2grTfPLGx//9Sw8RDgNQqL/6+AeCoQacvPbp/9YTr7AbgA7mrD4I
-        1rjxwFU4nr/hFFgzXhfA6BnL9/5Pql0NxpGlS//75yz475oy679N1JT/RsF9hF0wogADAwAxU/qmDs+p
-        sQAAAABJRU5ErkJggg==
-</value>
-  </data>
-  <data name="toolStripButtonNudgeRight.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
-    <value>Magenta</value>
-  </data>
-  <data name="toolStripButtonNudgeRight.Size" type="System.Drawing.Size, System.Drawing">
-    <value>23, 22</value>
-  </data>
-  <data name="toolStripButtonNudgeRight.Text" xml:space="preserve">
-    <value>Nudge right - move the selected node to become the last child of its previous sibling</value>
-  </data>
-  <data name="toolStripSeparator1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>6, 25</value>
   </data>
   <data name="comboBoxLocation.AccessibleName" xml:space="preserve">
     <value>comboBoxLocation</value>
@@ -2076,11 +2088,26 @@
   <data name="tabPageTreeView.AccessibleName" xml:space="preserve">
     <value>tabPageTreeView</value>
   </data>
+  <data name="xmlTreeView1.AccessibleName" xml:space="preserve">
+    <value>xmlTreeView1</value>
+  </data>
+  <data name="xmlTreeView1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="xmlTreeView1.ShowHelp" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="xmlTreeView1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>732, 336</value>
+  </data>
+  <data name="xmlTreeView1.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
   <data name="&gt;&gt;xmlTreeView1.Name" xml:space="preserve">
     <value>xmlTreeView1</value>
   </data>
   <data name="&gt;&gt;xmlTreeView1.Type" xml:space="preserve">
-    <value>XmlNotepad.XmlTreeView, Microsoft.XmlNotepad, Version=2.9.0.7, Culture=neutral, PublicKeyToken=d2e0d325f5b08396</value>
+    <value>XmlNotepad.XmlTreeView, Microsoft.XmlNotepad, Version=2.9.0.26, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;xmlTreeView1.Parent" xml:space="preserve">
     <value>tabPageTreeView</value>
@@ -2107,7 +2134,7 @@
     <value>tabPageTreeView</value>
   </data>
   <data name="&gt;&gt;tabPageTreeView.Type" xml:space="preserve">
-    <value>XmlNotepad.NoBorderTabPage, Microsoft.XmlNotepad, Version=2.9.0.7, Culture=neutral, PublicKeyToken=d2e0d325f5b08396</value>
+    <value>XmlNotepad.NoBorderTabPage, Microsoft.XmlNotepad, Version=2.9.0.26, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;tabPageTreeView.Parent" xml:space="preserve">
     <value>tabControlViews</value>
@@ -2118,16 +2145,16 @@
   <data name="tabPageHtmlView.AccessibleName" xml:space="preserve">
     <value>tabPageHtmlView</value>
   </data>
-  <data name="&gt;&gt;xsltViewer.Name" xml:space="preserve">
+	<data name="&gt;&gt;xsltViewer.Name" xml:space="preserve">
     <value>xsltViewer</value>
   </data>
-  <data name="&gt;&gt;xsltViewer.Type" xml:space="preserve">
+	<data name="&gt;&gt;xsltViewer.Type" xml:space="preserve">
     <value>XmlNotepad.XsltViewer, Microsoft.XmlNotepad, Version=2.9.0.7, Culture=neutral, PublicKeyToken=d2e0d325f5b08396</value>
   </data>
-  <data name="&gt;&gt;xsltViewer.Parent" xml:space="preserve">
+	<data name="&gt;&gt;xsltViewer.Parent" xml:space="preserve">
     <value>tabPageHtmlView</value>
   </data>
-  <data name="&gt;&gt;xsltViewer.ZOrder" xml:space="preserve">
+	<data name="&gt;&gt;xsltViewer.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
   <data name="tabPageHtmlView.Location" type="System.Drawing.Point, System.Drawing">
@@ -2149,7 +2176,7 @@
     <value>tabPageHtmlView</value>
   </data>
   <data name="&gt;&gt;tabPageHtmlView.Type" xml:space="preserve">
-    <value>XmlNotepad.NoBorderTabPage, Microsoft.XmlNotepad, Version=2.9.0.7, Culture=neutral, PublicKeyToken=d2e0d325f5b08396</value>
+    <value>XmlNotepad.NoBorderTabPage, Microsoft.XmlNotepad, Version=2.9.0.26, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;tabPageHtmlView.Parent" xml:space="preserve">
     <value>tabControlViews</value>
@@ -2176,7 +2203,7 @@
     <value>tabControlViews</value>
   </data>
   <data name="&gt;&gt;tabControlViews.Type" xml:space="preserve">
-    <value>XmlNotepad.NoBorderTabControl, Microsoft.XmlNotepad, Version=2.9.0.7, Culture=neutral, PublicKeyToken=d2e0d325f5b08396</value>
+    <value>XmlNotepad.NoBorderTabControl, Microsoft.XmlNotepad, Version=2.9.0.26, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;tabControlViews.Parent" xml:space="preserve">
     <value>$this</value>
@@ -2184,66 +2211,27 @@
   <data name="&gt;&gt;tabControlViews.ZOrder" xml:space="preserve">
     <value>3</value>
   </data>
-  <data name="xmlTreeView1.AccessibleName" xml:space="preserve">
-    <value>xmlTreeView1</value>
-  </data>
-  <data name="xmlTreeView1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
-  </data>
-  <data name="xmlTreeView1.ShowHelp" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="xmlTreeView1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>732, 336</value>
-  </data>
-  <data name="xmlTreeView1.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;xmlTreeView1.Name" xml:space="preserve">
-    <value>xmlTreeView1</value>
-  </data>
-  <data name="&gt;&gt;xmlTreeView1.Type" xml:space="preserve">
-    <value>XmlNotepad.XmlTreeView, Microsoft.XmlNotepad, Version=2.9.0.7, Culture=neutral, PublicKeyToken=d2e0d325f5b08396</value>
-  </data>
-  <data name="&gt;&gt;xmlTreeView1.Parent" xml:space="preserve">
-    <value>tabPageTreeView</value>
-  </data>
-  <data name="&gt;&gt;xmlTreeView1.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="xsltViewer.AccessibleName" xml:space="preserve">
+	<data name="xsltViewer.AccessibleName" xml:space="preserve">
     <value>xsltViewer</value>
   </data>
-  <data name="xsltViewer.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Fill</value>
-  </data>
-  <data name="xsltViewer.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
-  </data>
-  <data name="xsltViewer.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>0, 0, 0, 0</value>
-  </data>
-  <data name="xsltViewer.ShowHelp" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="xsltViewer.Size" type="System.Drawing.Size, System.Drawing">
-    <value>736, 339</value>
-  </data>
-  <data name="xsltViewer.TabIndex" type="System.Int32, mscorlib">
-    <value>12</value>
-  </data>
-  <data name="&gt;&gt;xsltViewer.Name" xml:space="preserve">
-    <value>xsltViewer</value>
-  </data>
-  <data name="&gt;&gt;xsltViewer.Type" xml:space="preserve">
-    <value>XmlNotepad.XsltViewer, Microsoft.XmlNotepad, Version=2.9.0.7, Culture=neutral, PublicKeyToken=d2e0d325f5b08396</value>
-  </data>
-  <data name="&gt;&gt;xsltViewer.Parent" xml:space="preserve">
-    <value>tabPageHtmlView</value>
-  </data>
-  <data name="&gt;&gt;xsltViewer.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
+	<data name="xsltViewer.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+		<value>Fill</value>
+	</data>
+	<data name="xsltViewer.Location" type="System.Drawing.Point, System.Drawing">
+		<value>0, 0</value>
+	</data>
+	<data name="xsltViewer.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+		<value>0, 0, 0, 0</value>
+	</data>
+	<data name="xsltViewer.ShowHelp" type="System.Boolean, mscorlib">
+		<value>True</value>
+	</data>
+	<data name="xsltViewer.Size" type="System.Drawing.Size, System.Drawing">
+		<value>736, 339</value>
+	</data>
+	<data name="xsltViewer.TabIndex" type="System.Int32, mscorlib">
+		<value>12</value>
+	</data>
   <data name="resizer.AccessibleName" xml:space="preserve">
     <value>TaskResizer</value>
   </data>
@@ -2263,7 +2251,7 @@
     <value>resizer</value>
   </data>
   <data name="&gt;&gt;resizer.Type" xml:space="preserve">
-    <value>XmlNotepad.PaneResizer, Microsoft.XmlNotepad, Version=2.9.0.7, Culture=neutral, PublicKeyToken=d2e0d325f5b08396</value>
+    <value>XmlNotepad.PaneResizer, Microsoft.XmlNotepad, Version=2.9.0.26, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;resizer.Parent" xml:space="preserve">
     <value>$this</value>
@@ -2287,7 +2275,7 @@
     <value>tabPageTaskList</value>
   </data>
   <data name="&gt;&gt;tabPageTaskList.Type" xml:space="preserve">
-    <value>XmlNotepad.NoBorderTabPage, Microsoft.XmlNotepad, Version=2.9.0.7, Culture=neutral, PublicKeyToken=d2e0d325f5b08396</value>
+    <value>XmlNotepad.NoBorderTabPage, Microsoft.XmlNotepad, Version=2.9.0.26, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="tabPageDynamicHelp.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 0</value>
@@ -2305,7 +2293,7 @@
     <value>tabPageDynamicHelp</value>
   </data>
   <data name="&gt;&gt;tabPageDynamicHelp.Type" xml:space="preserve">
-    <value>XmlNotepad.NoBorderTabPage, Microsoft.XmlNotepad, Version=2.9.0.7, Culture=neutral, PublicKeyToken=d2e0d325f5b08396</value>
+    <value>XmlNotepad.NoBorderTabPage, Microsoft.XmlNotepad, Version=2.9.0.26, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="_taskList.AccessibleName" xml:space="preserve">
     <value>taskList</value>
@@ -2332,7 +2320,7 @@
     <value>_taskList</value>
   </data>
   <data name="&gt;&gt;_taskList.Type" xml:space="preserve">
-    <value>XmlNotepad.TaskList, Microsoft.XmlNotepad, Version=2.9.0.7, Culture=neutral, PublicKeyToken=d2e0d325f5b08396</value>
+    <value>XmlNotepad.TaskList, Microsoft.XmlNotepad, Version=2.9.0.26, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="_dynamicHelpViewer.AccessibleName" xml:space="preserve">
     <value>dynamicHelpViewer</value>
@@ -2353,11 +2341,29 @@
     <value>_dynamicHelpViewer</value>
   </data>
   <data name="&gt;&gt;_dynamicHelpViewer.Type" xml:space="preserve">
-    <value>XmlNotepad.XsltControl, Microsoft.XmlNotepad, Version=2.9.0.7, Culture=neutral, PublicKeyToken=d2e0d325f5b08396</value>
+    <value>XmlNotepad.XsltControl, Microsoft.XmlNotepad, Version=2.9.0.26, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="xsltViewer.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="xsltViewer.Size" type="System.Drawing.Size, System.Drawing">
+    <value>701, 403</value>
+  </data>
+  <data name="xsltViewer.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;xsltViewer.Name" xml:space="preserve">
+    <value>xsltViewer</value>
+  </data>
+  <data name="&gt;&gt;xsltViewer.Type" xml:space="preserve">
+    <value>XmlNotepad.XsltViewer, Microsoft.XmlNotepad, Version=2.9.0.26, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <metadata name="statusStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>688, 17</value>
   </metadata>
+  <data name="toolStripStatusLabel1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>0, 17</value>
+  </data>
   <data name="statusStrip1.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 502</value>
   </data>
@@ -2381,15 +2387,6 @@
   </data>
   <data name="&gt;&gt;statusStrip1.ZOrder" xml:space="preserve">
     <value>1</value>
-  </data>
-  <data name="toolStripStatusLabel1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>0, 17</value>
-  </data>
-  <data name="copyXPathToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>212, 22</value>
-  </data>
-  <data name="copyXPathToolStripMenuItem.Text" xml:space="preserve">
-    <value>Copy &amp;XPath</value>
   </data>
   <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
@@ -3624,6 +3621,12 @@
   <data name="&gt;&gt;ctxMenuItemCopy.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="&gt;&gt;ctxMenuItemCopyXPath.Name" xml:space="preserve">
+    <value>ctxMenuItemCopyXPath</value>
+  </data>
+  <data name="&gt;&gt;ctxMenuItemCopyXPath.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <data name="&gt;&gt;ctxMenuItemPaste.Name" xml:space="preserve">
     <value>ctxMenuItemPaste</value>
   </data>
@@ -3996,10 +3999,34 @@
   <data name="&gt;&gt;copyToolStripMenuItem.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="&gt;&gt;copyXPathToolStripMenuItem.Name" xml:space="preserve">
+    <value>copyXPathToolStripMenuItem</value>
+  </data>
+  <data name="&gt;&gt;copyXPathToolStripMenuItem.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;toolStripMenuItem14.Name" xml:space="preserve">
+    <value>toolStripMenuItem14</value>
+  </data>
+  <data name="&gt;&gt;toolStripMenuItem14.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <data name="&gt;&gt;pasteToolStripMenuItem.Name" xml:space="preserve">
     <value>pasteToolStripMenuItem</value>
   </data>
   <data name="&gt;&gt;pasteToolStripMenuItem.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pasteBeforeToolStripMenuItem.Name" xml:space="preserve">
+    <value>pasteBeforeToolStripMenuItem</value>
+  </data>
+  <data name="&gt;&gt;pasteBeforeToolStripMenuItem.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pasteAfterToolStripMenuItem.Name" xml:space="preserve">
+    <value>pasteAfterToolStripMenuItem</value>
+  </data>
+  <data name="&gt;&gt;pasteAfterToolStripMenuItem.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;toolStripMenuItem5.Name" xml:space="preserve">
@@ -4559,18 +4586,6 @@
   </data>
   <data name="&gt;&gt;toolStripStatusLabel1.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripStatusLabel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;copyXPathToolStripMenuItem.Name" xml:space="preserve">
-    <value>copyXPathToolStripMenuItem</value>
-  </data>
-  <data name="&gt;&gt;copyXPathToolStripMenuItem.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;ctxMenuItemCopyXPath.Name" xml:space="preserve">
-    <value>ctxMenuItemCopyXPath</value>
-  </data>
-  <data name="&gt;&gt;ctxMenuItemCopyXPath.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;$this.Name" xml:space="preserve">
     <value>FormMain</value>

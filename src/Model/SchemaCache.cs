@@ -206,8 +206,13 @@ namespace XmlNotepad
 
         public void Clear()
         {
+            bool hadSchemas = uriMap.Count > 0;
             namespaceMap.Clear();
             uriMap.Clear();
+            if (hadSchemas)
+            {
+                FireOnChanged();
+            }
         }
 
         public IList<CacheEntry> GetSchemas()
@@ -517,7 +522,7 @@ namespace XmlNotepad
             return list;
         }
 
-        public void GetExpectedValues(XmlSchemaType si, XmlIntellisenseList list)
+        private void GetExpectedValues(XmlSchemaType si, XmlIntellisenseList list)
         {
             if (si == null) return;
             if (si is XmlSchemaSimpleType)
@@ -872,13 +877,14 @@ namespace XmlNotepad
         public override object GetEntity(Uri absoluteUri, string role, Type ofObjectToReturn)
         {
             XmlResourceResolver.ValidateUri(absoluteUri);
-            CacheEntry ce = cache.FindSchemaByUri(absoluteUri);
-            if (ce != null && ce.HasUpToDateSchema) return ce.Schema;
 
             XmlSchema s = null;
 
             if (ofObjectToReturn == typeof(XmlSchema))
             {
+                CacheEntry ce = cache.FindSchemaByUri(absoluteUri);
+                if (ce != null && ce.HasUpToDateSchema) return ce.Schema;
+
                 using (XmlReader r = XmlHelpers.ReadXml(absoluteUri.AbsoluteUri, this, handler))
                 {
                     if (r != null)

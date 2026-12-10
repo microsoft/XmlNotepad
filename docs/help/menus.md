@@ -28,6 +28,7 @@ The edit menu contains the following commands:
 - **Copy:** Copy the selected node to the clipboard (and its children).
 - **Copy XPath:** Copy the XPath expression that locates the selected node.
 - **Paste:** Parse the XML in the clipboard and create new nodes in the tree under the selected node.
+There are also submenu items for **Paste Before** with Ctrl+Shift+V and **Paste After with Ctrl+Alt+V.
 - **Delete:** Delete the selected node.
 - **Insert:** Insert a new node of the same type (element, attribute, processing instruction, comment, etc) as the
   currently selected node. This makes it easy to build a list of nodes that have the same type.
@@ -56,8 +57,8 @@ The edit menu contains the following commands:
 - **Source:** Show the current XML document in text form using "Notepad".
 - **Options...:** Display the [Options Dialog](options.md).
 - **Schemas...:** Display the [Schemas Dialog](schemas.md).
-- **Statistics...:** Opens a command prompt with the results of running XmlStats.exe on the current file. The
-XmlStats.exe program is in the current working directory so you can play with it further. Type `XmlStats -?` for help.
+- **Statistics...:** Runs XmlStats.exe on the current file to produce an XML file containing the statistics
+then it displays the result in the XSLT output tab formatted as an HTML table.
 - **Next Error:** Navigate to the next error in the list of errors.
 - **Compare XML Files...:** Launches XML Diff which compares the current document you are editing with another document
   on disk and displays the results.

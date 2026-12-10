@@ -6,4 +6,4 @@
     The XML markup in this version is Copyright © 1999 Jon Bosak.
     This work may freely be distributed on condition that it not be
     modified or altered in any way.
-    </P></FM><Employee xmlns="http://www.hr.org" id="46613" title="Architect"><Name First="Chris" Last="Lovett" /><Street>One Microsoft Way</Street><City>Redmond</City><Zip>98052</Zip><Country><Name>U.S.A.</Name></Country><Office></Office><x:item xmlns:x="uri:1">Some text<x:item>Some text</x:item></x:item></Employee><!--last comment--></Root>
+    </P></FM><!--previous comment--><Employee xmlns="http://www.hr.org" id="46613" title="Architect"><Name First="Chris" Last="Lovett" /><Street>One Microsoft Way</Street><City>Redmond</City><Zip>98052</Zip><Country><Name>U.S.A.</Name></Country><Office></Office><!--last comment--><x:item xmlns:x="uri:1">Some text<x:item>Some text</x:item></x:item></Employee><!--after comment--></Root>

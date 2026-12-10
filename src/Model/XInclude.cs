@@ -20,6 +20,7 @@ namespace XmlNotepad
         private bool _cancelled;
         private long _position;
         private long _size;
+        private bool _estimateSize;
 
         public const string XIncludeNamespaceUri = "http://www.w3.org/2001/XInclude";
 
@@ -40,50 +41,45 @@ namespace XmlNotepad
 
         public long Size => _size;
 
-        // [cjl] dead code removal
-        //public static XmlIncludeReader CreateIncludeReader(Stream stream, XmlReaderSettings settings, string baseUri) {
-        //    XmlIncludeReader r = new XmlIncludeReader();
-        //    r.reader = XmlReader.Create(stream, settings, baseUri);
-        //    r.settings = settings;
-        //    r.baseUri = new Uri(baseUri);
-        //    return r;
-        //}
-        //public static XmlIncludeReader CreateIncludeReader(TextReader reader, XmlReaderSettings settings, string baseUri) {
-        //    XmlIncludeReader r = new XmlIncludeReader();
-        //    r.reader = XmlReader.Create(reader, settings, baseUri);
-        //    r.settings = settings;
-        //    r.baseUri = new Uri(baseUri);
-        //    return r;
-        //}
-        //public static XmlIncludeReader CreateIncludeReader(TextReader reader, XmlReaderSettings settings, XmlParserContext context) {
-        //    XmlIncludeReader r = new XmlIncludeReader();
-        //    r.reader = XmlReader.Create(reader, settings, context);
-        //    r.settings = settings;
-        //    return r;
-        //}
-
-        public static XmlIncludeReader CreateIncludeReader(XmlDocument doc, XmlReaderSettings settings, string baseUri)
+        public static XmlIncludeReader CreateIncludeReader(XmlDocument doc, XmlReaderSettings settings, string baseUri, bool estimateSize = false)
         {
             XmlIncludeReader r = new XmlIncludeReader();
             r._reader = new XmlNodeReader(doc);
             r._settings = settings;
             r._baseUri = new Uri(baseUri);
-            r._size = CountNodes(doc);
+            r._estimateSize = estimateSize;
+            r._size = estimateSize ? CountNodes(doc) : 0;
             r._position = 0;
             return r;
         }
 
         static long CountNodes(XmlNode node)
         {
-            long count = 1;            
-            for (var child = node.FirstChild; child != null; child = child.NextSibling)
+            long count = 1;
+            XmlNode current = node.FirstChild;
+            while (current != null)
             {
                 count++;
-                if (child.HasChildNodes)
+
+                if (current.FirstChild != null)
                 {
-                    count += CountNodes(child);
+                    current = current.FirstChild;
+                    continue;
                 }
+
+                while (current != node && current.NextSibling == null)
+                {
+                    current = current.ParentNode;
+                }
+
+                if (current == node)
+                {
+                    break;
+                }
+
+                current = current.NextSibling;
             }
+
             return count;
         }
 
@@ -297,7 +293,7 @@ namespace XmlNotepad
                     _stack.Push(_reader);
                     _baseUris.Push(resolved);
                     _reader = new XmlNodeReader(include);
-                    _size += CountNodes(include);
+                    _size += _estimateSize ? CountNodes(include) : 0;
                     return _reader.Read(); // initialize reader to first node in document.
                 }
             }
@@ -310,7 +306,7 @@ namespace XmlNotepad
                     _stack.Push(_reader);
                     _reader = new XmlNodeReader(fallback);
                     _reader.Read(); // initialize reader
-                    _size += CountNodes(fallback);
+                    _size += _estimateSize ? CountNodes(fallback) : 0;
                     return _reader.Read(); // consume fallback start tag.
                 }
                 else

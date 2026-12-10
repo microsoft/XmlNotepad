@@ -79,7 +79,16 @@ namespace XmlNotepad {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Illegal surrogate character pair 0x{0}, 0x{1} at position {2} in this text node..
+        ///   Looks up a localized string similar to External access to file location &apos;{0}&apos; is blocked. Use a local file or an HTTP(S) URL..
+        /// </summary>
+        internal static string ExternalFileResourceBlocked {
+            get {
+                return ResourceManager.GetString("ExternalFileResourceBlocked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Illegal surrogate character pair 0x{0:x}, 0x{1:x} at position {2} in this text node..
         /// </summary>
         internal static string IllegalSurrogatePair {
             get {
@@ -105,15 +114,6 @@ namespace XmlNotepad {
             }
         }
         
-        /// <summary>
-        ///   Looks up a localized string similar to External access to file location &apos;{0}&apos; is blocked. Use a local file or an HTTP(S) URL..
-        /// </summary>
-        internal static string ExternalFileResourceBlocked {
-            get {
-                return ResourceManager.GetString("ExternalFileResourceBlocked", resourceCulture);
-            }
-        }
-
         /// <summary>
         ///   Looks up a localized string similar to Error loading schema &apos;{0}&apos;
         ///{1}.

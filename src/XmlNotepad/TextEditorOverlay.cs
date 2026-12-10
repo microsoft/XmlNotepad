@@ -342,10 +342,12 @@ namespace XmlNotepad
         {
             CurrentEvent.Event = e;
             this.lastKey = e.KeyCode;
-            switch (e.KeyCode)
+            Keys modifiers = e.Modifiers;
+            Keys key = this.lastKey & ~Keys.Modifiers;
+            switch (key)
             {
                 case Keys.Enter:
-                    if (e.Modifiers == 0)
+                    if (modifiers == 0)
                     {
                         e.SuppressKeyPress = true;
                         e.Handled = true;
