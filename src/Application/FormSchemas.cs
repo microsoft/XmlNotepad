@@ -209,7 +209,6 @@ namespace XmlNotepad
                 foreach (DataGridViewRow row in this.dataGridView1.Rows)
                 {
                     string filename = row.Cells[2].Value as string;
-                    SchemaItem item = (SchemaItem)row.Tag;
                     if (!string.IsNullOrEmpty(filename))
                     {
                         CacheEntry ce = this._cache.FindSchemaByUri(filename);
@@ -243,7 +242,7 @@ namespace XmlNotepad
                         {
                             oldList.Remove(ce);
                         }
-                        if (row.Cells[0].Value != null)
+                        if (ce != null && row.Cells[0].Value != null)
                         {
                             ce.Disabled = (bool)row.Cells[0].Value;
                         }
@@ -884,7 +883,7 @@ namespace XmlNotepad
 
         class SchemaDialogClearCommand: SchemaDialogCommand
         {
-            private List<SchemaItem> _saved;
+            private readonly List<SchemaItem> _saved;
 
             public SchemaDialogClearCommand(DataGridView view, List<SchemaItem> items)
                 : base(view, items)
@@ -1202,7 +1201,7 @@ namespace XmlNotepad
 
         private void GenerateXmlFrom(SchemaItem item)
         {
-            if (!this.Commit())
+            if (!this.Commit() || item == null)
             {
                 return;
             }

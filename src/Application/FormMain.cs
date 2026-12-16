@@ -42,7 +42,7 @@ namespace XmlNotepad
         private bool _firstActivate = true;
         private int _batch;
         private bool _includesExpanded;
-        private bool _settingsPreloaded = false;
+        private readonly bool _settingsPreloaded = false;
         private bool _helpAvailableHint = true;
         private AppAnalytics _analytics;
         private Updater _updater;

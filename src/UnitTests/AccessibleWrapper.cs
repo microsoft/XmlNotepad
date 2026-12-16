@@ -645,7 +645,7 @@ namespace UnitTests
 
                         if (columnIndex >= 0)
                         {
-                            if (rowIndex > currentRowIndex)
+                            if (rowIndex > currentRowIndex && row != null)
                             {
                                 // we started a new row.
                                 row = data.NewRow();
