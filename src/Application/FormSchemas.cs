@@ -26,7 +26,7 @@ namespace XmlNotepad
         private bool _inUndoRedo;
         // private cache so we can get the "old" values for undo/redo support.
         private List<SchemaItem> _items = new List<SchemaItem>();
-        private DelayedActions actions = new DelayedActions();
+        private readonly DelayedActions actions = new DelayedActions();
 
         public FormSchemas()
         {
@@ -975,7 +975,7 @@ namespace XmlNotepad
 
         class SchemaDialogAddSchemaSetCommand: SchemaDialogCommand
         {
-            XmlSchemaSet set;
+            readonly XmlSchemaSet set;
             List<DataGridViewRow> rowsAdded = new List<DataGridViewRow>();
 
             public SchemaDialogAddSchemaSetCommand(DataGridView view, List<SchemaItem> items, XmlSchemaSet set)
@@ -1000,13 +1000,12 @@ namespace XmlNotepad
             public override void Do()
             {
                 List<SchemaItem> items = new List<SchemaItem>();
-                foreach (var schema in this.set.Schemas())
+                foreach (var schema in this.set.Schemas().Cast<XmlSchema>())
                 {
-                    XmlSchema s = (XmlSchema)schema;
-                    if (!XmlStandardUris.IsStandardNamespace(s.TargetNamespace))
+                    if (!XmlStandardUris.IsStandardNamespace(schema.TargetNamespace))
                     {
-                        SchemaItem item = new SchemaItem(false, s.TargetNamespace, s.SourceUri);
-                        item.Schema = s;
+                        SchemaItem item = new SchemaItem(false, schema.TargetNamespace, schema.SourceUri);
+                        item.Schema = schema;
                         items.Add(item);
                     }
                 }
@@ -1056,7 +1055,7 @@ namespace XmlNotepad
                 if (string.IsNullOrEmpty(oldSchema) && schema != null)
                 {
                     // then user wants to save the schema with this new filename.
-                    if (this.SaveSchema(schema, newSchema))
+                    if (this.SaveSchema(schema, newSchema) && item != null)
                     {
                         item.Filename = newSchema;
                     }
@@ -1255,7 +1254,6 @@ namespace XmlNotepad
                             if (row != null)
                             {
                                 newRows.Add(row);
-                                list.Add(row);
                             }
                         }
                         if (row != null)
@@ -1434,7 +1432,7 @@ namespace XmlNotepad
         
         private void inferXSDSchemasToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            OpenFileDialog od = new OpenFileDialog();
+            using OpenFileDialog od = new OpenFileDialog();
             od.Filter = SR.XmlFileFilter;
             od.Multiselect = true;
             od.Title = SR.InferSchemaOpenCaption;

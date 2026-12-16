@@ -243,14 +243,7 @@ namespace XmlNotepad
             if (namespaceMap.ContainsKey(nsuri))
             {
                 existing = namespaceMap[nsuri];
-                if (uri != null)
-                {
-                    e = existing.FindByUri(uri);
-                } 
-                else
-                {
-                    e = existing;
-                }
+                e = (uri != null) ? existing.FindByUri(uri) : existing;
             }
             if (e == null)
             {
@@ -272,7 +265,7 @@ namespace XmlNotepad
             {
                 if (uriMap.ContainsKey(uri))
                 {
-                    CacheEntry oe = (CacheEntry)uriMap[uri];
+                    CacheEntry oe = uriMap[uri];
                     if (oe != e)
                     {
                         // target namespace must have changed!

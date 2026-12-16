@@ -21,7 +21,7 @@ namespace XmlNotepad
             if (_stdNamespaces == null)
             {
                 _stdNamespaces = new HashSet<string>();
-                _stdNamespaces.Add(XmlStandardUris.XmlnsUri);
+                _stdNamespaces.Add(XmlStandardUris.XsiUri);
                 _stdNamespaces.Add(XmlStandardUris.XsdUri);
                 _stdNamespaces.Add(XmlStandardUris.XslUri);
                 _stdNamespaces.Add(XmlStandardUris.XmlnsUri);
