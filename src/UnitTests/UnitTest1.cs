@@ -2,6 +2,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Data;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -1361,8 +1362,87 @@ namespace UnitTests
 
         }
 
-
         [TestMethod]
+        [Timeout(TestMethodTimeout)]
+        public void TestSchemaDialogCancel()
+        {
+            // Test that cancel undoes any side effects of the clear command.
+            Trace.WriteLine("TestSchemaDialogCancel==========================================================");
+
+            string testFile = _testDir + "UnitTests\\emp.xml";
+            string xsdFile = _testDir + "UnitTests\\emp.xsd";
+            var w = this.LaunchNotepad(testFile);
+
+            Window schemaDialog = w.OpenDialog("schemasToolStripMenuItem", "FormSchemas");
+
+            Sleep(500);
+            w.SendKeystrokes("^{HOME}+ "); // select first row
+
+            var grid = schemaDialog.FindDescendant("dataGridView1");
+
+            var data = grid.GetGridData();
+            Assert.IsTrue(data.Rows.Count > 0, "Expected at least one schema in the grid data.");
+            AssertColumnExists(data, "Namespace", "http://Employees");
+
+            // Now clear the grid.
+            schemaDialog.InvokeMenuItem("clearToolStripMenuItem");
+
+            data = grid.GetGridData();
+            Assert.IsTrue(data.Rows.Count == 0, "Expected grid should be empty!");
+
+            // Test that we can cancel the clear operation.
+            schemaDialog.SendKeystrokes("%C"); // hot key for Cancel button.
+            Window message = schemaDialog.WaitForPopup();
+            message.InvokeButton("Cancel");
+
+            Trace.WriteLine("Close Microsoft XML Notepad and reload it to ensure schema cache was persisted");
+            CloseApp();
+
+            // switch to the version of emp that uses schema implicitly instead of explicitly.
+            testFile = _testDir + "UnitTests\\emp2.xml";
+            w = this.LaunchNotepad(testFile);
+
+            // make a validation error
+            w.SendKeystrokes("^{HOME}{ENTER}Foo{ENTER}");
+            Sleep(1000);
+
+            // First verify we have some schema errors.
+            var errors = this.ErrorList;
+            data = errors.GetGridData();
+            AssertColumnExists(data, "Description", "The 'http://Employees:Foo' element is not declared.");
+
+            schemaDialog = w.OpenDialog("schemasToolStripMenuItem", "FormSchemas");
+            Sleep(500);
+            w.SendKeystrokes("^{HOME}+ "); // select first row
+
+            grid = schemaDialog.FindDescendant("dataGridView1");
+            data = grid.GetGridData();
+
+            AssertColumnExists(data, "Namespace", "http://Employees");
+
+            // Now clear the grid.
+            schemaDialog.InvokeMenuItem("clearToolStripMenuItem");
+
+            // Now test the OK button does commit the clear action.
+
+            // Now commit this and check schema validation errors are gone.
+            schemaDialog.SendKeystrokes("%O"); // hot key for OK button.
+            Sleep(500);
+
+            data = errors.GetGridData();
+            Assert.IsTrue(data.Rows.Count == 0, "Expected error list should be empty!");
+        }
+
+        private void AssertColumnExists(DataTable table, string header, string expected){
+            bool found = table.Rows.Cast<DataRow>().Any(row => row[header].ToString() == expected);
+            if (!found)
+            {
+                Assert.IsTrue(found, $"Expected {header}='{expected}' not found in the grid.");
+            }
+        }
+
+
+    [TestMethod]
         [Timeout(TestMethodTimeout)]
         public void TestXsiAttributes()
         {
@@ -1371,8 +1451,10 @@ namespace UnitTests
             var w = LaunchNotepad(testFile);
 
             AutomationWrapper grid = this.ErrorList;
-            AutomationWrapper description = grid.FirstChild.NextSibling.FirstChild.NextSibling;
-            var text = description.SimpleValue;
+            var data = grid.GetGridData();
+
+            Assert.IsTrue(data.Rows.Count > 0, "The error list contains no errors");
+            var text = data.Rows[0]["Description"].ToString();
             if (!text.Contains("The 'last_changed' element is invalid"))
             {
                 throw new Exception("Missing validation error");
@@ -1382,19 +1464,8 @@ namespace UnitTests
             w.SendKeystrokes("{END}{RIGHT}{DOWN}{TAB}{ENTER}true{ENTER}");
             Sleep(500);
 
-            try
-            {
-                description = grid.FirstChild.NextSibling.FirstChild.NextSibling;
-                text = description.SimpleValue;
-                throw new Exception($"Error list should now be empty, but found: {text}");
-            } 
-            catch (Exception ex)
-            {
-                if (!ex.Message.Contains("There is no next sibling"))
-                {
-                    throw new Exception($"Unexpected error: {ex.Message}");
-                }
-            }
+            data = grid.GetGridData();
+            Assert.IsTrue(data.Rows.Count == 0, "Error list should now be empty");            
         }
 
         [TestMethod]

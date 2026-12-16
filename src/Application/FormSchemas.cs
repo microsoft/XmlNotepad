@@ -200,53 +200,61 @@ namespace XmlNotepad
         {
             IList<CacheEntry> oldList = _cache.GetSchemas();
             XmlResolver resolver = this._cache.Resolver;
-            foreach (DataGridViewRow row in this.dataGridView1.Rows)
+            if (this._items.Count == 0)
             {
-                string filename = row.Cells[2].Value as string;
-                SchemaItem item = (SchemaItem)row.Tag;
-                if (!string.IsNullOrEmpty(filename))
+                this._cache.Clear();
+            }
+            else
+            {
+                foreach (DataGridViewRow row in this.dataGridView1.Rows)
                 {
-                    CacheEntry ce = this._cache.FindSchemaByUri(filename);
-                    bool isNew = (ce == null);
-                    if (ce == null || ce.Schema == null)
+                    string filename = row.Cells[2].Value as string;
+                    SchemaItem item = (SchemaItem)row.Tag;
+                    if (!string.IsNullOrEmpty(filename))
                     {
-                        try
+                        CacheEntry ce = this._cache.FindSchemaByUri(filename);
+                        bool isNew = (ce == null);
+                        if (ce == null || ce.Schema == null)
                         {
-                            XmlSchema s = resolver.GetEntity(new Uri(filename), "", typeof(XmlSchema)) as XmlSchema;
-                            if (ce == null)
+                            try
                             {
-                                ce = this._cache.Add(s);
+                                XmlSchema s = resolver.GetEntity(new Uri(filename), "", typeof(XmlSchema)) as XmlSchema;
+                                if (ce == null)
+                                {
+                                    ce = this._cache.Add(s);
+                                }
+                                else
+                                {
+                                    ce.Schema = s;
+                                }
                             }
-                            else
+                            catch (Exception e)
                             {
-                                ce.Schema = s;
+                                DialogResult rc = MessageBox.Show(this, string.Format(SR.SchemaLoadError, filename, e.Message),
+                                    SR.SchemaError, MessageBoxButtons.OKCancel, MessageBoxIcon.Error);
+                                if (rc == DialogResult.Cancel)
+                                {
+                                    row.Selected = true;
+                                    return false;
+                                }
                             }
                         }
-                        catch (Exception e)
+                        if (!isNew)
                         {
-                            DialogResult rc = MessageBox.Show(this, string.Format(SR.SchemaLoadError, filename, e.Message),
-                                SR.SchemaError, MessageBoxButtons.OKCancel, MessageBoxIcon.Error);
-                            if (rc == DialogResult.Cancel)
-                            {
-                                row.Selected = true;
-                                return false;
-                            }
+                            oldList.Remove(ce);
                         }
-                    }
-                    if (!isNew)
-                    {
-                        oldList.Remove(ce);
-                    }
-                    if (row.Cells[0].Value != null)
-                    {
-                        ce.Disabled = (bool)row.Cells[0].Value;
+                        if (row.Cells[0].Value != null)
+                        {
+                            ce.Disabled = (bool)row.Cells[0].Value;
+                        }
                     }
                 }
-            }
-            // Remove schemas from the cache that have been removed from the grid view.
-            foreach (CacheEntry toRemove in oldList)
-            {
-                _cache.Remove(toRemove);
+
+                // Remove schemas from the cache that have been removed from the grid view.
+                foreach (CacheEntry toRemove in oldList)
+                {
+                    _cache.Remove(toRemove);
+                }
             }
             this._undoManager.Clear();
             return true;
@@ -254,7 +262,7 @@ namespace XmlNotepad
 
         private void clearToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Push(new SchemaDialogClearCommand(this.dataGridView1, this._items, this._cache));
+            Push(new SchemaDialogClearCommand(this.dataGridView1, this._items));
         }
 
         private void addSchemasToolStripMenuItem_Click(object sender, EventArgs e)
@@ -876,13 +884,11 @@ namespace XmlNotepad
 
         class SchemaDialogClearCommand: SchemaDialogCommand
         {
-            private SchemaCache _cache;
             private List<SchemaItem> _saved;
 
-            public SchemaDialogClearCommand(DataGridView view, List<SchemaItem> items, SchemaCache cache)
+            public SchemaDialogClearCommand(DataGridView view, List<SchemaItem> items)
                 : base(view, items)
             {
-                this._cache = cache;
                 this._saved = new List<SchemaItem>(items);
             }
 
@@ -902,7 +908,6 @@ namespace XmlNotepad
             public override void Do()
             {
                 this.Clear();
-                this._cache.Clear();
                 Verify();
             }
 
@@ -910,9 +915,7 @@ namespace XmlNotepad
             {
                 foreach (var item in this._saved)
                 {
-                    int i = InsertRow(item.Disabled, item.TargetNamespace, item.Filename);
-                    DataGridViewRow row = this.View.Rows[i];
-                    AttachItem(row, item);
+                    InsertRow(item.Disabled, item.TargetNamespace, item.Filename);
                 }
                 Verify();
             }
