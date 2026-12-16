@@ -283,6 +283,8 @@ namespace XmlNotepad
 
         public bool DiscardChanges { get; set; } = false;
 
+        public static bool HasSettings => _instance != null;
+
         public ValueMatchHandler Comparer
         {
             get => comparer;
