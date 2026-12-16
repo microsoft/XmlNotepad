@@ -576,6 +576,24 @@ namespace XmlNotepad {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Enable UNC paths.
+        /// </summary>
+        public static string EnableUncPaths {
+            get {
+                return ResourceManager.GetString("EnableUncPaths", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Allow file paths starting with \\machine\$drive\path to access XSLT files anywhere on your local network..
+        /// </summary>
+        public static string EnableUncPathsDescription {
+            get {
+                return ResourceManager.GetString("EnableUncPathsDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Enable updates.
         /// </summary>
         public static string EnableUpdate {

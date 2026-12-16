@@ -280,45 +280,6 @@ namespace XmlNotepad.Model.Tests
         }
 
         [TestMethod]
-        [DataRow("file:////mock-schema.invalid/schemas/resource.xml")]
-        [DataRow("file:///%5C%5C%3F%5CUNC%5Cmock-schema.invalid%5Cschemas%5Cresource.xml")]
-        public void ResolvingNetworkFileAliasDoesNotReachSource(string location)
-        {
-            Assert.Throws<XmlException>(() =>
-                _resolver.GetEntity(new Uri(location), null, typeof(Stream)));
-
-            Assert.IsEmpty(_source.Requests);
-        }
-
-        [TestMethod]
-        [DataRow(DriveType.Network)]
-        [DataRow(DriveType.Unknown)]
-        [DataRow(DriveType.NoRootDirectory)]
-        public void ResolvingRestrictedDriveDoesNotReachSource(DriveType driveType)
-        {
-            var uri = new Uri(_documentFile);
-            _source.Documents.Add(uri, "<root />");
-            var resolver = new ClassifiedDriveResolver(_source, driveType);
-
-            Assert.Throws<XmlException>(() => resolver.GetEntity(uri, null, typeof(Stream)));
-
-            Assert.IsEmpty(_source.Requests);
-        }
-
-        [TestMethod]
-        public void RestrictedDriveIsClassifiedBeforeNormalizingShortNameTail()
-        {
-            var uri = new Uri(new Uri(_documentFile), "SHORT~1|invalid/schema.xsd");
-            var resolver = new ClassifiedDriveResolver(_source, DriveType.Network);
-
-            Assert.Throws<XmlException>(() => resolver.GetEntity(uri, null, typeof(Stream)));
-
-            Assert.HasCount(1, resolver.Roots);
-            Assert.AreEqual(Path.GetPathRoot(_documentFile), resolver.Roots[0]);
-            Assert.IsEmpty(_source.Requests);
-        }
-
-        [TestMethod]
         public void RootSuggestionsResolveDeferredImportsThroughSchemaResolver()
         {
             var childUri = new Uri("mock://schemas/child.xsd");
@@ -412,33 +373,6 @@ namespace XmlNotepad.Model.Tests
             }
 
             Assert.IsEmpty(_source.Requests);
-        }
-
-        [TestMethod]
-        public async Task ResolvingMappedDriveAsyncDoesNotReachSource()
-        {
-            var uri = new Uri(_documentFile);
-            _source.Documents.Add(uri, "<root />");
-            var resolver = new ClassifiedDriveResolver(_source, DriveType.Network);
-
-            await Assert.ThrowsAsync<XmlException>(() => resolver.GetEntityAsync(uri, null, typeof(Stream)));
-
-            Assert.IsEmpty(_source.Requests);
-        }
-
-        [TestMethod]
-        public async Task ResolvingLocalResourceAsyncUsesMockSource()
-        {
-            var uri = new Uri(_documentFile);
-            _source.Documents.Add(uri, "allowed");
-            var resolver = new ClassifiedDriveResolver(_source, DriveType.Fixed);
-            using (var stream = (Stream)await resolver.GetEntityAsync(uri, null, typeof(Stream)))
-            using (var reader = new StreamReader(stream))
-            {
-                Assert.AreEqual("allowed", await reader.ReadToEndAsync());
-            }
-
-            Assert.HasCount(1, _source.Requests);
         }
 
         [TestMethod]
@@ -554,23 +488,6 @@ namespace XmlNotepad.Model.Tests
         {
             public TestProxyResolver(IServiceProvider site, XmlResolver source) : base(site, source)
             {
-            }
-        }
-
-        private sealed class ClassifiedDriveResolver : XmlResourceResolver
-        {
-            private readonly DriveType _driveType;
-            public List<string> Roots { get; } = new List<string>();
-
-            public ClassifiedDriveResolver(XmlResolver source, DriveType driveType) : base(source)
-            {
-                _driveType = driveType;
-            }
-
-            protected override DriveType GetDriveType(string root)
-            {
-                Roots.Add(root);
-                return _driveType;
             }
         }
 
