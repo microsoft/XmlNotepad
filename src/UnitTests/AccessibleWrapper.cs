@@ -750,6 +750,11 @@ namespace UnitTests
                 }
                 if (item != null)
                 {
+                    if (item.TryGetCurrentPattern(ScrollItemPattern.Pattern, out object o))
+                    {
+                        ScrollItemPattern p = (ScrollItemPattern)o;
+                        p.ScrollIntoView();
+                    }
                     return new AutomationWrapper(item);
                 }
             }
