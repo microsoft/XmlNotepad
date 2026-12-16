@@ -79,6 +79,15 @@ namespace XmlNotepad
             }
         }
 
+        public void RecordFormInferSchema()
+        {
+            if (this._enabled && !_formSchemas)
+            {
+                _formSchemas = true;
+                SendMeasurement("/App/InferSchemas", "Schemas");
+            }
+        }
+
         public void RecordFormSearch()
         {
             if (this._enabled && !_formSearch)

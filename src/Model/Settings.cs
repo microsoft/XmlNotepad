@@ -279,7 +279,11 @@ namespace XmlNotepad
             _instance = this;
         }
 
-        public bool IsDirty => this._isDirty;
+        public bool IsDirty
+        {
+            get => this._isDirty;
+            set => this._isDirty = value;
+        }
 
         public bool DiscardChanges { get; set; } = false;
 

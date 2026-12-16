@@ -22,3 +22,7 @@ You can also select a row in this dialog and choose `File/Generate XML Instance`
 a template containing all required elements from the associated schema.  If there is more than one top level element
 in the schema a menu will appear from which you can select the element you would like to start with.
 See [demo video](ttps://youtu.be/5I_q1oXz02I).
+
+You can also infer one or more XSD schemas using the `Infer XSD Schemas...` menu from the `File` menu.  First you select
+a bunch of related XML documents, then any schemas created this way will be added to the dialog where you can enter file
+names to save them if you want them persisted.

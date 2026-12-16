@@ -2145,16 +2145,37 @@
   <data name="tabPageHtmlView.AccessibleName" xml:space="preserve">
     <value>tabPageHtmlView</value>
   </data>
-	<data name="&gt;&gt;xsltViewer.Name" xml:space="preserve">
+  <data name="xsltViewer.AccessibleName" xml:space="preserve">
     <value>xsltViewer</value>
   </data>
-	<data name="&gt;&gt;xsltViewer.Type" xml:space="preserve">
-    <value>XmlNotepad.XsltViewer, Microsoft.XmlNotepad, Version=2.9.0.7, Culture=neutral, PublicKeyToken=d2e0d325f5b08396</value>
+  <data name="xsltViewer.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Fill</value>
   </data>
-	<data name="&gt;&gt;xsltViewer.Parent" xml:space="preserve">
+  <data name="xsltViewer.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="xsltViewer.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>0, 0, 0, 0</value>
+  </data>
+  <data name="xsltViewer.ShowHelp" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="xsltViewer.Size" type="System.Drawing.Size, System.Drawing">
+    <value>736, 339</value>
+  </data>
+  <data name="xsltViewer.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;xsltViewer.Name" xml:space="preserve">
+    <value>xsltViewer</value>
+  </data>
+  <data name="&gt;&gt;xsltViewer.Type" xml:space="preserve">
+    <value>XmlNotepad.XsltViewer, Microsoft.XmlNotepad, Version=2.9.0.26, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;xsltViewer.Parent" xml:space="preserve">
     <value>tabPageHtmlView</value>
   </data>
-	<data name="&gt;&gt;xsltViewer.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;xsltViewer.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
   <data name="tabPageHtmlView.Location" type="System.Drawing.Point, System.Drawing">
@@ -2211,27 +2232,6 @@
   <data name="&gt;&gt;tabControlViews.ZOrder" xml:space="preserve">
     <value>3</value>
   </data>
-	<data name="xsltViewer.AccessibleName" xml:space="preserve">
-    <value>xsltViewer</value>
-  </data>
-	<data name="xsltViewer.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-		<value>Fill</value>
-	</data>
-	<data name="xsltViewer.Location" type="System.Drawing.Point, System.Drawing">
-		<value>0, 0</value>
-	</data>
-	<data name="xsltViewer.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-		<value>0, 0, 0, 0</value>
-	</data>
-	<data name="xsltViewer.ShowHelp" type="System.Boolean, mscorlib">
-		<value>True</value>
-	</data>
-	<data name="xsltViewer.Size" type="System.Drawing.Size, System.Drawing">
-		<value>736, 339</value>
-	</data>
-	<data name="xsltViewer.TabIndex" type="System.Int32, mscorlib">
-		<value>12</value>
-	</data>
   <data name="resizer.AccessibleName" xml:space="preserve">
     <value>TaskResizer</value>
   </data>
@@ -2342,21 +2342,6 @@
   </data>
   <data name="&gt;&gt;_dynamicHelpViewer.Type" xml:space="preserve">
     <value>XmlNotepad.XsltControl, Microsoft.XmlNotepad, Version=2.9.0.26, Culture=neutral, PublicKeyToken=null</value>
-  </data>
-  <data name="xsltViewer.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
-  </data>
-  <data name="xsltViewer.Size" type="System.Drawing.Size, System.Drawing">
-    <value>701, 403</value>
-  </data>
-  <data name="xsltViewer.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;xsltViewer.Name" xml:space="preserve">
-    <value>xsltViewer</value>
-  </data>
-  <data name="&gt;&gt;xsltViewer.Type" xml:space="preserve">
-    <value>XmlNotepad.XsltViewer, Microsoft.XmlNotepad, Version=2.9.0.26, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <metadata name="statusStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>688, 17</value>

@@ -13,6 +13,7 @@ using System.IO;
 using System.Text;
 using System.Windows.Forms;
 using System.Xml;
+using System.Xml.Schema;
 using XmlNotepad.Properties;
 using SR = XmlNotepad.StringResources;
 using SystemTask = System.Threading.Tasks.Task;
@@ -240,6 +241,16 @@ namespace XmlNotepad
                 this._schemaCache = (SchemaCache)this._settings["SchemaCache"];
             }
             this._schemaCache.GetResolver().FetchingUri += OnFetchingSchema;
+            this._schemaCache.Changed -= OnSchemaCacheChanged;
+            this._schemaCache.Changed += OnSchemaCacheChanged;
+        }
+
+        private void OnSchemaCacheChanged(object sender, EventArgs e)
+        {
+            if (!this._loading)
+            {
+                this._settings.IsDirty = true;
+            }
         }
 
         private void OnFetchingSchema(object sender, Uri e)
@@ -1022,6 +1033,10 @@ namespace XmlNotepad
             else if (service == typeof(DelayedActions))
             {
                 return this._delayedActions;
+            }
+            else if (service == typeof(AppAnalytics))
+            {
+                return this._analytics;
             }
             else if (service == typeof(ITrustService))
             {
@@ -2722,6 +2737,12 @@ namespace XmlNotepad
 
         private void schemasToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            ShowSchemas();
+            this._analytics.RecordFormSchemas();
+        }
+
+        private void ShowSchemas()
+        {
             FormSchemas frm = new FormSchemas();
             frm.Owner = this;
             frm.Site = this;
@@ -2729,7 +2750,6 @@ namespace XmlNotepad
             {
                 OnModelChanged();
             }
-            this._analytics.RecordFormSchemas();
         }
 
         private void nextErrorToolStripMenuItem_Click(object sender, EventArgs e)
