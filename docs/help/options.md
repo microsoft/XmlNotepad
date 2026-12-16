@@ -58,7 +58,8 @@ Options that control how the XmlDiff works when you compare XML documents.
 
 ### XSLT
 Options that control how the the XSLT Output works. Set `Enable Scripts` to false if you don't trust the script code in
-your XSLT stylesheets. Set the `Disable default XSLT` to true if you do not want a default XSLT transform on documents
+your XSLT stylesheets.  Set `Enable UNC Paths` to true if you trust your local network for XSLT stylesheets.
+Set the `Disable default XSLT` to true if you do not want a default XSLT transform on documents
 that have no `<?xml-stylesheet` processing instruction. Toggle the Web Browser Version to WebView2 if you have the new
 [WebView2](https://developer.microsoft.com/en-us/microsoft-edge/webview2/) component installed on your machine. Note:
 the Preserve Whitespace option can also affect XSLT output.

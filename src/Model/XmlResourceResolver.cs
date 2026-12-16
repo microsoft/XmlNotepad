@@ -79,12 +79,18 @@ namespace XmlNotepad
         {
             if (!absoluteUri.IsFile)
             {
+                // HTTP is allowed.
                 return false;
             }
 
             if (Settings.Instance.GetBoolean("EnableUncPaths"))
             {
                 return false;
+            }
+
+            if (!absoluteUri.IsUnc)
+            {
+                return false; // not UNC is also ok.
             }
 
             string path = ResolveLocalUncPath(absoluteUri);
@@ -118,29 +124,31 @@ namespace XmlNotepad
         public static string ResolveLocalUncPath(Uri uri)
         {
             string path = uri.LocalPath;
-            if (!path.StartsWith("\\"))
+            if (!path.StartsWith("\\") || uri.Segments.Length < 2)
             {
                 return path;
             }
             string server = uri.Host;
-            string share = uri.Segments[1].TrimEnd('/');
+            var parts = path.TrimStart('\\').Split('\\');
 
             // Only resolve paths pointing to this computer.
-            if (!server.Equals(Environment.MachineName,
-                               StringComparison.OrdinalIgnoreCase) &&
-                !server.Equals("localhost",
-                               StringComparison.OrdinalIgnoreCase))
+            if (!server.Equals(Environment.MachineName, StringComparison.OrdinalIgnoreCase) &&
+                !server.Equals("localhost", StringComparison.OrdinalIgnoreCase) ||
+                parts.Length < 2)
                 return path;
 
+            string share = parts[1];
+
             // Administrative drive shares: C$, D$, etc.
-            if (share.Length == 2 && uri.Segments.Length > 2 && 
+            if (share.Length == 2 && parts.Length >= 2 && 
                 char.IsLetter(share[0]) &&
                 share[1] == '$')
             {
-                string drive = char.ToUpperInvariant(share[0]) + @":\";
-                string[] tail = new List<string>(uri.Segments.Skip(2)).ToArray();
+                string drive = char.ToUpperInvariant(share[0]) + ":";
+                var newPath = new List<string>(parts.Skip(2));
+                newPath.Insert(0, drive);
 
-                return Path.Combine(drive, string.Join("", tail).Replace("/", "\\"));
+                return string.Join("\\", newPath.ToArray());
             }
 
             return path;
