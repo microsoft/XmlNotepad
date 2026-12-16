@@ -25,7 +25,7 @@ namespace XmlNotepad
     public partial class FormMain : Form, ISite, ITrustService
     {
         private readonly UndoManager _undoManager;
-        private Settings _settings = new Settings();
+        private Settings _settings;
         private SettingsLoader _loader;
         private readonly DataFormats.Format _urlFormat;
         private readonly RecentFiles _recentFiles;
@@ -42,6 +42,7 @@ namespace XmlNotepad
         private bool _firstActivate = true;
         private int _batch;
         private bool _includesExpanded;
+        private readonly bool _settingsPreloaded = false;
         private bool _helpAvailableHint = true;
         private AppAnalytics _analytics;
         private Updater _updater;
@@ -62,13 +63,21 @@ namespace XmlNotepad
             this._loc = location;
             bool testing = (location == SettingsLocation.Test || location == SettingsLocation.PortableTemplate);
             this.DoubleBuffered = true;
-            this._settings = new Settings()
+            if (Settings.HasSettings)
             {
-                Comparer = SettingValueMatches,
-                StartupPath = Application.StartupPath,
-                ExecutablePath = Application.ExecutablePath,
-                Resolver = new XmlProxyResolver(this)
-            };
+                _settingsPreloaded = true;
+                this._settings = Settings.Instance;
+            }
+            else
+            {
+                this._settings = new Settings()
+                {
+                    Comparer = SettingValueMatches,
+                    StartupPath = Application.StartupPath,
+                    ExecutablePath = Application.ExecutablePath,
+                    Resolver = new XmlProxyResolver(this)
+                };
+            }
             this._loader = new SettingsLoader();
 
             this._delayedActions = _settings.DelayedActions = new DelayedActions((action) =>
@@ -221,8 +230,15 @@ namespace XmlNotepad
 
         protected virtual void SetDefaultSettings()
         {
-            this._settings.SetDefaults();
-            this._settings["SchemaCache"] = this._schemaCache = new SchemaCache(this);
+            if (!this._settingsPreloaded)
+            {
+                this._settings.SetDefaults();
+                this._settings["SchemaCache"] = this._schemaCache = new SchemaCache(this);
+            }
+            else
+            {
+                this._schemaCache = (SchemaCache)this._settings["SchemaCache"];
+            }
             this._schemaCache.GetResolver().FetchingUri += OnFetchingSchema;
         }
 
@@ -694,7 +710,10 @@ namespace XmlNotepad
                 }
                 if (this._settings != null)
                 {
-                    this._settings.Dispose();
+                    if (!this._settingsPreloaded)
+                    {
+                        this._settings.Dispose();
+                    }
                     this._settings = null;
                 }
                 if (this._model != null)
@@ -1481,7 +1500,10 @@ namespace XmlNotepad
                 this._loading = true;
 
                 // allow user to have a local settings file (xcopy deployable).
-                _loader.LoadSettings(_settings, this._loc);
+                if (!this._settingsPreloaded)
+                {
+                    _loader.LoadSettings(_settings, this._loc);
+                }
 
                 // convert old format to the new one
                 object oldFont = this._settings["Font"];
@@ -1689,6 +1711,11 @@ namespace XmlNotepad
 
         protected virtual void OnSettingsChanged(object sender, string name)
         {
+            if (this._settings == null)
+            {
+                // ignore weird startup or shutdown race conditions
+                return;
+            }
             switch (name)
             {
                 case "File":

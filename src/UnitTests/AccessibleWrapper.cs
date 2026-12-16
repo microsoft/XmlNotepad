@@ -1,8 +1,10 @@
-using System;
+ using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Automation;
@@ -535,6 +537,135 @@ namespace UnitTests
             };
             NativeMethods.PhysicalToLogicalPointForPerMonitorDPI(this.Hwnd, ref pt);
             return new Point(pt.x, pt.y);
+        }
+
+        internal void Dump(int depth = 0)
+        {
+            this.Dump(this.AutomationElement, depth);
+        }
+
+        // Handy debugging tool.
+        private void Dump(AutomationElement element, int depth = 0)
+        {
+            var walker = TreeWalker.RawViewWalker;
+
+            string text = "";
+
+            if (element.TryGetCurrentPattern(ValuePattern.Pattern, out object o))
+            {
+                var value = (ValuePattern)o;
+                text = value.Current.Value;
+            }
+
+            var indent = new string(' ', depth * 2);
+
+            Debug.WriteLine(
+                $"{indent}" +
+                $"{element.Current.ControlType.ProgrammaticName}: " +
+                $"{element.Current.Name}" + " = " + $"{text}");
+
+            if (depth >= 4)
+                return;
+
+            for (var child = walker.GetFirstChild(element);
+                 child != null;
+                 child = walker.GetNextSibling(child))
+            {
+                Dump(child, depth + 1);
+            }
+        }
+
+
+        internal DataTable GetGridData()
+        {
+            var table = new DataTable();
+            WalkDataGrid(this.AutomationElement, table);
+            return table;
+        }
+
+        void WalkDataGrid(AutomationElement element, DataTable data, int depth = 0)
+        {
+            var walker = TreeWalker.RawViewWalker;
+
+            var controlType = element.Current.ControlType.ProgrammaticName;
+
+            if (controlType == "ControlType.Header")
+            {
+                var name = element.Current.Name;
+                if (!string.IsNullOrEmpty(name) && !name.StartsWith("Row "))
+                {
+                    // add this column to our dataset
+                    DataColumn col = new DataColumn(name);
+                    data.Columns.Add(col);
+                }
+            }
+
+            if (controlType == "ControlType.Edit")
+            {
+                // then we found a text box containing something.
+                string text = "";
+                if (element.TryGetCurrentPattern(ValuePattern.Pattern, out object o))
+                {
+                    var value = (ValuePattern)o;
+                    text = value.Current.Value;
+                }
+
+                DataRow row = null;
+                int currentRowIndex = data.Rows.Count - 1;
+                if (currentRowIndex >= 0)
+                {
+                    row = data.Rows[currentRowIndex];
+                }
+                // automation names are 1-based I think...
+                var name = element.Current.Name;
+                if (!string.IsNullOrEmpty(name) && !string.IsNullOrEmpty(text) && text != "(null)")
+                {
+                    var commas = name.Split(','); // remove trailing things like ", Not sorted.".
+                    name = commas[0];
+                    var parts = name.Split(' ');
+                    var count = parts.Length;
+                    if (count >= 3 && parts[count - 2] == "Row" && int.TryParse(parts[count - 1], out int rowIndex))
+                    {
+                        // join parts 0 to count - 3.
+                        var header = parts[0];
+                        for (int i = 1; i < count - 2; i++)
+                        {
+                            header += " " + parts[i];
+                        }
+                        int columnIndex = -1;
+                        // check table contains this column and get the columnIndex.
+                        for (int i = 0; i < data.Columns.Count; i++)
+                        {
+                            if (data.Columns[i].ColumnName == header)
+                            {
+                                columnIndex = i;
+                                break;
+                            }
+                        }
+
+                        if (columnIndex >= 0)
+                        {
+                            if (rowIndex > currentRowIndex && row != null)
+                            {
+                                // we started a new row.
+                                row = data.NewRow();
+                                data.Rows.Add(row);
+                            }
+                            row[columnIndex] = text;
+                        }
+                    }
+                }
+            }
+
+            if (depth >= 4)
+                return;
+
+            for (var child = walker.GetFirstChild(element);
+                 child != null;
+                 child = walker.GetNextSibling(child))
+            {
+                WalkDataGrid(child, data, depth + 1);
+            }
         }
 
         static class NativeMethods

@@ -5,6 +5,7 @@ using System.Text;
 using System.Windows.Forms;
 using System.Xml.Schema;
 using System.Xml;
+using System.IO;
 using System.Diagnostics;
 using SR = XmlNotepad.StringResources;
 using System.Data.SqlClient;
@@ -199,53 +200,60 @@ namespace XmlNotepad
         {
             IList<CacheEntry> oldList = _cache.GetSchemas();
             XmlResolver resolver = this._cache.Resolver;
-            foreach (DataGridViewRow row in this.dataGridView1.Rows)
+            if (this._items.Count == 0)
             {
-                string filename = row.Cells[2].Value as string;
-                SchemaItem item = (SchemaItem)row.Tag;
-                if (!string.IsNullOrEmpty(filename))
+                this._cache.Clear();
+            }
+            else
+            {
+                foreach (DataGridViewRow row in this.dataGridView1.Rows)
                 {
-                    CacheEntry ce = this._cache.FindSchemaByUri(filename);
-                    bool isNew = (ce == null);
-                    if (ce == null || ce.Schema == null)
+                    string filename = row.Cells[2].Value as string;
+                    if (!string.IsNullOrEmpty(filename))
                     {
-                        try
+                        CacheEntry ce = this._cache.FindSchemaByUri(filename);
+                        bool isNew = (ce == null);
+                        if (ce == null || ce.Schema == null)
                         {
-                            XmlSchema s = resolver.GetEntity(new Uri(filename), "", typeof(XmlSchema)) as XmlSchema;
-                            if (ce == null)
+                            try
                             {
-                                ce = this._cache.Add(s);
+                                XmlSchema s = resolver.GetEntity(new Uri(filename), "", typeof(XmlSchema)) as XmlSchema;
+                                if (ce == null)
+                                {
+                                    ce = this._cache.Add(s);
+                                }
+                                else
+                                {
+                                    ce.Schema = s;
+                                }
                             }
-                            else
+                            catch (Exception e)
                             {
-                                ce.Schema = s;
+                                DialogResult rc = MessageBox.Show(this, string.Format(SR.SchemaLoadError, filename, e.Message),
+                                    SR.SchemaError, MessageBoxButtons.OKCancel, MessageBoxIcon.Error);
+                                if (rc == DialogResult.Cancel)
+                                {
+                                    row.Selected = true;
+                                    return false;
+                                }
                             }
                         }
-                        catch (Exception e)
+                        if (!isNew)
                         {
-                            DialogResult rc = MessageBox.Show(this, string.Format(SR.SchemaLoadError, filename, e.Message),
-                                SR.SchemaError, MessageBoxButtons.OKCancel, MessageBoxIcon.Error);
-                            if (rc == DialogResult.Cancel)
-                            {
-                                row.Selected = true;
-                                return false;
-                            }
+                            oldList.Remove(ce);
                         }
-                    }
-                    if (!isNew)
-                    {
-                        oldList.Remove(ce);
-                    }
-                    if (row.Cells[0].Value != null)
-                    {
-                        ce.Disabled = (bool)row.Cells[0].Value;
+                        if (ce != null && row.Cells[0].Value != null)
+                        {
+                            ce.Disabled = (bool)row.Cells[0].Value;
+                        }
                     }
                 }
-            }
-            // Remove schemas from the cache that have been removed from the grid view.
-            foreach (CacheEntry toRemove in oldList)
-            {
-                _cache.Remove(toRemove);
+
+                // Remove schemas from the cache that have been removed from the grid view.
+                foreach (CacheEntry toRemove in oldList)
+                {
+                    _cache.Remove(toRemove);
+                }
             }
             this._undoManager.Clear();
             return true;
@@ -253,11 +261,7 @@ namespace XmlNotepad
 
         private void clearToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            foreach (DataGridViewRow row in this.dataGridView1.Rows)
-            {
-                row.Selected = true;
-            }
-            Push(new SchemaDialogCutCommand(this.dataGridView1, this._items));
+            Push(new SchemaDialogClearCommand(this.dataGridView1, this._items));
         }
 
         private void addSchemasToolStripMenuItem_Click(object sender, EventArgs e)
@@ -538,8 +542,8 @@ namespace XmlNotepad
                     if (uri.IsFile)
                     {
                         var path = uri.LocalPath;
-                        fd.InitialDirectory = System.IO.Path.GetDirectoryName(path);
-                        fd.FileName = System.IO.Path.GetFileName(path);
+                        fd.InitialDirectory = Path.GetDirectoryName(path);
+                        fd.FileName = Path.GetFileName(path);
                     }
                 }
                 else
@@ -593,6 +597,12 @@ namespace XmlNotepad
                 {
                     View.InvalidateRow(vr.Index);
                 }
+            }
+
+            protected void Clear()
+            {
+                this.View.Rows.Clear();
+                this.items.Clear();
             }
 
             protected void SelectRows(IList<DataGridViewRow> list)
@@ -871,6 +881,50 @@ namespace XmlNotepad
             }
         }
 
+        class SchemaDialogClearCommand: SchemaDialogCommand
+        {
+            private readonly List<SchemaItem> _saved;
+
+            public SchemaDialogClearCommand(DataGridView view, List<SchemaItem> items)
+                : base(view, items)
+            {
+                this._saved = new List<SchemaItem>(items);
+            }
+
+            public override string Name
+            {
+                get { return "Clear"; }
+            }
+
+            public override bool IsNoop
+            {
+                get
+                {
+                    return this.View.Rows.Count == 0;
+                }
+            }
+
+            public override void Do()
+            {
+                this.Clear();
+                Verify();
+            }
+
+            public override void Undo()
+            {
+                foreach (var item in this._saved)
+                {
+                    InsertRow(item.Disabled, item.TargetNamespace, item.Filename);
+                }
+                Verify();
+            }
+
+            public override void Redo()
+            {
+                this.Do();
+            }
+        }
+
         class SchemaDialogEditCommand : SchemaDialogCommand
         {
             DataGridViewRow row;
@@ -1007,7 +1061,7 @@ namespace XmlNotepad
             {
                 // This builds what should go on clipboard, but doesn't actually
                 // mess with the clipboard - the caller does that so this command
-                // can also be used for plain delete oepration.
+                // can also be used for plain delete operation.
                 StringBuilder sb = new StringBuilder();
                 ProcessSelectedRows(delegate (DataGridViewRow row, SchemaItem item)
                 {
@@ -1118,6 +1172,11 @@ namespace XmlNotepad
 
         private void generateXMLInstanceToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            if (!this.Commit())
+            {
+                return;
+            }
+
             if (this.dataGridView1.SelectedRows.Count == 0)
             {
                 if (this.dataGridView1.SelectedCells.Count > 0)
@@ -1142,7 +1201,7 @@ namespace XmlNotepad
 
         private void GenerateXmlFrom(SchemaItem item)
         {
-            if (!this.Commit())
+            if (!this.Commit() || item == null)
             {
                 return;
             }
@@ -1151,7 +1210,8 @@ namespace XmlNotepad
                 List<XmlSchemaElement> names = new List<XmlSchemaElement>();
                 foreach (var e in this._cache.GetPossibleTopLevelElements())
                 {
-                    if (e.QualifiedName.Namespace == item.TargetNamespace)
+                    if ((item.TargetNamespace != null && e.QualifiedName.Namespace == item.TargetNamespace) ||
+                       (string.IsNullOrEmpty(item.TargetNamespace) && string.IsNullOrEmpty(e.QualifiedName.Namespace)))
                     {
                         names.Add(e);
                     }
@@ -1161,7 +1221,8 @@ namespace XmlNotepad
 
                 if (names.Count == 0)
                 {
-                    MessageBox.Show(this, "Could not find any top level Element definitions in your schemas.", "Generate XML error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(this, $"Could not find any top level Element definitions in your schemas with selected namespace {item.TargetNamespace}.", 
+                        "Generate XML error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
                 else if (names.Count > 1)
@@ -1214,10 +1275,18 @@ namespace XmlNotepad
                 }
                 else
                 {
-                    var path = System.IO.Path.GetTempFileName();
-                    path = System.IO.Path.GetFileNameWithoutExtension(path) + ".xml";
+                    // Open the new form in proc, so it gets the same settings and therefore XmlSchemaCache.
+                    var path = Path.GetTempFileName();
+                    path = Path.Combine(Path.GetDirectoryName(path),
+                        Path.GetFileNameWithoutExtension(path) + ".xml");
                     doc.Save(path);
-                    Program.Launch(path);
+                    FormMain newForm = new FormMain(SettingsLocation.Auto);
+                    newForm.Show();
+                    Application.DoEvents();
+                    if (!string.IsNullOrEmpty(path))
+                    {
+                        _ = newForm.Open(path);
+                    }
                 }
             }
             else
@@ -1230,7 +1299,14 @@ namespace XmlNotepad
         {
             MenuItem item = (MenuItem)sender;
             XmlSchemaElement e = (XmlSchemaElement)item.Tag;
-            GenerateXmlInstance(e);
+            try
+            {
+                GenerateXmlInstance(e);
+            } 
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error generating schema instance: " + ex.Message, "Generate XML error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 

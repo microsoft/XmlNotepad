@@ -892,5 +892,19 @@ namespace UnitTests
 
             return null;
         }
+
+        internal void InvokeButton(string elementName)
+        {
+            AutomationElement button = this._acc.AutomationElement.FindFirst(TreeScope.Descendants,
+                new AndCondition(new PropertyCondition(AutomationElement.NameProperty, elementName),
+                                 new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Button)));
+            if (button == null)
+            {
+                throw new Exception(string.Format("Button '{0}' not found", elementName));
+            }
+            var wrapper = new AutomationWrapper(button);
+            wrapper.Invoke();
+
+        }
     }
 }
