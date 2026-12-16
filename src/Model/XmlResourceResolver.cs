@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Net;
 using System.Threading.Tasks;
 using System.Xml;
@@ -80,7 +82,14 @@ namespace XmlNotepad
                 return false;
             }
 
-            string path = absoluteUri.LocalPath;
+            if (Settings.Instance.GetBoolean("EnableUncPaths"))
+            {
+                return false;
+            }
+
+            string path = ResolveLocalUncPath(absoluteUri);
+
+            absoluteUri = new Uri(path, UriKind.RelativeOrAbsolute);
             if (absoluteUri.IsUnc || path.StartsWith(@"\\", StringComparison.Ordinal) ||
                 path.StartsWith("//", StringComparison.Ordinal))
             {
@@ -104,6 +113,37 @@ namespace XmlNotepad
             DriveType driveType = getDriveType(root);
             return driveType == DriveType.Network || driveType == DriveType.Unknown ||
                 driveType == DriveType.NoRootDirectory;
+        }
+
+        public static string ResolveLocalUncPath(Uri uri)
+        {
+            string path = uri.LocalPath;
+            if (!path.StartsWith("\\"))
+            {
+                return path;
+            }
+            string server = uri.Host;
+            string share = uri.Segments[1].TrimEnd('/');
+
+            // Only resolve paths pointing to this computer.
+            if (!server.Equals(Environment.MachineName,
+                               StringComparison.OrdinalIgnoreCase) &&
+                !server.Equals("localhost",
+                               StringComparison.OrdinalIgnoreCase))
+                return path;
+
+            // Administrative drive shares: C$, D$, etc.
+            if (share.Length == 2 && uri.Segments.Length > 2 && 
+                char.IsLetter(share[0]) &&
+                share[1] == '$')
+            {
+                string drive = char.ToUpperInvariant(share[0]) + @":\";
+                string[] tail = new List<string>(uri.Segments.Skip(2)).ToArray();
+
+                return Path.Combine(drive, string.Join("", tail).Replace("/", "\\"));
+            }
+
+            return path;
         }
 
         private static DriveType GetSystemDriveType(string root)

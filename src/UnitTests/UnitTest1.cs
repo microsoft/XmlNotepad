@@ -1670,8 +1670,30 @@ Prefix 'user' is not defined. ");
             var output = File.ReadAllText(tempOutput);
             Assert.IsTrue(output.Contains("Microsoft XML Notepad - Change History"));
 
+            // make sure we can transform using XSL on local machine but specified via UNC path.
+            string uncPath = ToUncPath(_testDir + "Application\\Samples\\rss.xml");
+            xw.LoadXmlAddress(uncPath,
+                "<?xml-stylesheet type='text/xsl' href='rsspretty.xsl' version='1.0'?>");
+
+            Trace.WriteLine("Show XSLT");
+            xw.ShowXslt();
+
+            xw.CopyHtml();
+            this.CheckClipboard(new Regex(@"RSS Feed for MSDN Just Published"));
+
             // make sure we can exit without any save changes dialog, since none of this should have edited any XML.
         }
+
+        static string ToUncPath(string path)
+        {
+            path = Path.GetFullPath(path);
+
+            if (path.StartsWith(@"\\"))
+                return path;
+
+            return $@"\\{Environment.MachineName}\{path[0]}${path.Substring(2)}";
+        }
+
 
         [TestMethod]
         [Timeout(TestMethodTimeout)]

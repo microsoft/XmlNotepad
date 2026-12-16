@@ -995,6 +995,7 @@ namespace XmlNotepad
             this["EnableXsltScripts"] = true;
             this["WebView2Exception"] = "";
             this["WebView2PromptInstall"] = true;
+            this["EnableUncPaths"] = false;
 
             // XmlDiff options
             this["XmlDiffIgnoreChildOrder"] = false;

@@ -244,6 +244,7 @@ namespace XmlNotepad
             private bool _autoFormatLongLines;
             private bool _ignoreDTD;
             private bool _enableXsltScripts;
+            private bool _enableUncPaths;
             private WebBrowserVersion _webBrowser;
             private bool _xmlDiffIgnoreChildOrder;
             private bool _xmlDiffIgnoreComments;
@@ -292,6 +293,7 @@ namespace XmlNotepad
                 _maximumLineIndex = this._settings.GetLong("MaximumLineIndex");
                 _ignoreDTD = this._settings.GetBoolean("IgnoreDTD");
                 _enableXsltScripts = this._settings.GetBoolean("EnableXsltScripts");
+                _enableUncPaths = this._settings.GetBoolean("EnableUncPaths");
                 _webBrowser = (this._settings.GetString("BrowserVersion") == "WebBrowser") ? WebBrowserVersion.WinformsWebBrowser : WebBrowserVersion.WebView2;
 
                 this._font = this._settings.GetFont();
@@ -397,6 +399,7 @@ namespace XmlNotepad
                 this._settings["IgnoreDTD"] = this._ignoreDTD;
 
                 this._settings["EnableXsltScripts"] = this._enableXsltScripts;
+                this._settings["EnableUncPaths"] = this._enableUncPaths;
                 this._settings["BrowserVersion"] = (this._webBrowser == WebBrowserVersion.WinformsWebBrowser) ? "WebBrowser" : "WebView2";
 
                 this._settings["XmlDiffIgnoreChildOrder"] = this._xmlDiffIgnoreChildOrder;
@@ -981,6 +984,20 @@ namespace XmlNotepad
                 }
             }
 
+            [SRCategory("XsltCategory")]
+            [LocDisplayName("EnableUncPaths")]
+            [SRDescription("EnableUncPathsDescription")]
+            public bool EnableUncPaths
+            {
+                get
+                {
+                    return this._enableUncPaths;
+                }
+                set
+                {
+                    this._enableUncPaths = value;
+                }
+            }
             [SRCategory("XsltCategory")]
             [LocDisplayName("DisableDefaultXslt")]
             [SRDescription("DisableDefaultXsltDescription")]
