@@ -9,6 +9,15 @@
     <history>https://github.com/microsoft/XmlNotepad/blob/master/src/Updates/Updates.xml</history>
     <frequency>1.00:00:00</frequency>
   </application>
+	<version number="2.9.0.27">
+		<feature>Add XSD Inference feature</feature>
+		<feature>Update to C# LangVersion 13</feature>
+		<bug>Fixes #532: Add option to enable UNC paths for XSLT stylesheets</bug>
+		<bug>Fix schema dialog issue 560 (#576)</bug>
+		<bug>Fix bug in Generate Instance on winget installed version.</bug>
+		<bug>Make sure settings are updated when schema cache is edited.</bug>
+		<bug>Fix bug in Schema dialog Clear command.</bug>
+	</version>
 	<version number="2.9.0.26">
 		<bug>Fix #569: In versions of XML Notepad prior to 2.9.0.25, arbitrary commands can be executed via malicious XML filenames.</bug>
 		<feature>Some code refactoring</feature>
