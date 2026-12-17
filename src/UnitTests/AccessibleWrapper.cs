@@ -645,7 +645,7 @@ namespace UnitTests
 
                         if (columnIndex >= 0)
                         {
-                            if (rowIndex > currentRowIndex && row != null)
+                            if (rowIndex > currentRowIndex)
                             {
                                 // we started a new row.
                                 row = data.NewRow();
@@ -750,6 +750,11 @@ namespace UnitTests
                 }
                 if (item != null)
                 {
+                    if (item.TryGetCurrentPattern(ScrollItemPattern.Pattern, out object o))
+                    {
+                        ScrollItemPattern p = (ScrollItemPattern)o;
+                        p.ScrollIntoView();
+                    }
                     return new AutomationWrapper(item);
                 }
             }

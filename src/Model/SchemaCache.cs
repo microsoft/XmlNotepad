@@ -38,7 +38,10 @@ namespace XmlNotepad
             {
                 _location = value;
                 _schema = null;
-                _fileName = _location.IsFile ? _location.LocalPath : null;
+                if (_location != null)
+                {
+                    _fileName = _location.IsFile ? _location.LocalPath : null;
+                }
             }
         }
 
@@ -187,7 +190,7 @@ namespace XmlNotepad
         {
             this.site = site;
             this.pfn = new PersistentFileNames(Settings.Instance.StartupPath);
-            this.resolver = new SchemaResolver(this.site, this, sourceResolver);
+            this.resolver = new SchemaResolver(this.site, this, sourceResolver);            
         }
 
         public SchemaResolver GetResolver()
@@ -240,7 +243,7 @@ namespace XmlNotepad
             if (namespaceMap.ContainsKey(nsuri))
             {
                 existing = namespaceMap[nsuri];
-                e = existing.FindByUri(uri);
+                e = (uri != null) ? existing.FindByUri(uri) : existing;
             }
             if (e == null)
             {
@@ -258,21 +261,24 @@ namespace XmlNotepad
                 }
             }
             e.Disabled = disabled;
-            if (uriMap.ContainsKey(uri))
+            if (uri != null)
             {
-                CacheEntry oe = (CacheEntry)uriMap[uri];
-                if (oe != e)
+                if (uriMap.ContainsKey(uri))
                 {
-                    // target namespace must have changed!
-                    nsuri = oe.TargetNamespace;
-                    if (nsuri == null) nsuri = "";
-                    if (namespaceMap.ContainsKey(nsuri))
+                    CacheEntry oe = uriMap[uri];
+                    if (oe != e)
                     {
-                        namespaceMap.Remove(nsuri);
+                        // target namespace must have changed!
+                        nsuri = oe.TargetNamespace;
+                        if (nsuri == null) nsuri = "";
+                        if (namespaceMap.ContainsKey(nsuri))
+                        {
+                            namespaceMap.Remove(nsuri);
+                        }
                     }
                 }
+                uriMap[uri] = e;
             }
-            uriMap[uri] = e;
             this.FireOnChanged();
 
             return e;
@@ -280,12 +286,21 @@ namespace XmlNotepad
 
         internal CacheEntry InternalAdd(XmlSchema s)
         {
-            if (s.SourceUri == null)
+            if (XmlStandardUris.IsStandardNamespace(s.TargetNamespace))
             {
                 // then this is a built in schema like the one for http://www.w3.org/XML/1998/namespace
                 return null;
             }
-            CacheEntry e = Add(s.TargetNamespace, new Uri(s.SourceUri), false);
+            Uri uri = null;
+            if (!string.IsNullOrEmpty(s.SourceUri))
+            {
+                try
+                {
+                    uri = new Uri(s.SourceUri);
+                }
+                catch (Exception) { }
+            }
+            CacheEntry e = Add(s.TargetNamespace, uri, false);
             if (e.Schema == null)
             {
                 e.Schema = s;
@@ -365,7 +380,7 @@ namespace XmlNotepad
 
         public void Remove(Uri uri)
         {
-            if (uriMap.ContainsKey(uri))
+            if (uri != null && uriMap.ContainsKey(uri))
             {
                 CacheEntry e = uriMap[uri];
                 uriMap.Remove(uri);
@@ -396,6 +411,20 @@ namespace XmlNotepad
         public void Remove(XmlSchema s)
         {
             Remove(s.SourceUri);
+        }
+
+        public CacheEntry FindSchema(XmlSchema s)
+        {
+            foreach (var ce in this.namespaceMap.Values)
+            {
+                CacheEntry e = ce;
+                while (e != null)
+                {
+                    if (e.Schema == s) return e;
+                    e = e.Next;
+                }
+            }
+            return null;
         }
 
         public CacheEntry FindSchemasByNamespace(string targetNamespace)
@@ -843,11 +872,6 @@ namespace XmlNotepad
                 globalElementCache = elements;
             }
             return globalElementCache;
-        }
-
-        public XmlSchema FindSchema(string targetNamespace, string filename)
-        {
-            throw new NotImplementedException();
         }
 
         #endregion

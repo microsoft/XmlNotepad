@@ -45,8 +45,12 @@ namespace XmlNotepad {
             this.deleteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.buttonOk = new System.Windows.Forms.Button();
             this.buttonCancel = new System.Windows.Forms.Button();
+            this.inferXSDSchemasToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
+            this.statusText = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.menuStrip1.SuspendLayout();
+            this.tableLayoutPanel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // dataGridView1
@@ -60,6 +64,7 @@ namespace XmlNotepad {
             this.columnNamespace,
             this.columnFileName,
             this.columnBrowse});
+            this.tableLayoutPanel1.SetColumnSpan(this.dataGridView1, 3);
             this.dataGridView1.Name = "dataGridView1";
             // 
             // columnDisabled
@@ -109,7 +114,8 @@ namespace XmlNotepad {
             this.fileToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.clearToolStripMenuItem,
             this.addSchemasToolStripMenuItem,
-            this.generateXMLInstanceToolStripMenuItem});
+            this.generateXMLInstanceToolStripMenuItem,
+            this.inferXSDSchemasToolStripMenuItem});
             this.fileToolStripMenuItem.Name = "fileToolStripMenuItem";
             resources.ApplyResources(this.fileToolStripMenuItem, "fileToolStripMenuItem");
             // 
@@ -199,13 +205,31 @@ namespace XmlNotepad {
             this.buttonCancel.Name = "buttonCancel";
             this.buttonCancel.UseVisualStyleBackColor = true;
             // 
+            // inferXSDSchemasToolStripMenuItem
+            // 
+            this.inferXSDSchemasToolStripMenuItem.Name = "inferXSDSchemasToolStripMenuItem";
+            resources.ApplyResources(this.inferXSDSchemasToolStripMenuItem, "inferXSDSchemasToolStripMenuItem");
+            this.inferXSDSchemasToolStripMenuItem.Click += new System.EventHandler(this.inferXSDSchemasToolStripMenuItem_Click);
+            // 
+            // tableLayoutPanel1
+            // 
+            resources.ApplyResources(this.tableLayoutPanel1, "tableLayoutPanel1");
+            this.tableLayoutPanel1.Controls.Add(this.buttonOk, 1, 1);
+            this.tableLayoutPanel1.Controls.Add(this.dataGridView1, 0, 0);
+            this.tableLayoutPanel1.Controls.Add(this.buttonCancel, 2, 1);
+            this.tableLayoutPanel1.Controls.Add(this.statusText, 0, 1);
+            this.tableLayoutPanel1.Name = "tableLayoutPanel1";
+            // 
+            // statusText
+            // 
+            resources.ApplyResources(this.statusText, "statusText");
+            this.statusText.Name = "statusText";
+            // 
             // FormSchemas
             // 
             resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.Controls.Add(this.buttonCancel);
-            this.Controls.Add(this.buttonOk);
-            this.Controls.Add(this.dataGridView1);
+            this.Controls.Add(this.tableLayoutPanel1);
             this.Controls.Add(this.menuStrip1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.SizableToolWindow;
             this.KeyPreview = true;
@@ -215,6 +239,8 @@ namespace XmlNotepad {
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
+            this.tableLayoutPanel1.ResumeLayout(false);
+            this.tableLayoutPanel1.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -243,5 +269,8 @@ namespace XmlNotepad {
         private System.Windows.Forms.DataGridViewTextBoxColumn columnFileName;
         private System.Windows.Forms.DataGridViewButtonColumn columnBrowse;
         private System.Windows.Forms.ToolStripMenuItem generateXMLInstanceToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem inferXSDSchemasToolStripMenuItem;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
+        private System.Windows.Forms.Label statusText;
     }
 }

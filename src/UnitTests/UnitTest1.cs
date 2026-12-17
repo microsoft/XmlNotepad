@@ -2190,6 +2190,8 @@ Prefix 'user' is not defined. ");
         {
             Trace.WriteLine("TestDragDrop==========================================================");
             var w = this.LaunchNotepad();
+            // need bigger window to test drag/drop
+            w.SetWindowSize(800, 600);
 
             Rectangle treeBounds = this.TreeView.Bounds;
 
@@ -2219,9 +2221,6 @@ Prefix 'user' is not defined. ");
             sim.Mouse.LeftButtonDragDrop(iloc.X, iloc.Y, drop.X, drop.Y, 5, 1);
             Sleep(500);
             openDialog.DismissPopUp("{ESC}");
-
-            // need bigger window to test drag/drop
-            w.SetWindowSize(800, 600);
 
             w.InvokeMenuItem("collapseAllToolStripMenuItem");
             w.InvokeMenuItem("expandAllToolStripMenuItem");

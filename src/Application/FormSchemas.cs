@@ -26,6 +26,7 @@ namespace XmlNotepad
         private bool _inUndoRedo;
         // private cache so we can get the "old" values for undo/redo support.
         private List<SchemaItem> _items = new List<SchemaItem>();
+        private readonly DelayedActions actions = new DelayedActions();
 
         public FormSchemas()
         {
@@ -146,8 +147,13 @@ namespace XmlNotepad
                 foreach (CacheEntry e in this._cache.GetSchemas())
                 {
                     Uri uri = e.Location;
-                    string filename = uri.IsFile ? uri.LocalPath : uri.AbsoluteUri;
+                    string filename = null;
+                    if (uri != null)
+                    {
+                        filename = uri.IsFile ? uri.LocalPath : uri.AbsoluteUri;
+                    }
                     SchemaItem item = new SchemaItem(e.Disabled, e.TargetNamespace, filename);
+                    item.Schema = e.Schema;
                     _items.Add(item);
                     int i = col.Add(item.Values);
                     col[i].Tag = item;
@@ -212,6 +218,15 @@ namespace XmlNotepad
                     if (!string.IsNullOrEmpty(filename))
                     {
                         CacheEntry ce = this._cache.FindSchemaByUri(filename);
+                        if (ce == null)
+                        {
+                            // perhaps this was a new saved schema
+                            SchemaItem item = row.Tag as SchemaItem;
+                            if (item != null && item.Schema != null)
+                            {
+                                ce = this._cache.Add(item.Schema);
+                            }
+                        }
                         bool isNew = (ce == null);
                         if (ce == null || ce.Schema == null)
                         {
@@ -737,6 +752,19 @@ namespace XmlNotepad
                 SelectRows(rows);
             }
 
+            protected IEnumerable<DataGridViewRow> AddItems(IEnumerable<SchemaItem> itemsAdded)
+            {
+                foreach (var item in itemsAdded)
+                {
+                    int i = this.view.Rows.Add(item.Values);
+                    DataGridViewRow row = this.view.Rows[i];
+                    row.Tag = item;
+                    row.DefaultCellStyle.BackColor = System.Drawing.Color.GreenYellow;
+                    items.Insert(i, item);
+                    yield return row;
+                }
+            }
+
             public DataGridViewRow RemoveRow(DataGridViewRow row)
             {
                 if (row.Index != -1)
@@ -774,7 +802,7 @@ namespace XmlNotepad
                     if (row.Tag != null)
                     {
                         SchemaItem item = (SchemaItem)row.Tag;
-                        if (item != items[row.Index])
+                        if (row.Index < items.Count && item != items[row.Index])
                         {
                             matches = "false";
                         }
@@ -836,6 +864,26 @@ namespace XmlNotepad
                     return null;
                 }
             }
+
+            protected bool SaveSchema(XmlSchema schema, string fileName)
+            {
+                try
+                {
+                    using (FileStream fs = File.Create(fileName))
+                    {
+                        schema.Write(fs);
+                    }
+                    schema.SourceUri = fileName;
+                    return true;
+                }
+                catch (Exception e)
+                {
+                    MessageBox.Show(string.Format(SR.SchemaSaveError, fileName, e.Message),
+                        SR.SchemaError, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return false;
+                }
+            }
+
         }
 
         class SchemaDialogNewRow : SchemaDialogCommand
@@ -925,6 +973,62 @@ namespace XmlNotepad
             }
         }
 
+        class SchemaDialogAddSchemaSetCommand: SchemaDialogCommand
+        {
+            readonly XmlSchemaSet set;
+            List<DataGridViewRow> rowsAdded = new List<DataGridViewRow>();
+
+            public SchemaDialogAddSchemaSetCommand(DataGridView view, List<SchemaItem> items, XmlSchemaSet set)
+                : base(view, items)
+            {
+                this.set = set;
+            }
+
+            public override string Name
+            {
+                get { return "New Row"; }
+            }
+
+            public override bool IsNoop
+            {
+                get
+                {
+                    return this.set.Schemas().Count == 0;
+                }
+            }
+
+            public override void Do()
+            {
+                List<SchemaItem> items = new List<SchemaItem>();
+                foreach (var schema in this.set.Schemas().Cast<XmlSchema>())
+                {
+                    if (!XmlStandardUris.IsStandardNamespace(schema.TargetNamespace))
+                    {
+                        SchemaItem item = new SchemaItem(false, schema.TargetNamespace, schema.SourceUri);
+                        item.Schema = schema;
+                        items.Add(item);
+                    }
+                }
+                this.rowsAdded = new List<DataGridViewRow>(this.AddItems(items));
+                Verify();
+            }
+
+            public override void Undo()
+            {
+                foreach (var row in this.rowsAdded)
+                {
+                    RemoveRow(row);
+                }
+                this.rowsAdded.Clear();
+                Verify();
+            }
+
+            public override void Redo()
+            {
+                this.Do();
+            }
+        }
+
         class SchemaDialogEditCommand : SchemaDialogCommand
         {
             DataGridViewRow row;
@@ -948,8 +1052,19 @@ namespace XmlNotepad
                     oldNamespace = item.TargetNamespace;
                     schema = item.Schema;
                 }
-                // should succeed because previous code already validated the filename.
-                schema = this.LoadSchema(newSchema);
+                if (string.IsNullOrEmpty(oldSchema) && schema != null)
+                {
+                    // then user wants to save the schema with this new filename.
+                    if (this.SaveSchema(schema, newSchema) && item != null)
+                    {
+                        item.Filename = newSchema;
+                    }
+                }
+                else
+                {
+                    // should succeed because previous code already validated the filename.
+                    schema = this.LoadSchema(newSchema);
+                }
                 newNamespace = schema == null ? "" : schema.TargetNamespace;
                 index = row.Index;
             }
@@ -1139,10 +1254,12 @@ namespace XmlNotepad
                             if (row != null)
                             {
                                 newRows.Add(row);
-                                list.Add(row);
                             }
                         }
-                        list.Add(row);
+                        if (row != null)
+                        {
+                            list.Add(row);
+                        }
                     }
                     catch (Exception ex)
                     {
@@ -1151,6 +1268,10 @@ namespace XmlNotepad
                 }
                 SelectRows(list);
                 Verify();
+                if (!string.IsNullOrEmpty(this.Errors))
+                {                    
+                    errors.Append(this.Errors);
+                }
                 if (errors.Length > 0)
                 {
                     throw new Exception(errors.ToString());
@@ -1308,6 +1429,69 @@ namespace XmlNotepad
                 MessageBox.Show("Error generating schema instance: " + ex.Message, "Generate XML error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+        
+        private void inferXSDSchemasToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using OpenFileDialog od = new OpenFileDialog();
+            od.Filter = SR.XmlFileFilter;
+            od.Multiselect = true;
+            od.Title = SR.InferSchemaOpenCaption;
+            if (od.ShowDialog() == DialogResult.OK)
+            {
+                string[] xmlFiles = od.FileNames;
+                if (xmlFiles != null && xmlFiles.Length > 0)
+                {
+                    try
+                    {
+                        var inference = new XmlSchemaInference();
+                        XmlSchemaSet schemas = new XmlSchemaSet();
+                        foreach (var xmlFile in xmlFiles)
+                        {
+                            using (var reader = XmlReader.Create(xmlFile))
+                            {
+                                schemas = inference.InferSchema(reader, schemas);
+                            }
+                        }
+
+                        var count = schemas.Schemas().Count;
+                        if (count == 0)
+                        {
+                            MessageBox.Show(this, SR.InferSchemaNoSchemas, SR.InferSchemaErrorCaption, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        }
+                        else
+                        {
+                            ShowStatus(string.Format(SR.InferSchemasPrompt, count), 10000);
+                            this.Push(new SchemaDialogAddSchemaSetCommand(this.dataGridView1, this._items, schemas));
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(this, ex.Message, SR.InferSchemaErrorCaption, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+            }
+
+            AppAnalytics analytics = this.Site.GetService(typeof(AppAnalytics)) as AppAnalytics;
+            if (analytics != null)
+            {
+                analytics.RecordFormInferSchema();
+            }
+        }
+
+        private void ShowStatus(string text, int timeoutMilliseconds)
+        {
+            this.statusText.Text = text;
+            if (timeoutMilliseconds != 0)
+            {
+                actions.StartDelayedAction("ClearStatus", OnClearStatus, TimeSpan.FromMilliseconds(timeoutMilliseconds));
+            }
+        }
+
+        private void OnClearStatus()
+        {
+            ShowStatus("", 0);
+        }
+
     }
 
 }

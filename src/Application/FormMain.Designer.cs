@@ -365,12 +365,12 @@ namespace XmlNotepad
             this.tabPageTreeView = new XmlNotepad.NoBorderTabPage();
             this.xmlTreeView1 = new XmlNotepad.XmlTreeView();
             this.tabPageHtmlView = new XmlNotepad.NoBorderTabPage();
+            this.xsltViewer = new XmlNotepad.XsltViewer();
             this.resizer = new XmlNotepad.PaneResizer();
             this.tabPageTaskList = new XmlNotepad.NoBorderTabPage();
             this.tabPageDynamicHelp = new XmlNotepad.NoBorderTabPage();
             this._taskList = new XmlNotepad.TaskList();
             this._dynamicHelpViewer = new XmlNotepad.XsltControl();
-            this.xsltViewer = new XmlNotepad.XsltViewer();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
             this.contextMenu1.SuspendLayout();
@@ -1564,12 +1564,12 @@ namespace XmlNotepad
             // tabPageHtmlView
             // 
             resources.ApplyResources(this.tabPageHtmlView, "tabPageHtmlView");
+            this.tabPageHtmlView.Controls.Add(this.xsltViewer);
             this.tabPageHtmlView.Name = "tabPageHtmlView";
             this.helpProvider1.SetShowHelp(this.tabPageHtmlView, ((bool)(resources.GetObject("tabPageHtmlView.ShowHelp"))));
             // 
             // xsltViewer
             // 
-            this.tabPageHtmlView.Controls.Add(this.xsltViewer);
             resources.ApplyResources(this.xsltViewer, "xsltViewer");
             this.xsltViewer.Name = "xsltViewer";
             this.helpProvider1.SetShowHelp(this.xsltViewer, ((bool)(resources.GetObject("xsltViewer.ShowHelp"))));
