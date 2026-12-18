@@ -526,7 +526,8 @@ namespace XmlNotepad
                     line = se.LineNumber;
                     col = se.LinePosition;
                 }
-                else
+                
+                if (line == 0 && col == 0)
                 {
                     LineInfo li = _cache.GetLineInfo(node);
                     if (li != null)
