@@ -793,7 +793,8 @@ namespace Microsoft.Xml
 
         internal void WriteHelp()
         {
-            var exePath = typeof(XmlStats).Assembly.Location;
+            var dllPath = typeof(XmlStats).Assembly.Location;
+            var exePath = Path.Combine(Path.GetDirectoryName(dllPath), Path.GetFileNameWithoutExtension(dllPath)) + ".exe";
             var line1 = "You can explore other options using : xmlstats -?";
             var line2 = string.Format("You can find the 'xmlstats' command line tool in \"{0}\"", exePath);
             if (this._xmlFormat)

@@ -92,6 +92,7 @@ namespace XmlNotepad
         }
 
         [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public XmlTreeNode SelectedNode
         {
             get
@@ -187,6 +188,7 @@ namespace XmlNotepad
             }
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public NodeTextView NodeTextView
         {
             get { return _nodeTextView; }
@@ -506,6 +508,7 @@ namespace XmlNotepad
             }
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public Point ScrollPosition
         {
             get { return _myTreeView.ScrollPosition; }
@@ -795,6 +798,7 @@ namespace XmlNotepad
 
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public int ResizerPosition
         {
             get { return this.resizer.Left; }

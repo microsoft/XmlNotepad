@@ -38,6 +38,7 @@ namespace XmlNotepad
             if (GridKeyDown != null) GridKeyDown(sender, e);
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public Task this[int index]
         {
             get
@@ -54,6 +55,7 @@ namespace XmlNotepad
             }
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public ImageList Images
         {
             get { return this._imageList; }

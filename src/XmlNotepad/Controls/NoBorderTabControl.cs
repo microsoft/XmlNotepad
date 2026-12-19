@@ -42,12 +42,14 @@ namespace XmlNotepad
 
         public TabControl Tabs => _tabs;
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Visible)]
         public int SelectedIndex
         {
             get { return _tabs.SelectedIndex; }
             set { _tabs.SelectedIndex = value; }
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Visible)]
         public NoBorderTabPage SelectedTab
         {
             get

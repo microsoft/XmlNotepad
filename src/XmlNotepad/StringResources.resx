@@ -1082,9 +1082,6 @@ Error: {0}</value>
 	<data name="XmlStatsErrorCaption" xml:space="preserve">
     <value>XmlStats Error</value>
   </data>
-	<data name="XmlStatsErrorCaption" xml:space="preserve">
-    <value>XmlStats Error</value>
-  </data>
 	<data name="EnableUncPaths" xml:space="preserve">
     <value>Enable UNC paths</value>
   </data>

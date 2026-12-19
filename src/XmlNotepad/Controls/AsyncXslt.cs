@@ -7,7 +7,6 @@ using System.Drawing;
 using System.Threading;
 using SysTask = System.Threading.Tasks.Task;
 using System.Diagnostics;
-using System.Runtime.Remoting.Contexts;
 using System.Windows.Forms;
 using System.Collections.Generic;
 using SR = XmlNotepad.StringResources;

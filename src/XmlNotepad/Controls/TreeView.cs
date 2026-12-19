@@ -8,7 +8,6 @@ using System.Diagnostics;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
-using System.Runtime.Remoting.Messaging;
 
 namespace XmlNotepad
 {
@@ -120,6 +119,7 @@ namespace XmlNotepad
             this.Site = this._editor.Site = site;
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public Point ScrollPosition
         {
             get { return this._scrollPosition; }
@@ -161,6 +161,7 @@ namespace XmlNotepad
             }
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public int MouseDownEditDelay
         {
             get { return this._mouseDownEditDelay; }
@@ -220,6 +221,7 @@ namespace XmlNotepad
             }
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public TreeNodeCollection Nodes
         {
             get { return this._nodes; }
@@ -247,6 +249,7 @@ namespace XmlNotepad
             }
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public TreeNode SelectedNode
         {
             get { return _selection.Count > 0 ? (TreeNode)_selection[0] : null; }
@@ -849,12 +852,14 @@ namespace XmlNotepad
         //    return this.FindTopNode(this.nodes, bounds, ref y);
         //}
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public bool LabelEdit
         {
             get { return this._editable; }
             set { this._editable = value; }
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public ImageList ImageList
         {
             get { return this._imageList; }
@@ -976,12 +981,14 @@ namespace XmlNotepad
             }
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public int TreeIndent
         {
             get { return this._treeIndent; }
             set { this._treeIndent = value; }
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public Color LineColor
         {
             get { return this._lineColor; }
@@ -1173,6 +1180,7 @@ namespace XmlNotepad
 
         int virtualHeight;
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public int VirtualHeight
         {
             get { return virtualHeight; }
@@ -1182,6 +1190,7 @@ namespace XmlNotepad
 
         int virtualWidth;
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public int VirtualWidth
         {
             get { return virtualWidth; }

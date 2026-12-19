@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -7,12 +7,12 @@
     <RootNamespace>Microsoft.Xml</RootNamespace>
     <AssemblyName>XmlStats</AssemblyName>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
   </PropertyGroup>
 
   <ItemGroup>
     <Compile Include="..\Version\GlobalSuppressions.cs" Link="GlobalSuppressions.cs" />
     <Compile Include="..\Version\Version.cs" Link="Version.cs" />
-    <None Include="..\Version\stylecop.json" Link="stylecop.json" />
   </ItemGroup>
 
 </Project>

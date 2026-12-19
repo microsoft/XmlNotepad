@@ -93,6 +93,7 @@ namespace XmlNotepad
             }
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public SearchFilter Filter
         {
             get { return _filter; }
@@ -521,12 +522,14 @@ namespace XmlNotepad
             }
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public IFindTarget Target
         {
             get { return this._target; }
             set { this._target = value; OnTargetChanged(); }
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public bool ReplaceMode
         {
             get { return !_findOnly; }
@@ -549,6 +552,7 @@ namespace XmlNotepad
             this.Text = visible ? SR.FindWindowReplaceTitle : SR.FindWindowFindTitle;
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public string Expression
         {
             get { return this.comboBoxFind.Text; }

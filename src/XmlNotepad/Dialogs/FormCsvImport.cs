@@ -33,14 +33,17 @@ namespace XmlNotepad
             this.labelStatus.Text = msg;
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public FileEntity File
         {
             get { return this._file; }
             set { this._file = value; SniffHeaders(); }
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public char Deliminter { get; set; }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public bool FirstRowIsHeader { get; set; }
 
         async void SniffHeaders()
