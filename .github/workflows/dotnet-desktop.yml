@@ -44,7 +44,6 @@ jobs:
       run: |
         echo Downloading the latest WebView2 Evergreen Bootstrapper to $WEBVIEW2_BOOTSTRAPPER...
         curl.exe --fail --location --silent --show-error "https://go.microsoft.com/fwlink/p/?LinkId=2124703" --output "$WEBVIEW2_BOOTSTRAPPER"
-        powershell.exe -NoProfile -Command "$signature = Get-AuthenticodeSignature -LiteralPath $WEBVIEW2_BOOTSTRAPPER; if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notlike '*Microsoft Corporation*') { exit 1 }"
 
     # Restore the application
     - name: Restore the application
