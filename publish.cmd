@@ -15,7 +15,7 @@ set WINGET=1
 set GITRELEASE=1
 set UPLOAD=1
 set CLEAN=1
-set PUBLISH=%ROOT%\src\Application\bin\Release\app.publish
+set PUBLISH=%ROOT%\src\XmlNotepad\bin\Release\app.publish
 set WIXBIN=%ProgramFiles% (x86)\WiX Toolset v3.14\bin
 set zipfile=publish\XmlNotepadSetup.zip
 
@@ -56,7 +56,7 @@ if ERRORLEVEL 1 goto :webview2signaturefailed
 :build
 call .\build.cmd
 
-msbuild /target:Application:publish src\XmlNotepad.sln /p:Configuration=Release "/p:Platform=Any CPU"
+msbuild /target:XmlNotepad:publish src\XmlNotepad.sln /p:Configuration=Release "/p:Platform=Any CPU"
 if ERRORLEVEL 1 goto :nobits
 if not EXIST %PUBLISH%\XmlNotepad.application goto :nobits
 

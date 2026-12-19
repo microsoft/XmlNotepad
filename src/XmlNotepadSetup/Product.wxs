@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi" xmlns:netfx="http://schemas.microsoft.com/wix/NetFxExtension">
-  <Product Id="*" Name="XmlNotepad" Language="1033" Version="2.9.0.27" Manufacturer="Lovett Software" UpgradeCode="14C1B5E8-3198-4AF2-B4BC-351017A109D3">
+  <Product Id="*" Name="XmlNotepad" Language="1033" Version="2.9.0.28" Manufacturer="Lovett Software" UpgradeCode="14C1B5E8-3198-4AF2-B4BC-351017A109D3">
     <Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" />
     <MajorUpgrade Schedule="afterInstallFinalize" DowngradeErrorMessage="A newer version of [ProductName] is already installed." AllowSameVersionUpgrades="yes" />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
@@ -29,9 +29,6 @@
       </Component>
       <Component Id="XmlNotepad.exe.config" Guid="C4957B41-B536-42C3-B79C-955EA99CD558">
         <File Id="XmlNotepad.exe.config" KeyPath="yes" />
-      </Component>
-      <Component Id="Microsoft.XmlNotepad.dll" Guid="5F934F76-70C8-4BFE-AA5A-05DC5AAB838C">
-        <File Id="Microsoft.XmlNotepad.dll" KeyPath="yes" Checksum="yes" />
       </Component>
       <Component Id="XmlNotepad.Model.dll" Guid="b3f2fe58-5137-4646-bd24-191e2e73f5d3">
         <File Id="XmlNotepad.Model.dll" KeyPath="yes" Checksum="yes" />
@@ -155,7 +152,6 @@
       <ComponentRef Id="XmlNotepad.exe" />
       <ComponentRef Id="XmlNotepad.exe.manifest" />
       <ComponentRef Id="XmlNotepad.exe.config" />
-      <ComponentRef Id="Microsoft.XmlNotepad.dll" />
       <ComponentRef Id="XmlNotepad.Model.dll" />
       <ComponentRef Id="XmlDiffPatch.dll" />
       <ComponentRef Id="XmlDiffPatch.View.dll" />

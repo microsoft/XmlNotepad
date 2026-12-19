@@ -20,11 +20,6 @@ Project("{C7167F0D-BC9F-4E6E-AFE1-012C56B48DB5}") = "XmlNotepadPackage", "XmlNot
 EndProject
 Project("{930C7802-8A8C-48F9-8165-68863BCCD9DD}") = "XmlNotepadSetup", "XmlNotepadSetup\XmlNotepadSetup.wixproj", "{601EBCF6-50D0-4458-A5DC-06450816B525}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XmlNotepad", "XmlNotepad\XmlNotepad.csproj", "{E401BDD0-8862-4818-98BD-83E457607E16}"
-	ProjectSection(ProjectDependencies) = postProject
-		{BA2AED71-4942-4F51-959E-963CEF7D0895} = {BA2AED71-4942-4F51-959E-963CEF7D0895}
-	EndProjectSection
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XmlStats", "XmlStats\XmlStats.csproj", "{BA2AED71-4942-4F51-959E-963CEF7D0895}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FontBuilder", "FontBuilder\FontBuilder.csproj", "{C33DB045-65F8-45F1-A703-C7D2969F06CA}"
