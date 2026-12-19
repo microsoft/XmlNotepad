@@ -39,11 +39,9 @@ jobs:
     - name: Setup MSBuild.exe
       uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
 
-    # Get the MicrosoftEdgeWebView2Setup.exe
     - name: Get WebView2
-      run: |
-        echo Downloading the latest WebView2 Evergreen Bootstrapper to $WEBVIEW2_BOOTSTRAPPER...
-        curl.exe --fail --location --silent --show-error "https://go.microsoft.com/fwlink/p/?LinkId=2124703" --output "$WEBVIEW2_BOOTSTRAPPER"
+      shell: cmd
+      run: prep.cmd
 
     # Restore the application
     - name: Restore the application

@@ -44,14 +44,8 @@ if EXIST "%PUBLISH%" rd /s /q "%PUBLISH%"
 if "%CLEAN%" == "0" goto :downloadwebview2
 git clean -dfx
 
-:downloadwebview2
-set "WEBVIEW2_BOOTSTRAPPER=%ROOT%src\WebView2Runtime\MicrosoftEdgeWebView2Setup.exe"
-if not exist "%ROOT%src\WebView2Runtime" mkdir "%ROOT%src\WebView2Runtime"
-echo Downloading the latest WebView2 Evergreen Bootstrapper...
-curl.exe --fail --location --silent --show-error "https://go.microsoft.com/fwlink/p/?LinkId=2124703" --output "%WEBVIEW2_BOOTSTRAPPER%"
-if ERRORLEVEL 1 goto :webview2downloadfailed
-powershell.exe -NoProfile -Command "$signature = Get-AuthenticodeSignature -LiteralPath $env:WEBVIEW2_BOOTSTRAPPER; if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notlike '*Microsoft Corporation*') { exit 1 }"
-if ERRORLEVEL 1 goto :webview2signaturefailed
+call %~dp0prep.cmd
+if ERRORLEVEL 1 goto :prepfailed
 
 :build
 call .\build.cmd
@@ -170,21 +164,10 @@ exit /b 1
 echo Please install the wixtoolset to %WIXBIN%, and add this to your PATH
 exit /b 1
 
-:webview2downloadfailed
-if exist "%WEBVIEW2_BOOTSTRAPPER%" del /q "%WEBVIEW2_BOOTSTRAPPER%"
-echo Failed to download the WebView2 Evergreen Bootstrapper.
-exit /b 1
-
-:webview2signaturefailed
-if exist "%WEBVIEW2_BOOTSTRAPPER%" del /q "%WEBVIEW2_BOOTSTRAPPER%"
-echo The downloaded WebView2 Evergreen Bootstrapper does not have a valid Microsoft signature.
-exit /b 1
-
 :err_setup
 popd
 echo src\XmlNotepadSetup build failed, try building inside XmlNotepadSetup.sln and ensure candle.exe command line matches this script
 exit /b 1
-
 
 :skipwinget
 echo Skipping winget setup
@@ -200,4 +183,7 @@ exit /b 1
 
 :nogh
 echo ### gh release failed, do you need to run gh auth login?
+exit /b 1
+
+:prepfailed
 exit /b 1
