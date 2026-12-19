@@ -91,6 +91,8 @@ copy /y src\Updates\Updates.xslt src\XmlNotepadSetup\bin\Release\
 if ERRORLEVEL 1 goto :eof
 copy /y src\Updates\Updates.xsd src\XmlNotepadSetup\bin\Release\
 if ERRORLEVEL 1 goto :eof
+copy /y src\Updates\Updates.xsd src\XmlNotepadBundle\bin\Release\setup.exe
+if ERRORLEVEL 1 goto :eof
 if exist %zipfile% del %zipfile%
 pwsh -command "Compress-Archive -Path src\XmlNotepadSetup\bin\Release\* -DestinationPath %zipfile%"
 
