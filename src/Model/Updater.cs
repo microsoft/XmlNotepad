@@ -30,7 +30,7 @@ namespace XmlNotepad
         private string _title;
         private string _version;
         private bool _enabled = true;
-        private WebRequest _req;
+        private HttpClient _req;
         private bool _disposed;
         private int _retryCount;
         private const int MaxRetries = 10;
@@ -186,13 +186,17 @@ namespace XmlNotepad
                     _settings["LastUpdateCheck"] = this._lastCheck;
 
                     // now check
-                    WebRequest wr = WebRequest.Create(this._updateUri);
+                    HttpClient wr = new HttpClient();
                     this._req = wr;
-                    wr.Credentials = CredentialCache.DefaultCredentials;
-                    wr.Proxy = WebRequest.DefaultWebProxy;
-                    WebResponse r = await wr.GetResponseAsync();
+                    var handler = new HttpClientHandler
+                    {
+                        UseDefaultCredentials = true
+                    };
+
+                    using var client = new HttpClient(handler);
+                    var response = await client.GetAsync(this._updateUri);                    
                     XmlDocument doc = null;
-                    using (Stream s = r.GetResponseStream())
+                    using (Stream s = response.Content.ReadAsStream())
                     {
                         doc = new XmlDocument();
                         doc.Load(s);
@@ -334,12 +338,13 @@ namespace XmlNotepad
         {
             this._disposed = true;
             StopTimer();
-            WebRequest r = this._req;
+            var r = this._req;
+            this._req = null;
             if (r != null)
             {
                 try
                 {
-                    r.Abort();
+                    r.Dispose();
                 }
                 catch
                 {

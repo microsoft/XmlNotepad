@@ -3,7 +3,7 @@
   <Import Project="$(ProjectDir)..\Version\Version.props" />
   <PropertyGroup>
     <LangVersion>13.0</LangVersion>
-    <TargetFramework>netstandard2.0</TargetFramework>
+		<TargetFramework>net10.0-windows</TargetFramework>
     <RootNamespace>XmlNotepad</RootNamespace>
     <AssemblyName>XmlNotepad.Model</AssemblyName>
   </PropertyGroup>
@@ -13,7 +13,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Win32.Registry" Version="5.0.0" />
     <PackageReference Include="SimpleGoogleAnalytics" Version="1.1.6" />
   </ItemGroup>
 
