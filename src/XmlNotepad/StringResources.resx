@@ -663,14 +663,6 @@ Do you want to enable execution of this script code?</value>
     <value>Allow execution of script blocks in XSLT stylesheets.</value>
     <comment>Property Grid description</comment>
   </data>
-  <data name="WebBrowserPropertyName" xml:space="preserve">
-    <value>Web Browser Version</value>
-    <comment>Property Grid property name</comment>
-  </data>
-  <data name="WebBrowserDescription" xml:space="preserve">
-    <value>Select which version of Web Browser to use to render XSLT output.</value>
-    <comment>Property Grid description</comment>
-  </data>
   <data name="FormatCategory" xml:space="preserve">
     <value>Formatting Options</value>
     <comment>Property Grid Category</comment>
@@ -966,8 +958,11 @@ Do you want to enable execution of this script code?</value>
   <data name="ConfigureDefaultApps" xml:space="preserve">
     <value>Please go to Windows Settings for 'Default Apps' and select 'Choose default apps by file type' add XML Notepad for each file type you want associated with it.</value>
   </data>
+  <data name="WebView2BootstrapperMissing" xml:space="preserve">
+    <value>The bundled WebView2 Runtime installer is missing. The Microsoft download page will be opened instead.</value>
+  </data>
   <data name="WebView2Error" xml:space="preserve">
-    <value>Error initializing WebView2 component. Do you want to try and re-install the WebView2 component?
+    <value>Unable to initialize the WebView2 XSLT preview.
 
 Error: {0}</value>
   </data>
@@ -982,19 +977,30 @@ Error: {0}</value>
     <comment>Message box prompt</comment>
   </data>
   <data name="WebView2InstallPrompt" xml:space="preserve">
-    <value>The XSLT output is using an older web browser, if you want faster and more up to date HTML rendering support do you want to install WebView2 ?</value>
+    <value>The XSLT preview requires the Microsoft Edge WebView2 Runtime, which is not installed. Install it now?</value>
     <comment>Message box prompt</comment>
   </data>
   <data name="WebView2InstallTitle" xml:space="preserve">
-    <value>WebView Upgrade</value>
+    <value>WebView2 Runtime Required</value>
   </data>
   <data name="WebView2ErrorTitle" xml:space="preserve">
     <value>WebView2 Initialization Error</value>
     <comment>Message box title</comment>
   </data>
   <data name="WebView2InstallReady" xml:space="preserve">
-    <value>We will download the WebView2 setup program named "MicrosoftEdgeWebview2Setup", and you will find it in your downloads folder.  When the download is finished please run it then restart XML Notepad.</value>
+    <value>The bundled Evergreen Bootstrapper will download and install the Microsoft Edge WebView2 Runtime. Restart XML Notepad after installation.</value>
     <comment>Message box prompt</comment>
+  </data>
+  <data name="WebView2InstallCompleted" xml:space="preserve">
+    <value>WebView2 Runtime installation completed. Restart XML Notepad to use the XSLT preview.</value>
+  </data>
+  <data name="WebView2InstallError" xml:space="preserve">
+    <value>Unable to start the WebView2 Runtime installer.
+
+Error: {0}</value>
+  </data>
+  <data name="WebView2InstallFailed" xml:space="preserve">
+    <value>WebView2 Runtime setup failed with exit code {0}.</value>
   </data>
   <data name="SchemaAwareNamesDescription" xml:space="preserve">
     <value>Special names that are promoted even without schema information.</value>
@@ -1085,4 +1091,7 @@ Error: {0}</value>
 	<data name="EnableUncPathsDescription" xml:space="preserve">
     <value>Allow file paths starting with \\machine\$drive\path to access XSLT files anywhere on your local network.</value>
   </data>
+	<data name="TaskListTooltip" xml:space="preserve">
+		<value>Press ENTER or double click selected error to navigate to the node in the XML tree view involved in this error.  Press F4 to navigate to the next error.</value>
+	</data>
 </root>

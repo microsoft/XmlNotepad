@@ -4,6 +4,7 @@ using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
 using System.Xml;
+using SR = XmlNotepad.StringResources;
 
 namespace XmlNotepad
 {
@@ -29,6 +30,7 @@ namespace XmlNotepad
             _imageList.TransparentColor = Color.FromArgb(0, 255, 0);
             dataGridView1.DoubleClick += new EventHandler(dataGridView1_DoubleClick);
             dataGridView1.KeyDown += new KeyEventHandler(dataGridView1_KeyDown);
+
         }
 
         void dataGridView1_KeyDown(object sender, KeyEventArgs e)
@@ -67,9 +69,24 @@ namespace XmlNotepad
         {
             t.Parent = this;
             int index = this.dataGridView1.Rows.Add(GetValues(t));
+            SetupTooltips(index);
             DataGridViewRow row = this.dataGridView1.Rows[index];
             row.Tag = t; // keep mapping to original task!
             return index;
+        }
+
+        private void SetupTooltips(int row)
+        {
+            // set help tooltips on all but the description field, the description field needs its
+            // own tool tip to show long paragraphs that are clipped.
+            for (int col = 0; col < this.dataGridView1.ColumnCount; col++)
+            {
+                if (col != 1)
+                {
+                    this.dataGridView1[col, row].ToolTipText = SR.TaskListTooltip;
+                }
+            }
+
         }
 
         public int GetTaskIndex(Task t)
@@ -116,6 +133,7 @@ namespace XmlNotepad
         {
             t.Parent = this;
             this.dataGridView1.Rows.Insert(index, GetValues(t));
+            SetupTooltips(index);
             DataGridViewRow row = this.dataGridView1.Rows[index];
             row.Tag = t;
         }

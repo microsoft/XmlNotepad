@@ -16,6 +16,6 @@ using System.Runtime.InteropServices;
 //      Revision
 //
 // Version.props is the Master version number from which UpdateVersions will propagate to
-// this file, Package.appxmanifest, Product.wxs, Bundle.wxs and Application.csproj.
-[assembly: AssemblyVersion("2.9.0.27")]
-[assembly: AssemblyFileVersion("2.9.0.27")]
+// this file, Package.appxmanifest, Product.wxs, Bundle.wxs and XmlNotepad.csproj.
+[assembly: AssemblyVersion("2.9.0.28")]
+[assembly: AssemblyFileVersion("2.9.0.28")]

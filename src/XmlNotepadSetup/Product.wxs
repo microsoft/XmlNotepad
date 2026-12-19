@@ -36,9 +36,6 @@
       <Component Id="XmlNotepad.Model.dll" Guid="b3f2fe58-5137-4646-bd24-191e2e73f5d3">
         <File Id="XmlNotepad.Model.dll" KeyPath="yes" Checksum="yes" />
       </Component>
-      <Component Id="Microsoft.mshtml.dll" Guid="60F2839E-6DC2-4A7E-9B00-AC277FF03E80">
-        <File Id="Microsoft.mshtml.dll" KeyPath="yes" Checksum="yes" />
-      </Component>
       <Component Id="XmlDiffPatch.dll" Guid="4EE562B3-FF32-4107-87F3-C843D44B26C0">
         <File Id="XmlDiffPatch.dll" KeyPath="yes" Checksum="yes" />
       </Component>
@@ -65,6 +62,9 @@
       </Component>
       <Component Id="Microsoft.Web.WebView2.WinForms.dll" Guid="68aa124d-e537-4671-8d65-7a222b0bfe3a">
         <File Id="Microsoft.Web.WebView2.WinForms.dll" KeyPath="yes" Checksum="yes" />
+      </Component>
+      <Component Id="MicrosoftEdgeWebView2Setup.exe" Guid="6E1DFB59-8A0F-4FA3-99C0-9613B1A8B221">
+        <File Id="MicrosoftEdgeWebView2Setup.exe" KeyPath="yes" Checksum="yes" />
       </Component>
       <Directory Id="runtimes" Name="runtimes" />
       <Directory Id="Resources" Name="Resources" />
@@ -157,7 +157,6 @@
       <ComponentRef Id="XmlNotepad.exe.config" />
       <ComponentRef Id="Microsoft.XmlNotepad.dll" />
       <ComponentRef Id="XmlNotepad.Model.dll" />
-      <ComponentRef Id="Microsoft.mshtml.dll" />
       <ComponentRef Id="XmlDiffPatch.dll" />
       <ComponentRef Id="XmlDiffPatch.View.dll" />
       <ComponentRef Id="FontBuilder.dll" />
@@ -167,6 +166,7 @@
       <ComponentRef Id="System.Security.Principal.Windows.dll" />
       <ComponentRef Id="Microsoft.Web.WebView2.Core.dll" />
       <ComponentRef Id="Microsoft.Web.WebView2.WinForms.dll" />
+      <ComponentRef Id="MicrosoftEdgeWebView2Setup.exe" />
       <ComponentRef Id="XmlNotepad.template.settings" />
       <ComponentRef Id="WebView2Loader.x64.dll" />
       <ComponentRef Id="WebView2Loader.x86.dll" />

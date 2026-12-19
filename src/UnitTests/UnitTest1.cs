@@ -1605,7 +1605,7 @@ namespace UnitTests
             var w = LaunchNotepad();
 
             MainWindowWrapper xw = new MainWindowWrapper(w);
-            xw.LoadXmlAddress(_testDir + "Application\\Samples\\rss.xml",
+            xw.LoadXmlAddress(_testDir + "XmlNotepad\\Samples\\rss.xml",
                 "<?xml-stylesheet type='text/xsl' href='rsspretty.xsl' version='1.0'?>");
 
             Trace.WriteLine("Show XSLT");
@@ -1637,8 +1637,8 @@ namespace UnitTests
             xw.EnterXslFilename(_testDir + "UnitTests\\bad.xsl");
             Sleep(2000);
             xw.CopyHtml();
-            this.CheckClipboard(@"Error Transforming XML 
-Prefix 'user' is not defined. ");
+            this.CheckClipboard(@"Error Transforming XML
+Prefix 'user' is not defined.");
 
             Trace.WriteLine("Back to tree view");
             xw.ShowXmlTree();
@@ -1671,7 +1671,7 @@ Prefix 'user' is not defined. ");
             Assert.IsTrue(output.Contains("Microsoft XML Notepad - Change History"));
 
             // make sure we can transform using XSL on local machine but specified via UNC path.
-            string uncPath = ToUncPath(_testDir + "Application\\Samples\\rss.xml");
+            string uncPath = ToUncPath(_testDir + "XmlNotepad\\Samples\\rss.xml");
             xw.LoadXmlAddress(uncPath,
                 "<?xml-stylesheet type='text/xsl' href='rsspretty.xsl' version='1.0'?>");
 
@@ -3467,8 +3467,8 @@ Prefix 'user' is not defined. ");
 
         public bool IsNormalizedEqual(string value, string expected)
         {
-            expected = NormalizeNewLines(expected);
-            string text = NormalizeNewLines(value);
+            expected = NormalizeNewLines(expected.Trim());
+            string text = NormalizeNewLines(value.Trim());
             return (text == expected);
         }
 

@@ -1,11 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi" xmlns:bal="http://schemas.microsoft.com/wix/BalExtension">
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi" xmlns:bal="http://schemas.microsoft.com/wix/BalExtension" xmlns:util="http://schemas.microsoft.com/wix/UtilExtension">
   <Bundle Name="XML Notepad" Version="2.9.0.27" Manufacturer="Lovett Software" UpgradeCode="b39cd92c-6bf2-4f4c-9e2c-fb402781a316">
+    <util:RegistrySearch Id="WebView2RuntimeMachine" Root="HKLM" Key="SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" Value="pv" Variable="WebView2RuntimeVersionMachine" Result="value" Win64="no" />
+    <util:RegistrySearch Id="WebView2RuntimeUser" Root="HKCU" Key="Software\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" Value="pv" Variable="WebView2RuntimeVersionUser" Result="value" Win64="no" />
     <BootstrapperApplicationRef Id="WixStandardBootstrapperApplication.RtfLicense">
       <bal:WixStandardBootstrapperApplication LicenseFile="..\Application\license.rtf" ShowVersion="yes" />
     </BootstrapperApplicationRef>
     <Chain>
       <PackageGroupRef Id="NetFx48Web" />
+      <ExePackage Id="WebView2EvergreenBootstrapper" DisplayName="Microsoft Edge WebView2 Runtime" SourceFile="..\WebView2Runtime\MicrosoftEdgeWebView2Setup.exe" InstallCommand="/silent /install" DetectCondition="(WebView2RuntimeVersionMachine AND WebView2RuntimeVersionMachine &gt; v0.0.0.0) OR (WebView2RuntimeVersionUser AND WebView2RuntimeVersionUser &gt; v0.0.0.0)" PerMachine="yes" Permanent="yes" Vital="yes" Compressed="yes" />
       <MsiPackage Id="XmlNotepad" SourceFile="..\XmlNotepadSetup\bin\Release\XmlNotepadSetup.msi" DisplayName="XML Notepad" EnableFeatureSelection="yes" />
     </Chain>
   </Bundle>

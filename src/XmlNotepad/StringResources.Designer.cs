@@ -1628,6 +1628,15 @@ namespace XmlNotepad {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Press ENTER or double click selected error to navigate to the node in the XML tree view involved in this error.  Press F4 to navigate to the next error..
+        /// </summary>
+        public static string TaskListTooltip {
+            get {
+                return ResourceManager.GetString("TaskListTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Text.
         /// </summary>
         public static string TextColor {
@@ -1916,25 +1925,16 @@ namespace XmlNotepad {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Select which version of Web Browser to use to render XSLT output..
+        ///   Looks up a localized string similar to The bundled WebView2 Runtime installer is missing. The Microsoft download page will be opened instead..
         /// </summary>
-        public static string WebBrowserDescription {
+        public static string WebView2BootstrapperMissing {
             get {
-                return ResourceManager.GetString("WebBrowserDescription", resourceCulture);
+                return ResourceManager.GetString("WebView2BootstrapperMissing", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Web Browser Version.
-        /// </summary>
-        public static string WebBrowserPropertyName {
-            get {
-                return ResourceManager.GetString("WebBrowserPropertyName", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Error initializing WebView2 component. Do you want to try and re-install the WebView2 component?
+        ///   Looks up a localized string similar to Unable to initialize the WebView2 XSLT preview.
         ///
         ///Error: {0}.
         /// </summary>
@@ -1954,7 +1954,36 @@ namespace XmlNotepad {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The XSLT output is using an older web browser, if you want faster and more up to date HTML rendering support do you want to install WebView2 ?.
+        ///   Looks up a localized string similar to WebView2 Runtime installation completed. Restart XML Notepad to use the XSLT preview..
+        /// </summary>
+        public static string WebView2InstallCompleted {
+            get {
+                return ResourceManager.GetString("WebView2InstallCompleted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unable to start the WebView2 Runtime installer.
+        ///
+        ///Error: {0}.
+        /// </summary>
+        public static string WebView2InstallError {
+            get {
+                return ResourceManager.GetString("WebView2InstallError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WebView2 Runtime setup failed with exit code {0}..
+        /// </summary>
+        public static string WebView2InstallFailed {
+            get {
+                return ResourceManager.GetString("WebView2InstallFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The XSLT preview requires the Microsoft Edge WebView2 Runtime, which is not installed. Install it now?.
         /// </summary>
         public static string WebView2InstallPrompt {
             get {
@@ -1963,7 +1992,7 @@ namespace XmlNotepad {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to We will download the WebView2 setup program named &quot;MicrosoftEdgeWebview2Setup&quot;, and you will find it in your downloads folder.  When the download is finished please run it then restart XML Notepad..
+        ///   Looks up a localized string similar to The bundled Evergreen Bootstrapper will download and install the Microsoft Edge WebView2 Runtime. Restart XML Notepad after installation..
         /// </summary>
         public static string WebView2InstallReady {
             get {
@@ -1972,7 +2001,7 @@ namespace XmlNotepad {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to WebView Upgrade.
+        ///   Looks up a localized string similar to WebView2 Runtime Required.
         /// </summary>
         public static string WebView2InstallTitle {
             get {

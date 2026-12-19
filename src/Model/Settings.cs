@@ -995,10 +995,8 @@ namespace XmlNotepad
             this["MaximumLineIndex"] = 1000000;
 
             // XSLT options
-            this["BrowserVersion"] = "";
             this["EnableXsltScripts"] = true;
             this["WebView2Exception"] = "";
-            this["WebView2PromptInstall"] = true;
             this["EnableUncPaths"] = false;
 
             // XmlDiff options

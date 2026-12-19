@@ -37,7 +37,6 @@ namespace UpdateVersions
         public string UpdatesFile { get; set; }
         public string WebView2Version { get; set; }
         public string AppPackageFile { get; set; }
-        public string XmlNotepadPackageFile { get; set; }
 
         public bool Execute()
         {
@@ -73,7 +72,6 @@ namespace UpdateVersions
             result &= UpdateApplicationProjectFile(v);
             result &= CheckUpdatesFile(v);
             result &= UpdatePackageConfig(WebView2Version, AppPackageFile);
-            result &= UpdatePackageConfig(WebView2Version, XmlNotepadPackageFile);
             return result;
         }
 
@@ -359,7 +357,7 @@ namespace UpdateVersions
 
         private bool UpdateWixDocs(Version v)
         {
-            foreach (var name in new string[] { this.WixFile, WixBundleFile }) 
+            foreach (var name in new string[] { this.WixFile, WixBundleFile })
             {
                 if (!System.IO.File.Exists(name))
                 {
@@ -669,18 +667,17 @@ namespace UpdateVersions
             sync.MasterVersionFile = Path.Combine(solutionPath, "Version", "Version.props");
             sync.CSharpVersionFile = Path.Combine(solutionPath, "Version", "Version.cs");
             sync.WixFile = Path.Combine(solutionPath, "XmlNotepadSetup", "Product.wxs");
-            sync.WixBundleFile = Path.Combine(solutionPath, "XmlNotepadBundle", "Bundle.wxs"); 
-            sync.ApplicationProjectFile = Path.Combine(solutionPath, "Application", "Application.csproj");
+            sync.WixBundleFile = Path.Combine(solutionPath, "XmlNotepadBundle", "Bundle.wxs");
+            sync.ApplicationProjectFile = Path.Combine(solutionPath, "XmlNotepad", "XmlNotepad.csproj");
             sync.AppManifestFile = Path.Combine(solutionPath, "XmlNotepadPackage", "Package.appxmanifest");
             sync.DropDir = Path.Combine(solutionPath, "drop");
             sync.UpdatesFile = Path.Combine(solutionPath, "Updates", "Updates.xml");
-            sync.AppPackageFile = Path.Combine(solutionPath, "Application", "packages.config");
-            sync.XmlNotepadPackageFile = Path.Combine(solutionPath, "XmlNotepad", "packages.config");
+            sync.AppPackageFile = Path.Combine(solutionPath, "XmlNotepad", "packages.config");
             try
             {
                 bool rc = sync.Execute();
                 return rc ? 0 : 1;
-            } 
+            }
             catch (Exception ex)
             {
                 sync.Log.LogError(ex.Message);

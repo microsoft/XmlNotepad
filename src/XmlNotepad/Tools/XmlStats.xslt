@@ -75,7 +75,7 @@
 
 	<x:template match="elements">
 		<p>
-			Found <x:value-of select="@unique"/> unique elements, and a total of <x:value-of select="@total"/> and <x:value-of select="@chars"/> characters.
+			Found <x:value-of select="@unique"/> unique elements, and a total of <x:value-of select="@total"/> nodes and <x:value-of select="@chars"/> text characters.
 		</p>
 	</x:template>
 

@@ -29,7 +29,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XmlStats", "XmlStats\XmlSta
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FontBuilder", "FontBuilder\FontBuilder.csproj", "{C33DB045-65F8-45F1-A703-C7D2969F06CA}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application", "Application\Application.csproj", "{07661035-BFE2-4169-ADEF-364839871457}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XmlNotepad", "XmlNotepad\XmlNotepad.csproj", "{07661035-BFE2-4169-ADEF-364839871457}"
 	ProjectSection(ProjectDependencies) = postProject
 		{C33DB045-65F8-45F1-A703-C7D2969F06CA} = {C33DB045-65F8-45F1-A703-C7D2969F06CA}
 	EndProjectSection

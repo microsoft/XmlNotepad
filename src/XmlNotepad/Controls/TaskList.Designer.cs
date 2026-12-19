@@ -25,6 +25,7 @@ namespace XmlNotepad {
         /// the contents of this method with the code editor.
         /// </summary>
         private void InitializeComponent() {
+            this.components = new System.ComponentModel.Container();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(TaskList));
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
@@ -33,6 +34,7 @@ namespace XmlNotepad {
             this.FileName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Line = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -118,5 +120,6 @@ namespace XmlNotepad {
         private DataGridViewTextBoxColumn FileName;
         private DataGridViewTextBoxColumn Line;
         private DataGridViewTextBoxColumn Column;
+        private ToolTip toolTip1;
     }
 }
