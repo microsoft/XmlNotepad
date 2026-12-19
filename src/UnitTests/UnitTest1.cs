@@ -24,7 +24,7 @@ using XmlNotepad;
 namespace UnitTests
 {
 
-    [TestClass]
+    [STATestClass]
     public class UnitTest1 : TestBase
     {
         const int TestMethodTimeout = 300000; // 5 minutes
@@ -128,6 +128,7 @@ namespace UnitTests
         private string FindXmlNotepad()
         {
             var path = typeof(XmlNotepad.FormMain).Assembly.Location;
+            path = Path.Combine(Path.GetDirectoryName(path), Path.GetFileNameWithoutExtension(path)) + ".exe";
             return path;
         }
 
