@@ -12,6 +12,9 @@ on:
     branches:
       - master
 
+env:
+    WEBVIEW2_BOOTSTRAPPER: ./src/WebView2Runtime/MicrosoftEdgeWebView2Setup.exe
+
 jobs:
 
   build:
@@ -35,6 +38,13 @@ jobs:
     # Add  MSBuild to the PATH: https://github.com/microsoft/setup-msbuild
     - name: Setup MSBuild.exe
       uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
+
+    # Get the MicrosoftEdgeWebView2Setup.exe
+    - name: Get WebView2
+      run: |
+        echo Downloading the latest WebView2 Evergreen Bootstrapper...
+        curl.exe --fail --location --silent --show-error "https://go.microsoft.com/fwlink/p/?LinkId=2124703" --output "$WEBVIEW2_BOOTSTRAPPER"
+        powershell.exe -NoProfile -Command "$signature = Get-AuthenticodeSignature -LiteralPath $env:WEBVIEW2_BOOTSTRAPPER; if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notlike '*Microsoft Corporation*') { exit 1 }"
 
     # Restore the application
     - name: Restore the application
