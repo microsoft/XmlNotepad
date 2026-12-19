@@ -1233,7 +1233,7 @@ namespace XmlNotepad
             {
                 // hack alert - this is breaking architectural layering!
                 XmlTreeNode xnode = (XmlTreeNode)_node;
-                _view.UndoManager.Push(new EditNodeName(xnode, value));
+                _view.UndoManager.Push(new RenameNodeCommand(xnode, value));
             }
         }
         public override AccessibleObject Navigate(AccessibleNavigation navdir)
@@ -1336,7 +1336,7 @@ namespace XmlNotepad
                 // hack alert - this is breaking architectural layering!
                 XmlTreeNode xnode = (XmlTreeNode)_node;
                 XmlTreeView xview = xnode.XmlTreeView;
-                _view.UndoManager.Push(new EditNodeValue(xview, xnode, value));
+                _view.UndoManager.Push(new EditNodeValueCommand(xview, xnode, value));
             }
         }
     }

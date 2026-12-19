@@ -36,6 +36,29 @@ namespace XmlNotepad
     {
         private XmlHelpers() { }
 
+        public static string GetNodeValue(XmlNode node)
+        {
+            return node is XmlElement element ? element.InnerText : node?.Value;
+        }
+
+        public static bool CanInsertChild(XmlNodeType parent, XmlNodeType child)
+        {
+            return child switch
+            {
+                XmlNodeType.Attribute => parent == XmlNodeType.Element,
+                XmlNodeType.XmlDeclaration => parent == XmlNodeType.Document,
+                XmlNodeType.Notation => parent == XmlNodeType.EntityReference,
+                XmlNodeType.DocumentType => parent is XmlNodeType.Document or XmlNodeType.DocumentFragment,
+                XmlNodeType.DocumentFragment =>
+                    parent is XmlNodeType.Element or XmlNodeType.Document or XmlNodeType.DocumentFragment,
+                XmlNodeType.Text or XmlNodeType.CDATA or XmlNodeType.EntityReference =>
+                    parent is XmlNodeType.Element or XmlNodeType.EntityReference or XmlNodeType.DocumentFragment,
+                XmlNodeType.Element or XmlNodeType.Comment or XmlNodeType.ProcessingInstruction or
+                XmlNodeType.Whitespace or XmlNodeType.SignificantWhitespace =>
+                    parent is XmlNodeType.Element or XmlNodeType.EntityReference or XmlNodeType.Document or XmlNodeType.DocumentFragment,
+                _ => false
+            };
+        }
 
         public static XmlName ParseName(XmlNode context, string name, XmlNodeType nt)
         {

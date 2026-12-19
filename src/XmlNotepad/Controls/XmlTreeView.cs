@@ -363,7 +363,7 @@ namespace XmlNotepad
                     cmd = this.UndoManager.Peek();
                     try
                     {
-                        InsertNode inode = cmd as InsertNode;
+                        InsertNodeCommand inode = cmd as InsertNodeCommand;
                         if (inode != null)
                         {
                             if (inode.RequiresName)
@@ -432,13 +432,13 @@ namespace XmlNotepad
                         // actually it would be cool to change the node type at this point.
                         break;
                     case XmlNodeType.Attribute:
-                        cmd = new EditAttributeName(n as XmlAttribute, e);
+                        cmd = new RenameAttributeCommand(n as XmlAttribute, e);
                         break;
                     case XmlNodeType.Element:
-                        cmd = new EditElementName(n as XmlElement, e);
+                        cmd = new RenameElementCommand(n as XmlElement, e);
                         break;
                     case XmlNodeType.ProcessingInstruction:
-                        cmd = new EditProcessingInstructionName(n as XmlProcessingInstruction, e);
+                        cmd = new RenameProcessingInstructionCommand(n as XmlProcessingInstruction, e);
                         break;
                 }
                 if (cmd != null)
@@ -601,7 +601,7 @@ namespace XmlNotepad
                 string defaultValue = provider.GetDefaultValue();
                 if (!string.IsNullOrEmpty(defaultValue))
                 {
-                    EditNodeValue cmd = new EditNodeValue(this, node, defaultValue);
+                    EditNodeValueCommand cmd = new EditNodeValueCommand(this, node, defaultValue);
                     this.UndoManager.Push(cmd);
                 }
             }
@@ -660,7 +660,7 @@ namespace XmlNotepad
                     }
                     if (context != null)
                     {
-                        InsertNode inode = new InsertNode(context, position, node, false, false);
+                        InsertNodeCommand inode = new InsertNodeCommand(context, position, node, false, false);
                         this.UndoManager.Push(inode);
                         this._nodeTextView.Invalidate();
                     }
@@ -853,7 +853,7 @@ namespace XmlNotepad
             XmlTreeNode selection = (XmlTreeNode)this._myTreeView.SelectedNode;
             if (selection != null)
             {
-                this.UndoManager.Push(new CutCommand(this, selection));
+                this.UndoManager.Push(new CutNodeCommand(this, selection));
                 OnClipboardChanged();
             }
         }
@@ -897,7 +897,7 @@ namespace XmlNotepad
             this.Commit();
             try
             {
-                this.UndoManager.Push(new PasteCommand(this._model.Document, this, position, TreeData.GetData()));
+                this.UndoManager.Push(new PasteNodeCommand(this._model.Document, this, position, TreeData.GetData()));
             }
             catch (Exception ex)
             {
@@ -910,7 +910,7 @@ namespace XmlNotepad
             this.Commit();
             try
             {
-                this.UndoManager.Push(new PasteCommand(this._model.Document, this, position, new TreeData(xml)));
+                this.UndoManager.Push(new PasteNodeCommand(this._model.Document, this, position, new TreeData(xml)));
             }
             catch (Exception ex)
             {
@@ -927,7 +927,7 @@ namespace XmlNotepad
                 // for it yet - so bail!
                 return false;
             }
-            InsertNode inode = new InsertNode(this);
+            InsertNodeCommand inode = new InsertNodeCommand(this);
             return inode.Initialize(n, position, type);
         }
 
@@ -939,7 +939,7 @@ namespace XmlNotepad
                 {
                     XmlTreeNode n = (XmlTreeNode)this._myTreeView.SelectedNode;
                     if (n == null) return;
-                    ChangeNode cmd = new ChangeNode(this, n, nt);
+                    ChangeNodeTypeCommand cmd = new ChangeNodeTypeCommand(this, n, nt);
                     this.UndoManager.Push(cmd);
                     this._nodeTextView.Invalidate();
                     this._myTreeView.SelectedNode = cmd.NewNode;
@@ -957,7 +957,7 @@ namespace XmlNotepad
             try
             {
                 XmlTreeNode n = (XmlTreeNode)this._myTreeView.SelectedNode;
-                InsertNode inode = new InsertNode(this);
+                InsertNodeCommand inode = new InsertNodeCommand(this);
                 inode.Initialize(n, position, type);
                 this.UndoManager.Push(inode);
                 this._nodeTextView.Invalidate();
@@ -983,7 +983,7 @@ namespace XmlNotepad
             if (this._myTreeView.SelectedNode != null)
             {
                 XmlTreeNode t = (XmlTreeNode)this._myTreeView.SelectedNode;
-                this.UndoManager.Push(new DeleteNode(this._model.Document, t));
+                this.UndoManager.Push(new DeleteNodeCommand(this._model.Document, t));
                 this._nodeTextView.Invalidate();
                 return true;
             }
@@ -1013,7 +1013,7 @@ namespace XmlNotepad
             if (this._myTreeView.SelectedNode != null)
             {
                 XmlTreeNode t = (XmlTreeNode)this._myTreeView.SelectedNode;
-                this.UndoManager.Push(new MoveNode(this, t, t, InsertPosition.After, true));
+                this.UndoManager.Push(new MoveNodeCommand(this, t, t, InsertPosition.After, true));
                 this._nodeTextView.Invalidate();
                 return true;
             }
@@ -1507,7 +1507,7 @@ namespace XmlNotepad
                 if (this._feedback != null)
                 {
                     // Then we are also the drop site
-                    MoveNode cmd = null;
+                    MoveNodeCommand cmd = null;
                     if (this._feedback.Before != null)
                     {
                         cmd = MoveNode(this._dragged, (XmlTreeNode)this._feedback.Before, InsertPosition.Before, copy);
@@ -1534,11 +1534,11 @@ namespace XmlNotepad
             RemoveFeedback();
         }
 
-        private MoveNode MoveNode(XmlTreeNode source, XmlTreeNode dest, InsertPosition where, bool copy)
+        private MoveNodeCommand MoveNode(XmlTreeNode source, XmlTreeNode dest, InsertPosition where, bool copy)
         {
             try
             {
-                MoveNode cmd = new MoveNode(this, source, dest, where, copy);
+                MoveNodeCommand cmd = new MoveNodeCommand(this, source, dest, where, copy);
                 this.UndoManager.Push(cmd);
                 return cmd;
             }
@@ -1552,7 +1552,7 @@ namespace XmlNotepad
         public bool CanNudgeNode(XmlTreeNode node, NudgeDirection dir)
         {
             if (node == null) return false;
-            NudgeNode n = new NudgeNode(this, node, dir);
+            NudgeNodeCommand n = new NudgeNodeCommand(this, node, dir);
             return n.IsEnabled;
         }
 
@@ -1560,7 +1560,7 @@ namespace XmlNotepad
         {
             try
             {
-                NudgeNode cmd = new NudgeNode(this, node, dir);
+                NudgeNodeCommand cmd = new NudgeNodeCommand(this, node, dir);
                 this.UndoManager.Push(cmd);
             }
             catch (Exception ex)
@@ -2050,29 +2050,15 @@ namespace XmlNotepad
         {
             get
             {
-                XmlNode n = this.Node;
-                string text = null;
-                if (n is XmlElement)
+                if (Node is XmlElement && (NodeImage == NodeImage.Element || NodeImage == NodeImage.OpenElement))
                 {
-                    NodeImage i = this.NodeImage;
-                    if (NodeImage.Element != i && NodeImage.OpenElement != i)
-                    {
-                        text = n.InnerText;
-                    }
+                    return null;
                 }
-                else if (n is XmlProcessingInstruction)
-                {
-                    text = ((XmlProcessingInstruction)n).Data;
-                }
-                else if (n != null)
-                {
-                    text = n.Value;
-                }
-                return text;
+                return XmlHelpers.GetNodeValue(Node);
             }
             set
             {
-                EditNodeValue ev = new EditNodeValue(this.XmlTreeView, this, value);
+                EditNodeValueCommand ev = new EditNodeValueCommand(this.XmlTreeView, this, value);
                 UndoManager undo = this.XmlTreeView.UndoManager;
                 undo.Push(ev);
             }
@@ -2256,7 +2242,7 @@ namespace XmlNotepad
                 // Note that XmlNode doesn't let you change the NamespaceURI property
                 // so we have to recreate the XmlNode objects, and so we have to create
                 // a command for this since it is editing the tree!
-                EditNodeName rename = new EditNodeName(this, name, false);
+                RenameNodeCommand rename = new RenameNodeCommand(this, name, false);
                 cmd.Add(rename);
             }
 

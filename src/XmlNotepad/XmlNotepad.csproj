@@ -121,10 +121,25 @@
     <Compile Include="..\Version\Version.cs">
       <Link>Version.cs</Link>
     </Compile>
+    <Compile Include="Commands\ChangeNodeTypeCommand.cs" />
+    <Compile Include="Commands\CutNodeCommand.cs" />
+    <Compile Include="Commands\DeleteNodeCommand.cs" />
+    <Compile Include="Commands\EditNodeValueCommand.cs" />
+    <Compile Include="Commands\InsertNodeCommand.cs" />
+    <Compile Include="Commands\InsertPosition.cs" />
+    <Compile Include="Commands\MoveNodeCommand.cs" />
+    <Compile Include="Commands\NudgeDirection.cs" />
+    <Compile Include="Commands\NudgeNodeCommand.cs" />
+    <Compile Include="Commands\PasteNodeCommand.cs" />
+    <Compile Include="Commands\RenameAttributeCommand.cs" />
+    <Compile Include="Commands\RenameElementCommand.cs" />
+    <Compile Include="Commands\RenameNodeCommand.cs" />
+    <Compile Include="Commands\RenameProcessingInstructionCommand.cs" />
+    <Compile Include="Commands\TreeData.cs" />
+    <Compile Include="Commands\XmlTreeParent.cs" />
     <Compile Include="Controls\AsyncXslt.cs" />
     <Compile Include="Controls\Brushes.cs" />
     <Compile Include="Controls\Builders.cs" />
-    <Compile Include="Controls\Commands.cs" />
     <Compile Include="Controls\EditableView.cs" />
     <Compile Include="Controls\FormTransformProgress.cs">
       <SubType>Form</SubType>
