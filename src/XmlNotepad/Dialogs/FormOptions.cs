@@ -192,12 +192,6 @@ namespace XmlNotepad
             }
         }
 
-        public enum WebBrowserVersion
-        {
-            WinformsWebBrowser,
-            WebView2,
-        }
-
         public enum SettingsLocationUX
         {
             Portable = SettingsLocation.Portable,
@@ -245,7 +239,6 @@ namespace XmlNotepad
             private bool _ignoreDTD;
             private bool _enableXsltScripts;
             private bool _enableUncPaths;
-            private WebBrowserVersion _webBrowser;
             private bool _xmlDiffIgnoreChildOrder;
             private bool _xmlDiffIgnoreComments;
             private bool _xmlDiffIgnorePI;
@@ -294,7 +287,6 @@ namespace XmlNotepad
                 _ignoreDTD = this._settings.GetBoolean("IgnoreDTD");
                 _enableXsltScripts = this._settings.GetBoolean("EnableXsltScripts");
                 _enableUncPaths = this._settings.GetBoolean("EnableUncPaths");
-                _webBrowser = (this._settings.GetString("BrowserVersion") == "WebBrowser") ? WebBrowserVersion.WinformsWebBrowser : WebBrowserVersion.WebView2;
 
                 this._font = this._settings.GetFont();
 
@@ -400,7 +392,6 @@ namespace XmlNotepad
 
                 this._settings["EnableXsltScripts"] = this._enableXsltScripts;
                 this._settings["EnableUncPaths"] = this._enableUncPaths;
-                this._settings["BrowserVersion"] = (this._webBrowser == WebBrowserVersion.WinformsWebBrowser) ? "WebBrowser" : "WebView2";
 
                 this._settings["XmlDiffIgnoreChildOrder"] = this._xmlDiffIgnoreChildOrder;
                 this._settings["XmlDiffIgnoreComments"] = this._xmlDiffIgnoreComments;
@@ -1010,21 +1001,6 @@ namespace XmlNotepad
                 set
                 {
                     this._disableDefaultXslt = value;
-                }
-            }
-
-            [SRCategory("XsltCategory")]
-            [LocDisplayName("WebBrowserPropertyName")]
-            [SRDescription("WebBrowserDescription")]
-            public WebBrowserVersion WebBrowserVersion
-            {
-                get
-                {
-                    return this._webBrowser;
-                }
-                set
-                {
-                    this._webBrowser = value;
                 }
             }
 

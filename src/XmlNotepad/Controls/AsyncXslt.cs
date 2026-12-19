@@ -98,7 +98,7 @@ namespace XmlNotepad
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing)
+            if (disposing && !this.disposed)
             {
                 this.inner.Dispose();
             }
@@ -168,7 +168,6 @@ namespace XmlNotepad
             lastLength = this.inner.Length;
             if (cancelled)
             {
-                disposed = true;
                 throw new OperationCanceledException();
             }
         }

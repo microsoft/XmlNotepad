@@ -1607,7 +1607,6 @@ namespace XmlNotepad
             // 
             resources.ApplyResources(this._dynamicHelpViewer, "_dynamicHelpViewer");
             this._dynamicHelpViewer.BaseUri = null;
-            this._dynamicHelpViewer.BrowserVersion = null;
             this._dynamicHelpViewer.DefaultStylesheetResource = "XmlNotepad.DefaultSS.xslt";
             this._dynamicHelpViewer.DisableOutputFile = false;
             this._dynamicHelpViewer.EnableScripts = false;

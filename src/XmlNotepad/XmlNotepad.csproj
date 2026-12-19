@@ -2,252 +2,79 @@
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="12.0">
   <Import Project="$(ProjectDir)..\Version\Version.props" />
   <PropertyGroup>
-    <LangVersion>13.0</LangVersion>
-    <ProjectType>Local</ProjectType>
-    <ProductVersion>8.0.50727</ProductVersion>
-    <SchemaVersion>2.0</SchemaVersion>
-    <ProjectGuid>{E401BDD0-8862-4818-98BD-83E457607E16}</ProjectGuid>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ApplicationIcon>
-    </ApplicationIcon>
-    <AssemblyKeyContainerName>
-    </AssemblyKeyContainerName>
-    <AssemblyName>Microsoft.XmlNotepad</AssemblyName>
-    <DefaultClientScript>JScript</DefaultClientScript>
-    <DefaultHTMLPageLayout>Grid</DefaultHTMLPageLayout>
-    <DefaultTargetSchema>IE50</DefaultTargetSchema>
-    <OutputType>Library</OutputType>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{07661035-BFE2-4169-ADEF-364839871457}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>XmlNotepad</RootNamespace>
-    <RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>
-    <StartupObject>
-    </StartupObject>
-    <FileUpgradeFlags>
-    </FileUpgradeFlags>
-    <TargetZone>LocalIntranet</TargetZone>
-    <GenerateManifests>false</GenerateManifests>
-    <UpgradeBackupLocation>
-    </UpgradeBackupLocation>
+    <AssemblyName>XmlNotepad</AssemblyName>
+    <ApplicationIcon>Resources\XmlNote.ico</ApplicationIcon>
+    <StartupObject>XmlNotepad.Program</StartupObject>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>13.0</LangVersion>
     <OldToolsVersion>3.5</OldToolsVersion>
-    <PublishUrl>publish\</PublishUrl>
+    <TargetFrameworkProfile />
+    <IsWebBootstrapper>true</IsWebBootstrapper>
+    <NuGetPackageImportStamp></NuGetPackageImportStamp>
+    <PublishUrl>..\..\publish\</PublishUrl>
     <Install>true</Install>
-    <InstallFrom>Disk</InstallFrom>
-    <UpdateEnabled>false</UpdateEnabled>
-    <UpdateMode>Foreground</UpdateMode>
-    <UpdateInterval>7</UpdateInterval>
+    <InstallFrom>Web</InstallFrom>
+    <UpdateEnabled>true</UpdateEnabled>
+    <UpdateMode>Background</UpdateMode>
+    <UpdateInterval>1</UpdateInterval>
     <UpdateIntervalUnits>Days</UpdateIntervalUnits>
-    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdatePeriodically>true</UpdatePeriodically>
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
-    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <InstallUrl>https://lovettsoftwarestorage.blob.core.windows.net/downloads/XmlNotepad/</InstallUrl>
+    <UpdateUrl>https://lovettsoftwarestorage.blob.core.windows.net/downloads/XmlNotepad/</UpdateUrl>
+    <SupportUrl>https://github.com/Microsoft/XmlNotepad</SupportUrl>
+    <ProductName>XML Notepad</ProductName>
+    <PublisherName>Chris Lovett</PublisherName>
+    <WebPage>readme.htm</WebPage>
+    <DisallowUrlActivation>true</DisallowUrlActivation>
     <UseApplicationTrust>false</UseApplicationTrust>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
     <BootstrapperEnabled>true</BootstrapperEnabled>
-    <TargetFrameworkProfile />
-    <EnableNETAnalyzers>true</EnableNETAnalyzers>
-    <AnalysisLevel>latest</AnalysisLevel>
-    <NuGetPackageImportStamp>
-    </NuGetPackageImportStamp>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <OutputPath>bin\Debug\</OutputPath>
-    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
-    <BaseAddress>285212672</BaseAddress>
-    <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
-    <ConfigurationOverrideFile>
-    </ConfigurationOverrideFile>
-    <DefineConstants>TRACE;DEBUG;WHIDBEY</DefineConstants>
-    <DocumentationFile>
-    </DocumentationFile>
     <DebugSymbols>true</DebugSymbols>
-    <FileAlignment>4096</FileAlignment>
-    <NoStdLib>false</NoStdLib>
-    <NoWarn>
-    </NoWarn>
+    <DebugType>full</DebugType>
     <Optimize>false</Optimize>
-    <RegisterForComInterop>false</RegisterForComInterop>
-    <RemoveIntegerChecks>false</RemoveIntegerChecks>
-    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <OutputPath>bin\Release\</OutputPath>
-    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
-    <BaseAddress>285212672</BaseAddress>
-    <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
-    <ConfigurationOverrideFile>
-    </ConfigurationOverrideFile>
-    <DefineConstants>TRACE;WHIDBEY</DefineConstants>
-    <DocumentationFile>
-    </DocumentationFile>
-    <DebugSymbols>false</DebugSymbols>
-    <FileAlignment>4096</FileAlignment>
-    <NoStdLib>false</NoStdLib>
-    <NoWarn>
-    </NoWarn>
+    <DebugType>pdbonly</DebugType>
     <Optimize>true</Optimize>
-    <RegisterForComInterop>false</RegisterForComInterop>
-    <RemoveIntegerChecks>false</RemoveIntegerChecks>
-    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>F0DEC4CF1C07CB9E44E29D98389072C8579D5E79</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestTimestampUrl>http://timestamp.sectigo.com</ManifestTimestampUrl>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>true</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(SIGNMANIFESTS)' == 'true' ">
+    <SignManifests>true</SignManifests>
+  </PropertyGroup>
   <ItemGroup>
-    <Compile Include="..\Version\Version.cs">
-      <Link>Version.cs</Link>
-    </Compile>
-    <Compile Include="AssemblyInfo.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="AsyncXslt.cs" />
-    <Compile Include="Brushes.cs" />
-    <Compile Include="Builders.cs" />
-    <Compile Include="Commands.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="EditableView.cs" />
-    <Compile Include="FormTransformProgress.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormTransformProgress.Designer.cs">
-      <DependentUpon>FormTransformProgress.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HiddenMenuItems.cs" />
-    <Compile Include="HiddenMenuItems.Designer.cs">
-      <DependentUpon>HiddenMenuItems.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HLSColor.cs" />
-    <Compile Include="IntelliTip.cs" />
-    <Compile Include="localizableattributes.cs" />
-    <Compile Include="NoBorderTabControl.cs" />
-    <Compile Include="RecentFilesMenu.cs" />
-    <Compile Include="RecentlyUsedComboBox.cs" />
-    <Compile Include="SettingExtensions.cs" />
-    <Compile Include="SettingsLoader.cs" />
-    <Compile Include="StringResources.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>StringResources.resx</DependentUpon>
-    </Compile>
-    <Compile Include="TabNavigator.cs" />
-    <Compile Include="TreeView.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="NodeTextView.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="Properties\Resources.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Resources.resx</DependentUpon>
-    </Compile>
-    <Compile Include="Resizer.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="TaskList.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="TaskList.Designer.cs">
-      <DependentUpon>TaskList.cs</DependentUpon>
-    </Compile>
-    <Compile Include="TextEditorOverlay.cs" />
-    <Compile Include="TypeToFindHandler.cs" />
-    <Compile Include="XmlTreeView.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="XmlTreeViewFindTarget.cs">
-    </Compile>
-    <Compile Include="XsdInstanceGenerator.cs" />
-    <Compile Include="XsltControl.cs" />
-    <Compile Include="XsltControl.Designer.cs">
-      <DependentUpon>XsltControl.cs</DependentUpon>
-    </Compile>
-    <Compile Include="XsltViewer.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="XsltViewer.Designer.cs">
-      <DependentUpon>XsltViewer.cs</DependentUpon>
-    </Compile>
-    <EmbeddedResource Include="FormTransformProgress.resx">
-      <DependentUpon>FormTransformProgress.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="NodeTextView.resx">
-      <DependentUpon>NodeTextView.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Properties\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Resizer.resx">
-      <DependentUpon>Resizer.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="StringResources.resx">
-      <Generator>PublicResXFileCodeGenerator</Generator>
-      <SubType>Designer</SubType>
-      <LastGenOutput>StringResources.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="TaskList.resx">
-      <DependentUpon>TaskList.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="XmlTreeView.resx">
-      <DependentUpon>XmlTreeView.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Resources\errorlist.bmp" />
-    <EmbeddedResource Include="Resources\isearch.cur" />
-    <EmbeddedResource Include="XsltControl.resx">
-      <DependentUpon>XsltControl.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="XsltViewer.resx">
-      <SubType>Designer</SubType>
-      <DependentUpon>XsltViewer.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="DefaultSS.xslt" />
-    <EmbeddedResource Include="DynamicHelp.xslt" />
-    <Content Include="placeholder.xslt" />
-    <Content Include="Resources\BlueBall.gif" />
-    <Content Include="Resources\cdata.ico" />
-    <Content Include="Resources\Copy.bmp" />
-    <Content Include="Resources\Cut.bmp" />
-    <Content Include="Resources\Delete.bmp" />
-    <Content Include="Resources\Element.ICO" />
-    <Content Include="Resources\goleft.bmp" />
-    <Content Include="Resources\goright.bmp" />
-    <Content Include="Resources\GreenBall.gif" />
-    <Content Include="Resources\new.bmp" />
-    <Content Include="Resources\NudgeDown.bmp" />
-    <Content Include="Resources\NudgeLeft.bmp" />
-    <Content Include="Resources\NudgeRight.bmp" />
-    <Content Include="Resources\NudgeUp.bmp" />
-    <Content Include="Resources\open.bmp" />
-    <Content Include="Resources\Open.ico" />
-    <Content Include="Resources\parentfolder.bmp" />
-    <Content Include="Resources\Paste.bmp" />
-    <Content Include="Resources\programicon.png" />
-    <Content Include="Resources\purple-bullet.gif" />
-    <Content Include="Resources\PurpleBall.gif" />
-    <Content Include="Resources\RedBall.gif" />
-    <Content Include="Resources\Redo.bmp" />
-    <Content Include="Resources\save.bmp" />
-    <Content Include="Resources\taskerror.bmp" />
-    <Content Include="Resources\taskinfo.bmp" />
-    <Content Include="Resources\tasknone.bmp" />
-    <Content Include="Resources\taskwarning.bmp" />
-    <Content Include="Resources\Text.ICO" />
-    <BaseApplicationManifest Include="Properties\app.manifest" />
-    <Content Include="Resources\Undo.bmp" />
-    <Content Include="Resources\xmlnote.ico" />
-  </ItemGroup>
-  <ItemGroup>
-    <AppDesigner Include="Properties\" />
-  </ItemGroup>
-  <ItemGroup>
-    <Reference Include="Accessibility" />
     <Reference Include="Microsoft.Web.WebView2.Core, Version=1.0.4314.35, Culture=neutral, PublicKeyToken=2a8ab48044d2601e, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Web.WebView2.1.0.4314.35\lib\net462\Microsoft.Web.WebView2.Core.dll</HintPath>
     </Reference>
@@ -257,13 +84,32 @@
     <Reference Include="Microsoft.Web.WebView2.Wpf, Version=1.0.4314.35, Culture=neutral, PublicKeyToken=2a8ab48044d2601e, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Web.WebView2.1.0.4314.35\lib\net462\Microsoft.Web.WebView2.Wpf.dll</HintPath>
     </Reference>
+    <Reference Include="Microsoft.Win32.Registry, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Win32.Registry.5.0.0\lib\net461\Microsoft.Win32.Registry.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="SgmlReaderDll, Version=1.8.30.0, Culture=neutral, PublicKeyToken=d2e0d325f5b08396, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Xml.SgmlReader.1.8.30\lib\net47\SgmlReaderDll.dll</HintPath>
+    </Reference>
+    <Reference Include="SimpleGoogleAnalytics, Version=1.1.6.0, Culture=neutral, PublicKeyToken=d2e0d325f5b08396, processorArchitecture=MSIL">
+      <HintPath>..\packages\SimpleGoogleAnalytics.1.1.6\lib\netstandard2.0\SimpleGoogleAnalytics.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Data" />
     <Reference Include="System.Deployment" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Security.AccessControl, Version=6.0.0.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.AccessControl.6.0.1\lib\net461\System.Security.AccessControl.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Principal.Windows, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Principal.Windows.5.0.0\lib\net461\System.Security.Principal.Windows.dll</HintPath>
+    </Reference>
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
-    <Reference Include="System.Xml.Linq" />
     <Reference Include="XmlDiffPatch, Version=1.1.0.0, Culture=neutral, PublicKeyToken=d2e0d325f5b08396, processorArchitecture=MSIL">
       <HintPath>..\packages\LovettSoftware.XmlDiff.1.1.0\lib\net47\XmlDiffPatch.dll</HintPath>
     </Reference>
@@ -272,36 +118,285 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
-      <Visible>False</Visible>
-      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
-      <Install>false</Install>
-    </BootstrapperPackage>
-    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
-      <Visible>False</Visible>
-      <ProductName>.NET Framework 3.5 SP1</ProductName>
-      <Install>true</Install>
-    </BootstrapperPackage>
-  </ItemGroup>
-  <ItemGroup>
-    <!-- this doesn't work in Github actions
-    <COMReference Include="MSHTML">
-      <Guid>{3050F1C5-98B5-11CF-BB82-00AA00BDCE0B}</Guid>
-      <VersionMajor>4</VersionMajor>
-      <VersionMinor>0</VersionMinor>
-      <Lcid>0</Lcid>
-      <WrapperTool>primary</WrapperTool>
-      <Isolated>False</Isolated>
-      <EmbedInteropTypes>False</EmbedInteropTypes>
-      <Private>True</Private>
-    </COMReference>
-    -->
-    <Reference Include="Microsoft.mshtml">
-      <HintPath>mshtml\Microsoft.mshtml.dll</HintPath>
-    </Reference>
-  </ItemGroup>
-  <ItemGroup>
+    <Compile Include="..\Version\Version.cs">
+      <Link>Version.cs</Link>
+    </Compile>
+    <Compile Include="Controls\AsyncXslt.cs" />
+    <Compile Include="Controls\Brushes.cs" />
+    <Compile Include="Controls\Builders.cs" />
+    <Compile Include="Controls\Commands.cs" />
+    <Compile Include="Controls\EditableView.cs" />
+    <Compile Include="Controls\FormTransformProgress.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controls\FormTransformProgress.Designer.cs">
+      <DependentUpon>FormTransformProgress.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\HiddenMenuItems.cs" />
+    <Compile Include="Controls\HiddenMenuItems.Designer.cs">
+      <DependentUpon>HiddenMenuItems.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\HLSColor.cs" />
+    <Compile Include="Controls\IntelliTip.cs" />
+    <Compile Include="Controls\localizableattributes.cs" />
+    <Compile Include="Controls\NoBorderTabControl.cs" />
+    <Compile Include="Controls\NodeTextView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\RecentFilesMenu.cs" />
+    <Compile Include="Controls\RecentlyUsedComboBox.cs" />
+    <Compile Include="Controls\Resizer.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\SettingExtensions.cs" />
+    <Compile Include="Controls\SettingsLoader.cs" />
+    <Compile Include="StringResources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>StringResources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\TabNavigator.cs" />
+    <Compile Include="Controls\TaskList.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\TaskList.Designer.cs">
+      <DependentUpon>TaskList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\TextEditorOverlay.cs" />
+    <Compile Include="Controls\TreeView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\TypeToFindHandler.cs" />
+    <Compile Include="Controls\XmlTreeView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\XmlTreeViewFindTarget.cs" />
+    <Compile Include="Controls\XsdInstanceGenerator.cs" />
+    <Compile Include="Controls\XsltControl.cs" />
+    <Compile Include="Controls\XsltControl.Designer.cs">
+      <DependentUpon>XsltControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\XsltViewer.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\XsltViewer.Designer.cs">
+      <DependentUpon>XsltViewer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\FormAbout.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\FormAnalytics.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\FormCsvImport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\FormCsvImport.Designer.cs">
+      <DependentUpon>FormCsvImport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\FormGotoLine.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\FormGotoLine.Designer.cs">
+      <DependentUpon>FormGotoLine.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\FormMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\FormOptions.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\FormSchemas.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\FormMain.Designer.cs">
+      <DependentUpon>FormMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\FormAbout.Designer.cs">
+      <DependentUpon>FormAbout.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\FormAnalytics.Designer.cs">
+      <DependentUpon>FormAnalytics.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\FormSchemas.Designer.cs">
+      <DependentUpon>FormSchemas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\FormOptions.Designer.cs">
+      <DependentUpon>FormOptions.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\FormSearch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\FormSearch.Designer.cs">
+      <DependentUpon>FormSearch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs"></Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Win32Helpers.cs" />
+    <Compile Include="XmlDiffWrapper.cs" />
+    <Content Include="..\XmlStats\bin\$(Configuration)\XmlStats.exe">
+      <Link>Tools\XmlStats.exe</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <EmbeddedResource Include="Controls\DefaultSS.xslt" />
+    <EmbeddedResource Include="Controls\DynamicHelp.xslt" />
+    <Content Include="Controls\placeholder.xslt" />
+    <Content Include="Resources\BlueBall.png" />
+    <Content Include="Resources\cdata.png" />
+    <Content Include="Resources\Copy.bmp" />
+    <Content Include="Resources\Cut.bmp" />
+    <Content Include="Resources\Delete.bmp" />
+    <Content Include="Resources\Element.png" />
+    <EmbeddedResource Include="Resources\errorlist.bmp" />
+    <Content Include="Resources\goleft.bmp" />
+    <Content Include="Resources\goright.bmp" />
+    <Content Include="Resources\GreenBall.png" />
+    <EmbeddedResource Include="Resources\isearch.cur" />
+    <Content Include="Resources\new.bmp" />
+    <Content Include="Resources\NudgeDown.bmp" />
+    <Content Include="Resources\NudgeLeft.bmp" />
+    <Content Include="Resources\NudgeRight.bmp" />
+    <Content Include="Resources\NudgeUp.bmp" />
+    <Content Include="Resources\open.bmp" />
+    <Content Include="Resources\Open.png" />
+    <Content Include="Resources\parentfolder.bmp" />
+    <Content Include="Resources\Paste.bmp" />
+    <Content Include="Resources\programicon.png" />
+    <Content Include="Resources\purple-bullet.gif" />
+    <Content Include="Resources\PurpleBall.png" />
+    <Content Include="Resources\RedBall.png" />
+    <Content Include="Resources\Redo.bmp" />
+    <Content Include="Resources\save.bmp" />
+    <Content Include="Resources\taskerror.bmp" />
+    <Content Include="Resources\taskinfo.bmp" />
+    <Content Include="Resources\tasknone.bmp" />
+    <Content Include="Resources\taskwarning.bmp" />
+    <Content Include="Resources\Text.ICO" />
+    <Content Include="Resources\Text.png" />
+    <Content Include="Resources\Undo.bmp" />
+    <Content Include="Tools\XmlStats.xslt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\WebView2Runtime\MicrosoftEdgeWebView2Setup.exe">
+      <Link>MicrosoftEdgeWebView2Setup.exe</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <EmbeddedResource Include="Controls\FormTransformProgress.resx">
+      <DependentUpon>FormTransformProgress.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\NodeTextView.resx">
+      <DependentUpon>NodeTextView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\Resizer.resx">
+      <DependentUpon>Resizer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="StringResources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <SubType>Designer</SubType>
+      <LastGenOutput>StringResources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\TaskList.resx">
+      <DependentUpon>TaskList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\XmlTreeView.resx">
+      <DependentUpon>XmlTreeView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\XsltControl.resx">
+      <DependentUpon>XsltControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\XsltViewer.resx">
+      <DependentUpon>XsltViewer.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\FormGotoLine.resx">
+      <DependentUpon>FormGotoLine.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\XmlDiffStyles.css" />
+    <EmbeddedResource Include="Dialogs\FormAbout.resx">
+      <DependentUpon>FormAbout.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\FormAnalytics.resx">
+      <DependentUpon>FormAnalytics.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\FormCsvImport.resx">
+      <DependentUpon>FormCsvImport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\FormMain.resx">
+      <DependentUpon>FormMain.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\FormOptions.resx">
+      <DependentUpon>FormOptions.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\FormSchemas.resx">
+      <DependentUpon>FormSchemas.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\FormSearch.resx">
+      <DependentUpon>FormSearch.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="..\Version\Version.props">
+      <Link>Version.props</Link>
+    </None>
+    <None Include="app.config" />
+    <None Include="app.manifest" />
+    <None Include="ClassDiagram1.cd" />
+    <None Include="license.rtf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Content Include="..\Version\Version.xsl">
+      <Link>Version.xsl</Link>
+    </Content>
+    <EmbeddedResource Include="Resources\XmlDiffHeader.html" />
+    <Content Include="Samples\basket.xsd">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Samples\Employee.xsd">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\XmlNotepad.template.settings">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Generator>SettingsSingleFileGenerator</Generator>
+    </Content>
+    <Content Include="Samples\DtdEntityExplosion.xml">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Samples\DtdEntityLeakage.xml">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Samples\MaliciousDtd.dtd">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <None Include="Resources\Template.pptx" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Model\Model.csproj">
@@ -309,13 +404,165 @@
       <Name>Model</Name>
     </ProjectReference>
   </ItemGroup>
-  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.Targets" />
+  <ItemGroup>
+    <Content Include="Resources\XmlNote.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Samples\basket.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Samples\Employee.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Samples\Hamlet.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Samples\rss.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Samples\rsspretty.xsl">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Samples\willy.xsl">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.8">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.8 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <PublishFile Include="Samples\basket.xml">
+      <Visible>False</Visible>
+      <Group></Group>
+      <TargetPath></TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>File</FileType>
+    </PublishFile>
+    <PublishFile Include="Samples\basket.xsd">
+      <Visible>False</Visible>
+      <Group></Group>
+      <TargetPath></TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>File</FileType>
+    </PublishFile>
+    <PublishFile Include="Samples\DtdEntityExplosion.xml">
+      <Visible>False</Visible>
+      <Group></Group>
+      <TargetPath></TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>File</FileType>
+    </PublishFile>
+    <PublishFile Include="Samples\DtdEntityLeakage.xml">
+      <Visible>False</Visible>
+      <Group></Group>
+      <TargetPath></TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>File</FileType>
+    </PublishFile>
+    <PublishFile Include="Samples\Employee.xml">
+      <Visible>False</Visible>
+      <Group></Group>
+      <TargetPath></TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>File</FileType>
+    </PublishFile>
+    <PublishFile Include="Samples\Employee.xsd">
+      <Visible>False</Visible>
+      <Group></Group>
+      <TargetPath></TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>File</FileType>
+    </PublishFile>
+    <PublishFile Include="Samples\Hamlet.xml">
+      <Visible>False</Visible>
+      <Group></Group>
+      <TargetPath></TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>File</FileType>
+    </PublishFile>
+    <PublishFile Include="Samples\MaliciousDtd.dtd">
+      <Visible>False</Visible>
+      <Group></Group>
+      <TargetPath></TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>File</FileType>
+    </PublishFile>
+    <PublishFile Include="Samples\rss.xml">
+      <Visible>False</Visible>
+      <Group></Group>
+      <TargetPath></TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>File</FileType>
+    </PublishFile>
+    <PublishFile Include="Samples\rsspretty.xsl">
+      <Visible>False</Visible>
+      <Group></Group>
+      <TargetPath></TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>File</FileType>
+    </PublishFile>
+    <PublishFile Include="Samples\willy.xsl">
+      <Visible>False</Visible>
+      <Group></Group>
+      <TargetPath></TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>File</FileType>
+    </PublishFile>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
   <PropertyGroup>
-    <PreBuildEvent>
-    </PreBuildEvent>
-    <PostBuildEvent>
-    </PostBuildEvent>
+    <PostBuildEvent>"$(ProjectDir)..\PublishDrop.cmd" "$(TargetDir)" &gt; "$(ProjectDir)..\Publish.log"</PostBuildEvent>
   </PropertyGroup>
+  <PropertyGroup>
+    <PreBuildEvent>copy /y "$(ProjectDir)..\FontBuilder\bin\$(Configuration)\FontBuilder.dll" "$(TargetDir)FontBuilder.dll"</PreBuildEvent>
+  </PropertyGroup>
+  <PropertyGroup>
+    <WebView2Runtimes>$(MSBuildThisFileDirectory)\..\packages\Microsoft.Web.WebView2.$(WebView2Version)\runtimes</WebView2Runtimes>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="$(WebView2Runtimes)\win-x86\native\WebView2Loader.dll">
+      <Link>runtimes\win-x86\native\%(Filename)%(Extension)</Link>
+      <PublishState>Included</PublishState>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="$(WebView2Runtimes)\win-x64\native\WebView2Loader.dll">
+      <Link>runtimes\win-x64\native\%(Filename)%(Extension)</Link>
+      <PublishState>Included</PublishState>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="$(WebView2Runtimes)\win-arm64\native\WebView2Loader.dll">
+      <Link>runtimes\win-arm64\native\%(Filename)%(Extension)</Link>
+      <PublishState>Included</PublishState>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
   <Import Project="..\packages\Microsoft.Web.WebView2.1.0.4314.35\build\Microsoft.Web.WebView2.targets" Condition="Exists('..\packages\Microsoft.Web.WebView2.1.0.4314.35\build\Microsoft.Web.WebView2.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>

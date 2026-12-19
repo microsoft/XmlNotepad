@@ -367,11 +367,6 @@ namespace XmlNotepad
             }
         }
 
-
-#if !WHIDBEY
-        Rectangle Margin = new Rectangle(3,3,3,3);
-#endif
-
         const int DragThreshold = 5;
 
         protected override void OnMouseMove(MouseEventArgs e)

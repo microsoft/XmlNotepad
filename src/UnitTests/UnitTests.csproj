@@ -96,9 +96,9 @@
     <Content Include="unicode.xml" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Application\Application.csproj">
+    <ProjectReference Include="..\XmlNotepad\XmlNotepad.csproj">
       <Project>{07661035-bfe2-4169-adef-364839871457}</Project>
-      <Name>Application</Name>
+      <Name>XmlNotepad</Name>
     </ProjectReference>
     <ProjectReference Include="..\FontBuilder\FontBuilder.csproj">
       <Project>{C33DB045-65F8-45F1-A703-C7D2969F06CA}</Project>
@@ -111,10 +111,6 @@
     <ProjectReference Include="..\WindowsInput\WindowsInput.csproj">
       <Project>{3549cd6f-80f8-450f-b99e-cf0a736b1f2a}</Project>
       <Name>WindowsInput</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\XmlNotepad\XmlNotepad.csproj">
-      <Project>{E401BDD0-8862-4818-98BD-83E457607E16}</Project>
-      <Name>XmlNotepad</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

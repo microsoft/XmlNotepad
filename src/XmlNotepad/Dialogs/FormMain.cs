@@ -41,6 +41,7 @@ namespace XmlNotepad
         private WebProxyService _proxyService;
         private bool _loading;
         private bool _firstActivate = true;
+        private bool _webView2RuntimePrompted;
         private int _batch;
         private bool _includesExpanded;
         private readonly bool _settingsPreloaded = false;
@@ -122,7 +123,7 @@ namespace XmlNotepad
 
             InitializeHelp(this.helpProvider1);
 
-            this._dynamicHelpViewer.DefaultStylesheetResource = "XmlNotepad.DynamicHelp.xslt";
+            this._dynamicHelpViewer.DefaultStylesheetResource = "XmlNotepad.Controls.DynamicHelp.xslt";
             this._dynamicHelpViewer.DisableOutputFile = true;
             _model.FileChanged += new EventHandler(OnFileChanged);
             _model.ModelChanged += new EventHandler<ModelChangedEventArgs>(OnModelChanged);
@@ -906,11 +907,10 @@ namespace XmlNotepad
 
         private void CheckWebViewVersion()
         {
-            if (this._settings.GetBoolean("WebView2PromptInstall") &&
+            if (!this._webView2RuntimePrompted &&
                 !string.IsNullOrEmpty(this._settings.GetString("WebView2Exception")))
             {
-                // prompt user once and only once so as not to be too annoying.
-                this._settings["WebView2PromptInstall"] = false;
+                this._webView2RuntimePrompted = true;
                 var rc = MessageBox.Show(this.Owner, SR.WebView2InstallPrompt, SR.WebView2InstallTitle, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                 if (rc == DialogResult.Yes)
                 {
@@ -919,13 +919,54 @@ namespace XmlNotepad
             }
         }
 
-        private void WebView2PromptInstall()
+        private async void WebView2PromptInstall()
         {
-            // prompt and download the setup program so user can easily run it.
             var rc = MessageBox.Show(this.Owner, SR.WebView2InstallReady, SR.WebView2InstallTitle, MessageBoxButtons.OKCancel, MessageBoxIcon.Information);
-            if (rc == DialogResult.OK)
+            if (rc != DialogResult.OK)
             {
+                return;
+            }
+
+            string installerPath = Path.Combine(Application.StartupPath, "MicrosoftEdgeWebView2Setup.exe");
+            if (!File.Exists(installerPath))
+            {
+                MessageBox.Show(this, SR.WebView2BootstrapperMissing, SR.WebView2ErrorTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 WebBrowser.OpenUrl(this.Handle, "https://go.microsoft.com/fwlink/p/?LinkId=2124703");
+                return;
+            }
+
+            try
+            {
+                using (Process process = Process.Start(new ProcessStartInfo
+                {
+                    FileName = installerPath,
+                    Arguments = "/silent /install",
+                    UseShellExecute = true
+                }))
+                {
+                    if (process == null)
+                    {
+                        throw new InvalidOperationException("The WebView2 Runtime installer could not be started.");
+                    }
+
+                    await SystemTask.Run(() => process.WaitForExit());
+                    if (process.ExitCode != 0)
+                    {
+                        MessageBox.Show(this, string.Format(SR.WebView2InstallFailed, process.ExitCode), SR.WebView2ErrorTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
+                }
+
+                this._settings["WebView2Exception"] = "";
+                MessageBox.Show(this, SR.WebView2InstallCompleted, SR.WebView2InstallTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (System.ComponentModel.Win32Exception ex)
+            {
+                MessageBox.Show(this, string.Format(SR.WebView2InstallError, ex.Message), SR.WebView2ErrorTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(this, string.Format(SR.WebView2InstallError, ex.Message), SR.WebView2ErrorTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -1578,7 +1619,7 @@ namespace XmlNotepad
             this.xsltViewer.SetSite(this);
             this.xsltViewer.SetRecentFiles(_recentXsltFiles);
             this.xsltViewer.Completed += OnXsltComplete;
-            this.xsltViewer.GetXsltControl().WebBrowserException += OnWebBrowserException;
+            this.xsltViewer.GetXsltControl().WebView2Error += OnWebView2Error;
         }
 
         private void InitializeHelpViewer()
@@ -1590,14 +1631,22 @@ namespace XmlNotepad
             }
         }
 
-        private void OnWebBrowserException(object sender, Exception e)
+        private void OnWebView2Error(object sender, Exception e)
         {
-            if (this.showingOptions && e is WebView2Exception)
+            if (e is WebView2Exception)
             {
-                var rc = MessageBox.Show(this, string.Format(SR.WebView2Error, e.Message), SR.WebView2ErrorTitle, MessageBoxButtons.YesNo, MessageBoxIcon.Error);
-                if (rc == DialogResult.OK)
+                if (this.showingOptions)
                 {
-                    this.WebView2PromptInstall();
+                    var rc = MessageBox.Show(this, SR.WebView2InstallPrompt, SR.WebView2InstallTitle, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                    if (rc == DialogResult.Yes)
+                    {
+                        this._webView2RuntimePrompted = true;
+                        this.WebView2PromptInstall();
+                    }
+                }
+                else if (this.IsHandleCreated && !this.IsDisposed)
+                {
+                    this.BeginInvoke(new Action(this.CheckWebViewVersion));
                 }
             }
         }

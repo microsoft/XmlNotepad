@@ -3,7 +3,6 @@ using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
-using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml;
@@ -42,7 +41,7 @@ namespace XmlNotepad
         private CoreWebView2Environment _environment;
         private DelayedActions _delayedActions;
 
-        public event EventHandler<Exception> WebBrowserException;
+        public event EventHandler<Exception> WebView2Error;
 
         public event EventHandler<PerformanceInfo> LoadCompleted;
 
@@ -88,12 +87,9 @@ namespace XmlNotepad
 
         private void HandleWebView2Exception(Exception ex)
         {
-            // fall back on old web browser control
-            RaiseBrowserException(new WebView2Exception(ex.Message));
-            this.BrowserVersion = "WebBrowser";
-            WebBrowserFallback();
-            this._settings["BrowserVersion"] = "WebBrowser";
+            this._webInitialized = false;
             this._settings["WebView2Exception"] = ex.Message;
+            RaiseWebView2Error(new WebView2Exception(ex.Message));
         }
 
         private void CompleteCoreWebView2()
@@ -105,49 +101,37 @@ namespace XmlNotepad
                     this.webBrowser2.CoreWebView2.DOMContentLoaded += CoreWebView2_DOMContentLoaded;
                     this.webBrowser2.CoreWebView2.NavigationCompleted += CoreWebView2_NavigationCompleted;
                     this.webBrowser2.CoreWebView2.NewWindowRequested += CoreWebView2_NewWindowRequested;
+                    this._webInitialized = true;
                     this.webBrowser2.Visible = true;
-                    this.webBrowser1.Visible = false;
                     this._webView2Supported = true;
+                    this.Reload();
                 }
-            }
-            if (!this._webView2Supported)
-            {
-                WebBrowserFallback();
             }
         }
 
-        private async void InitializeBrowser(string version)
+        private async void InitializeBrowser()
         {
             this._webInitialized = false;
             try
             {
-                this.BrowserVersion = version;
-                if (version == "WebView2")
+                if (!this._webView2Supported)
                 {
-                    if (!this._webView2Supported)
+                    this.webBrowser2.CoreWebView2InitializationCompleted -= OnCoreWebView2InitializationCompleted;
+                    this.webBrowser2.CoreWebView2InitializationCompleted += OnCoreWebView2InitializationCompleted;
+                    if (this._environment == null)
                     {
-                        this.webBrowser2.CoreWebView2InitializationCompleted -= OnCoreWebView2InitializationCompleted;
-                        this.webBrowser2.CoreWebView2InitializationCompleted += OnCoreWebView2InitializationCompleted;
-                        if (this._environment == null)
+                        CoreWebView2EnvironmentOptions options = new CoreWebView2EnvironmentOptions()
                         {
-                            CoreWebView2EnvironmentOptions options = new CoreWebView2EnvironmentOptions()
-                            {
-                                AllowSingleSignOnUsingOSPrimaryAccount = true
-                            };
+                            AllowSingleSignOnUsingOSPrimaryAccount = true
+                        };
 
-                            this._environment = await CoreWebView2Environment.CreateAsync(userDataFolder: WebViewUserCache, options: options);
-                            this._delayedActions.StartDelayedAction("EnsureCoreWebView2", () => EnsureCoreWebView2(this._environment), TimeSpan.FromMilliseconds(1));
-                        }
+                        this._environment = await CoreWebView2Environment.CreateAsync(userDataFolder: WebViewUserCache, options: options);
                     }
-                    else
-                    {
-                        // we already know webView2 is supported.
-                        this._webInitialized = true;
-                    }
+                    this._delayedActions.StartDelayedAction("EnsureCoreWebView2", () => EnsureCoreWebView2(this._environment), TimeSpan.FromMilliseconds(1));
                 }
                 else
                 {
-                    WebBrowserFallback();
+                    this._webInitialized = true;
                 }
 
                 this._settings["WebView2Exception"] = "";
@@ -167,7 +151,9 @@ namespace XmlNotepad
             }
             else if (!string.IsNullOrEmpty(_html))
             {
-                Display(_html);
+                string html = _html;
+                _html = null;
+                Display(html);
             }
         }
 
@@ -181,30 +167,18 @@ namespace XmlNotepad
             }
         }
 
-        private void OnWebDocumentCompleted(object sender, WebBrowserDocumentCompletedEventArgs e)
-        {
-            if (LoadCompleted != null && this._info != null)
-            {
-                this._info.BrowserMilliseconds = this._urlWatch.ElapsedMilliseconds;
-                this._info.BrowserName = this.webBrowser1.Visible ? "WebBrowser" : "WebView2";
-                LoadCompleted(this, this._info);
-            }
-        }
-
         private void OnCoreWebView2InitializationCompleted(object sender, CoreWebView2InitializationCompletedEventArgs e)
         {
             if (!e.IsSuccess)
             {
                 if (e.InitializationException != null)
                 {
-                    // save this error someplace so we can show it to the user later when they try and enable WebView2.
-                    RaiseBrowserException(new WebView2Exception(e.InitializationException.Message));                    
+                    HandleWebView2Exception(e.InitializationException);
                 }
             }
             else
             {
                 this._webView2Initialized = true;
-                this._webInitialized = true;
             }
         }
 
@@ -222,82 +196,42 @@ namespace XmlNotepad
             }
         }
 
-        void WebBrowserFallback()
-        {
-            // WebView2 is not installed, so fall back on the old WebBrowser component.
-            this.webBrowser2.Visible = false;
-            this.webBrowser1.Visible = true;
-            this.webBrowser1.ScriptErrorsSuppressed = true;
-            this.webBrowser1.WebBrowserShortcutsEnabled = true;
-            this.webBrowser1.DocumentCompleted += OnWebDocumentCompleted;
-            this._webInitialized = true; // no callback from this guy.
-        }
-
         private void CoreWebView2_DOMContentLoaded(object sender, CoreWebView2DOMContentLoadedEventArgs e)
         {
             if (LoadCompleted != null && this._info != null)
             {
                 this._info.BrowserMilliseconds = this._urlWatch.ElapsedMilliseconds;
-                this._info.BrowserName = this.webBrowser1.Visible ? "WebBrowser" : "WebView2";
+                this._info.BrowserName = "WebView2";
                 LoadCompleted(this, this._info);
             }
         }
 
-        private bool UseWebView2()
-        {
-            return this._webView2Supported && this.BrowserVersion == "WebView2";
-        }
-
         public void DisplayFile(string filename)
         {
+            this._html = null;
+            this._fileName = filename;
             if (!this._webInitialized)
             {
                 return;
             }
-            this._html = null;
-            this._fileName = filename;
             _urlWatch.Reset();
             _urlWatch.Start();
 
-            bool useWebView2 = UseWebView2();
-            this.webBrowser2.Visible = useWebView2;
-            this.webBrowser1.Visible = !useWebView2;
-
-            if (useWebView2)
+            try
             {
                 var uri = new Uri(filename);
-                try
+                if (this.webBrowser2.Source == uri)
                 {
-                    if (this.webBrowser2.Source == uri)
-                    {
-                        this.webBrowser2.Reload();
-                    }
-                    else
-                    {
-                        this.webBrowser2.Source = uri;
-                    }
+                    this.webBrowser2.Reload();
                 }
-                catch (Exception e)
+                else
                 {
-                    RaiseBrowserException(e);
-                    // revert, did user uninstall WebView2?
-                    this._webView2Supported = false;
-                    WebBrowserFallback();
+                    this.webBrowser2.Source = uri;
                 }
             }
-
-            // fallback on webbrowser 1
-            if (this.webBrowser1.Visible)
+            catch (Exception e)
             {
-                try
-                {
-                    this.webBrowser1.Navigate(filename);
-                }
-                catch (Exception e)
-                {
-                    // tell the user?
-                    RaiseBrowserException(e);
-                }
+                RaiseWebView2Error(e);
             }
         }
 
@@ -319,70 +253,44 @@ namespace XmlNotepad
 
         private void Display(string content)
         {
-            if (content != this._html && _webInitialized)
+            bool contentChanged = content != this._html;
+            if (contentChanged)
+            {
+                this._html = content;
+                this._fileName = null;
+            }
+            if (contentChanged && _webInitialized)
             {
                 _urlWatch.Reset();
                 _urlWatch.Start();
 
-                bool useWebView2 = UseWebView2();
-                this.webBrowser2.Visible = useWebView2;
-                this.webBrowser1.Visible = !useWebView2;
-
-                if (useWebView2)
+                try
                 {
-                    try
+                    if (content.Length > 1000000)
                     {
-                        if (content.Length > 1000000)
-                        {
-                            // NavigateToString is unfortunately limited to 1 mb.
-                            content = content.Substring(0, 1000000) + "<h1>content truncated...";
-                        }
-                        // this has a 1mb limit for some unknown reason.
-                        this.webBrowser2.NavigateToString(content);
-                        this._html = content;
-                        this._fileName = null;
-                        return;
+                        // NavigateToString is limited to 1 MB.
+                        content = content.Substring(0, 1000000) + "<h1>content truncated...";
                     }
-                    catch (Exception e)
-                    {
-                        RaiseBrowserException(e);
-                        // revert, did user uninstall WebView2?
-                        this.webBrowser2.Visible = false;
-                        this.webBrowser1.Visible = true;
-                        this._webView2Supported = false;
-
-                    }
+                    this.webBrowser2.NavigateToString(content);
                 }
-                // Fallback in case webBrowser2 fails.
-                if (this.webBrowser1.Visible)
+                catch (Exception e)
                 {
-                    try
-                    {
-                        this.webBrowser1.DocumentText = content;
-                    }
-                    catch (Exception e)
-                    {
-                        RaiseBrowserException(e);
-                    }
-                    this._html = content;
-                    this._fileName = null;
+                    RaiseWebView2Error(e);
                 }
             }
         }
 
-        private void RaiseBrowserException(Exception e)
+        private void RaiseWebView2Error(Exception e)
         {
-            if (WebBrowserException != null)
+            if (WebView2Error != null)
             {
-                WebBrowserException(this, e);
+                WebView2Error(this, e);
             }
         }
 
         public bool EnableScripts { get; set; }
 
-        public string BrowserVersion { get; set; }
-
-        private string _defaultSSResource = "XmlNotepad.DefaultSS.xslt";
+        private string _defaultSSResource = "XmlNotepad.Controls.DefaultSS.xslt";
 
         public string DefaultStylesheetResource
         {
@@ -408,7 +316,7 @@ namespace XmlNotepad
 
             // initial settings.
             this.EnableScripts = this._settings.GetBoolean("EnableXsltScripts");
-            this.InitializeBrowser(this._settings.GetString("BrowserVersion"));
+            this.InitializeBrowser();
         }
 
         private void OnSettingsChanged(object sender, string name)
@@ -416,10 +324,6 @@ namespace XmlNotepad
             if (name == "EnableXsltScripts")
             {
                 this.EnableScripts = this._settings.GetBoolean("EnableXsltScripts");
-            }
-            else if (name == "BrowserVersion")
-            {
-                this.InitializeBrowser(this._settings.GetString("BrowserVersion"));
             }
             else if (name == "Font" || name == "Theme" || name == "Colors" || name == "LightColors" || name == "DarkColors")
             {
@@ -466,7 +370,7 @@ namespace XmlNotepad
         /// <param name="hasDefaultXsltOutput">Whether document has path to use for xslt output file</param>
         public async Task<string> DisplayXsltResults(XmlDocument doc, string xsltfilename, string outpath = null, bool userSpecifiedOutput = false, bool hasDefaultXsltOutput = false)
         {
-            if (!this._webInitialized || this._asyncXslt == null)
+            if (this._asyncXslt == null)
             {
                 return null;
             }
@@ -623,102 +527,5 @@ namespace XmlNotepad
         }
 
 
-        private Guid cmdGuid = new Guid("ED016940-BD5B-11CF-BA4E-00C04FD70816");
-
-        private enum OLECMDEXECOPT
-        {
-#pragma warning disable CA1712 // Do not prefix enum values with type name
-            OLECMDEXECOPT_DODEFAULT = 0,
-            OLECMDEXECOPT_PROMPTUSER = 1,
-            OLECMDEXECOPT_DONTPROMPTUSER = 2,
-            OLECMDEXECOPT_SHOWHELP = 3
-#pragma warning restore CA1712 // Do not prefix enum values with type name
-        }
-
-        private enum MiscCommandTarget
-        {
-            Find = 1,
-            ViewSource,
-            Options
-        }
-
-        private mshtml.HTMLDocument GetDocument()
-        {
-            try
-            {
-                mshtml.HTMLDocument htm = (mshtml.HTMLDocument)this.webBrowser1.Document.DomDocument;
-                return htm;
-            }
-            catch
-            {
-                throw (new Exception("Cannot retrieve the document from the WebBrowser control"));
-            }
-        }
-
-        public void ViewSource()
-        {
-            IOleCommandTarget cmdt;
-            Object o = new object();
-            try
-            {
-                cmdt = (IOleCommandTarget)GetDocument();
-                cmdt.Exec(ref cmdGuid, (uint)MiscCommandTarget.ViewSource,
-                (uint)OLECMDEXECOPT.OLECMDEXECOPT_DODEFAULT, ref o, ref o);
-            }
-            catch (Exception e)
-            {
-                System.Windows.Forms.MessageBox.Show(e.Message);
-            }
-        }
-
-        public void Find()
-        {
-            IOleCommandTarget cmdt;
-            Object o = new object();
-            try
-            {
-                cmdt = (IOleCommandTarget)GetDocument();
-                cmdt.Exec(ref cmdGuid, (uint)MiscCommandTarget.Find,
-                (uint)OLECMDEXECOPT.OLECMDEXECOPT_DODEFAULT, ref o, ref o);
-            }
-            catch (Exception e)
-            {
-                System.Windows.Forms.MessageBox.Show(e.Message);
-            }
-        }
-
-        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
-        public struct OLECMDTEXT
-        {
-            public uint cmdtextf;
-            public uint cwActual;
-            public uint cwBuf;
-            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 100)]
-            public char rgwz;
-        }
-
-        [StructLayout(LayoutKind.Sequential)]
-        public struct OLECMD
-        {
-            public uint cmdID;
-            public uint cmdf;
-        }
-
-        // Interop definition for IOleCommandTarget. 
-        [ComImport, Guid("b722bccb-4e68-101b-a2bc-00aa00404770"),
-        InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-        public interface IOleCommandTarget
-        {
-            //IMPORTANT: The order of the methods is critical here. You
-            //perform early binding in most cases, so the order of the methods
-            //here MUST match the order of their vtable layout (which is determined
-            //by their layout in IDL). The interop calls key off the vtable ordering,
-            //not the symbolic names. Therefore, if you switched these method declarations
-            //and tried to call the Exec method on an IOleCommandTarget interface from your
-            //application, it would translate into a call to the QueryStatus method instead.
-            void QueryStatus(ref Guid pguidCmdGroup, UInt32 cCmds,
-                [MarshalAs(UnmanagedType.LPArray, SizeParamIndex = 1)] OLECMD[] prgCmds, ref OLECMDTEXT CmdText);
-            void Exec(ref Guid pguidCmdGroup, uint nCmdId, uint nCmdExecOpt, ref object pvaIn, ref object pvaOut);
-        }
     }
 }
