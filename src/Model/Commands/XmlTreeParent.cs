@@ -31,13 +31,11 @@ namespace XmlNotepad
         // This constructor takes the reference node
         public XmlTreeParent(IXmlTreeView view, XmlDocument doc, IXmlTreeNode node)
         {
-            //this.node = node;
-            if (node != null) this._nodeInTree = ((IXmlTreeView)node.XmlTreeView == view);
+            if (node != null) this._nodeInTree = node.IsInTreeView;
             this._view = view;
             this._doc = doc;
             this._parent = node.ParentNode;
 
-            //this.xnode = node.Node;
             if (node.ParentNode != null)
             {
                 this._xparent = ((IXmlTreeNode)node.ParentNode).Node;

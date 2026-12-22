@@ -1880,6 +1880,9 @@ namespace XmlNotepad
         public IXmlTreeNode ParentNode => this.Parent as IXmlTreeNode;
 
         [Browsable(false)]
+        public bool IsInTreeView => this.TreeView != null;
+
+        [Browsable(false)]
         public XmlNodeType NodeType
         {
             get { return (this._node != null) ? this._node.NodeType : this._nodeType; }
@@ -2308,6 +2311,7 @@ namespace XmlNotepad
             }
         }
 
+        [Browsable(false)]
         public int ChildCount => this.Children.Count;
 
         public virtual string GetDefinition()

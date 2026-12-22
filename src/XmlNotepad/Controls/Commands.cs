@@ -1142,6 +1142,10 @@ namespace XmlNotepad
         public MoveNode(XmlTreeView view, XmlTreeNode source, XmlTreeNode target, InsertPosition where, bool copy)
         {
             XmlNode sn = source.Node;
+            if (sn == null)
+            {
+                throw new Exception("Source node is missing");
+            }
             XmlNode dn = target.Node;
 
             this._copy = copy;
@@ -1156,22 +1160,18 @@ namespace XmlNotepad
                 if (copy)
                 {
                     this._wasExpanded = source.IsExpanded;
-                    XmlTreeNode newSource = view.CreateTreeNode();
-                    if (sn != null)
+                    if (sn.NodeType == XmlNodeType.Attribute)
                     {
-                        if (sn.NodeType == XmlNodeType.Attribute)
-                        {
-                            string name = GetUniqueAttributeName((XmlAttribute)sn);
-                            XmlAttribute na = doc.CreateAttribute(name);
-                            na.Value = sn.Value;
-                            sn = na;
-                        }
-                        else
-                        {
-                            sn = sn.CloneNode(true);
-                        }
-                        newSource.Node = sn;
+                        string name = GetUniqueAttributeName((XmlAttribute)sn);
+                        XmlAttribute na = doc.CreateAttribute(name);
+                        na.Value = sn.Value;
+                        sn = na;
                     }
+                    else
+                    {
+                        sn = sn.CloneNode(true);
+                    }
+                    XmlTreeNode newSource = (XmlTreeNode)view.CreateTreeNode(sn);
                     source = newSource;
                 }
 
