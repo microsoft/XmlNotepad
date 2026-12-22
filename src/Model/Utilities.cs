@@ -52,7 +52,7 @@ namespace XmlNotepad
                     {
                         var contentType = response.Content.Headers.ContentType;
                         // todo: contentType.CharSet is also interesting for getting the right Encoding!
-                        this.mimeType = contentType.MediaType;
+                        this.mimeType = contentType != null ? contentType.MediaType : "text/plain";
                         if (this.mimeType == "text/plain")
                         {
                             SetMimeType(this.GetFileExtension());
@@ -64,7 +64,7 @@ namespace XmlNotepad
                             ms.Seek(0, SeekOrigin.Begin);
                         }
                         this.stream = ms;
-                        if (!string.IsNullOrEmpty(contentType.CharSet))
+                        if (contentType != null && !string.IsNullOrEmpty(contentType.CharSet))
                         {
                             try
                             {

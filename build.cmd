@@ -2,6 +2,9 @@
 
 set SIGNMANIFESTS=true
 
+call %~dp0prep.cmd
+if ERRORLEVEL 1 goto :prepfailed
+
 nuget restore src\XmlNotepad.sln
 if ERRORLEVEL 1 goto :eof
 
@@ -19,3 +22,8 @@ for %%i in (Release, Debug) do (
 )
 
 goto :eof
+
+
+:prepfailed
+echo ### Download of WebView2 Evergreen Bootstrapper failed.
+exit /b 1
