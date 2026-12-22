@@ -35,7 +35,7 @@ xcopy /y "%SrcDir%Updates\*" "!RawTarget!"
 xcopy /y "%SrcDir%Updates\*" "!DropDir!"
 
 echo Copying samples to !SamplesDir!...
-xcopy /y "%SrcDir%Application\Samples\*.*" "!SamplesDir!"
+xcopy /y "%SrcDir%XmlNotepad\Samples\*.*" "!SamplesDir!"
 
 echo Copying all files from !RawTarget! to !DropDir!...
 xcopy /y "!RawTarget!*.*" "!DropDir!"

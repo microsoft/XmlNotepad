@@ -15,7 +15,7 @@ set WINGET=1
 set GITRELEASE=1
 set UPLOAD=1
 set CLEAN=1
-set PUBLISH=%ROOT%\src\Application\bin\Release\app.publish
+set PUBLISH=%ROOT%\src\XmlNotepad\bin\Release\app.publish
 set WIXBIN=%ProgramFiles% (x86)\WiX Toolset v3.14\bin
 set zipfile=publish\XmlNotepadSetup.zip
 
@@ -41,13 +41,16 @@ if ERRORLEVEL 1 goto :nosed
 if EXIST "%ROOT%\publish" rd /s /q "%ROOT%\publish"
 if EXIST "%PUBLISH%" rd /s /q "%PUBLISH%"
 
-if "%CLEAN%" == "0" goto :build
+if "%CLEAN%" == "0" goto :downloadwebview2
 git clean -dfx
+
+call %~dp0prep.cmd
+if ERRORLEVEL 1 goto :prepfailed
 
 :build
 call .\build.cmd
 
-msbuild /target:Application:publish src\XmlNotepad.sln /p:Configuration=Release "/p:Platform=Any CPU"
+msbuild /target:XmlNotepad:publish src\XmlNotepad.sln /p:Configuration=Release "/p:Platform=Any CPU"
 if ERRORLEVEL 1 goto :nobits
 if not EXIST %PUBLISH%\XmlNotepad.application goto :nobits
 
@@ -81,6 +84,8 @@ if ERRORLEVEL 1 goto :eof
 copy /y src\Updates\Updates.xslt src\XmlNotepadSetup\bin\Release\
 if ERRORLEVEL 1 goto :eof
 copy /y src\Updates\Updates.xsd src\XmlNotepadSetup\bin\Release\
+if ERRORLEVEL 1 goto :eof
+copy /y src\Updates\Updates.xsd src\XmlNotepadBundle\bin\Release\setup.exe
 if ERRORLEVEL 1 goto :eof
 if exist %zipfile% del %zipfile%
 pwsh -command "Compress-Archive -Path src\XmlNotepadSetup\bin\Release\* -DestinationPath %zipfile%"
@@ -164,7 +169,6 @@ popd
 echo src\XmlNotepadSetup build failed, try building inside XmlNotepadSetup.sln and ensure candle.exe command line matches this script
 exit /b 1
 
-
 :skipwinget
 echo Skipping winget setup
 exit /b 1
@@ -179,4 +183,7 @@ exit /b 1
 
 :nogh
 echo ### gh release failed, do you need to run gh auth login?
+exit /b 1
+
+:prepfailed
 exit /b 1

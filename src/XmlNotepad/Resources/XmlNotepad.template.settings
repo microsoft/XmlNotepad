@@ -1,7 +1,6 @@
 ﻿<Settings>
   <AutoFormatLongLines>False</AutoFormatLongLines>
   <AutoFormatOnSave>True</AutoFormatOnSave>
-  <BrowserVersion />
   <DarkColors>
     <Element>53, 125, 206</Element>
     <Attribute>146, 202, 243</Attribute>

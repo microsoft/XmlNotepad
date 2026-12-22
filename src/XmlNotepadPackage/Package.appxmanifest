@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities" IgnorableNamespaces="uap rescap">
-  <Identity Name="43906ChrisLovett.XmlNotepad" Publisher="CN=Chris Lovett, O=Chris Lovett, S=Washington, C=US" Version="2.9.0.27" />
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities" xmlns:win32dependencies="http://schemas.microsoft.com/appx/manifest/externaldependencies" IgnorableNamespaces="uap rescap win32dependencies">
+  <Identity Name="43906ChrisLovett.XmlNotepad" Publisher="CN=Chris Lovett, O=Chris Lovett, S=Washington, C=US" Version="2.9.0.28" />
   <Properties>
     <DisplayName>XmlNotepad</DisplayName>
     <PublisherDisplayName>Chris Lovett</PublisherDisplayName>
@@ -9,6 +9,7 @@
   <Dependencies>
     <TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.0.0" MaxVersionTested="10.0.0.0" />
     <TargetDeviceFamily Name="Windows.Desktop" MinVersion="8.0.0.0" MaxVersionTested="10.0.19043.0" />
+    <win32dependencies:ExternalDependency Name="Microsoft.WebView2" Publisher="CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US" MinVersion="1.0.0.0" Optional="true" />
   </Dependencies>
   <Resources>
     <Resource Language="x-generate" />

@@ -10,6 +10,10 @@
     <frequency>1.00:00:00</frequency>
   </application>
 	<version number="2.9.0.27">
+		<feature>Move to WebView2 permanetly with no fallback.</feature>
+		<feature>Add tooltip explaining that you can navigate from error to associated node in the tree.</feature>
+	</version>
+	<version number="2.9.0.27">
 		<feature>Add XSD Inference feature</feature>
 		<feature>Update to C# LangVersion 13</feature>
 		<bug>Fixes #532: Add option to enable UNC paths for XSLT stylesheets</bug>

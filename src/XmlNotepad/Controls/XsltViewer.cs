@@ -42,7 +42,7 @@ namespace XmlNotepad
             this.SourceFileName.KeyDown += new KeyEventHandler(OnSourceFileNameKeyDown);
             this.OutputFileName.KeyDown += new KeyEventHandler(OnOutputFileNameKeyDown);
 
-            this.xsltControl.DefaultStylesheetResource = "XmlNotepad.DefaultSS.xslt";
+            this.xsltControl.DefaultStylesheetResource = "XmlNotepad.Controls.DefaultSS.xslt";
 
             TransformButton.SizeChanged += TransformButton_SizeChanged;
 

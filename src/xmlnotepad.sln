@@ -9,12 +9,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		PublishDrop.cmd = PublishDrop.cmd
 	EndProjectSection
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XmlNotepad", "XmlNotepad\XmlNotepad.csproj", "{E401BDD0-8862-4818-98BD-83E457607E16}"
-	ProjectSection(ProjectDependencies) = postProject
-		{BA2AED71-4942-4F51-959E-963CEF7D0895} = {BA2AED71-4942-4F51-959E-963CEF7D0895}
-	EndProjectSection
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application", "Application\Application.csproj", "{07661035-BFE2-4169-ADEF-364839871457}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XmlNotepad", "XmlNotepad\XmlNotepad.csproj", "{07661035-BFE2-4169-ADEF-364839871457}"
 	ProjectSection(ProjectDependencies) = postProject
 		{BA2AED71-4942-4F51-959E-963CEF7D0895} = {BA2AED71-4942-4F51-959E-963CEF7D0895}
 		{C33DB045-65F8-45F1-A703-C7D2969F06CA} = {C33DB045-65F8-45F1-A703-C7D2969F06CA}
@@ -43,6 +38,16 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UpdateVersions", "UpdateVer
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Model.Tests", "Model.Tests\Model.Tests.csproj", "{62171386-7CA3-4DDE-B81E-440BF8D222FC}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Version", "Version", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+	ProjectSection(SolutionItems) = preProject
+		Version\GlobalSuppressions.cs = Version\GlobalSuppressions.cs
+		Version\stylecop.json = Version\stylecop.json
+		Version\Version.cs = Version\Version.cs
+		Version\Version.props = Version\Version.props
+		Version\Version.xsl = Version\Version.xsl
+		Version\XmlNotepadRules.ruleset = Version\XmlNotepadRules.ruleset
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -59,28 +64,6 @@ Global
 		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{E401BDD0-8862-4818-98BD-83E457607E16}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E401BDD0-8862-4818-98BD-83E457607E16}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{E401BDD0-8862-4818-98BD-83E457607E16}.Debug|ARM.ActiveCfg = Debug|Any CPU
-		{E401BDD0-8862-4818-98BD-83E457607E16}.Debug|ARM.Build.0 = Debug|Any CPU
-		{E401BDD0-8862-4818-98BD-83E457607E16}.Debug|ARM64.ActiveCfg = Debug|Any CPU
-		{E401BDD0-8862-4818-98BD-83E457607E16}.Debug|ARM64.Build.0 = Debug|Any CPU
-		{E401BDD0-8862-4818-98BD-83E457607E16}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
-		{E401BDD0-8862-4818-98BD-83E457607E16}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
-		{E401BDD0-8862-4818-98BD-83E457607E16}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{E401BDD0-8862-4818-98BD-83E457607E16}.Debug|x64.Build.0 = Debug|Any CPU
-		{E401BDD0-8862-4818-98BD-83E457607E16}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{E401BDD0-8862-4818-98BD-83E457607E16}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E401BDD0-8862-4818-98BD-83E457607E16}.Release|Any CPU.Build.0 = Release|Any CPU
-		{E401BDD0-8862-4818-98BD-83E457607E16}.Release|ARM.ActiveCfg = Release|Any CPU
-		{E401BDD0-8862-4818-98BD-83E457607E16}.Release|ARM.Build.0 = Release|Any CPU
-		{E401BDD0-8862-4818-98BD-83E457607E16}.Release|ARM64.ActiveCfg = Release|Any CPU
-		{E401BDD0-8862-4818-98BD-83E457607E16}.Release|ARM64.Build.0 = Release|Any CPU
-		{E401BDD0-8862-4818-98BD-83E457607E16}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
-		{E401BDD0-8862-4818-98BD-83E457607E16}.Release|Mixed Platforms.Build.0 = Release|Any CPU
-		{E401BDD0-8862-4818-98BD-83E457607E16}.Release|x64.ActiveCfg = Release|Any CPU
-		{E401BDD0-8862-4818-98BD-83E457607E16}.Release|x64.Build.0 = Release|Any CPU
-		{E401BDD0-8862-4818-98BD-83E457607E16}.Release|x86.ActiveCfg = Release|Any CPU
 		{07661035-BFE2-4169-ADEF-364839871457}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{07661035-BFE2-4169-ADEF-364839871457}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{07661035-BFE2-4169-ADEF-364839871457}.Debug|ARM.ActiveCfg = Debug|Any CPU
@@ -273,6 +256,7 @@ Global
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{5CCAEF8A-CF71-40D9-9D1D-0984D0894BC7} = {484CF3FF-5CEA-4C82-A937-949100142455}
+		{02EA681E-C7D8-13C7-8484-4AC65E1B71E8} = {484CF3FF-5CEA-4C82-A937-949100142455}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {CFC2D943-B1EE-4D6C-96D3-B54A62B18557}

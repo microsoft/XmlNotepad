@@ -22,7 +22,7 @@
     <IntermediateOutputPath>obj\$(Configuration)\</IntermediateOutputPath>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Application\Application.csproj">
+    <ProjectReference Include="..\XmlNotepad\XmlNotepad.csproj">
       <Name>Application</Name>
       <Project>{07661035-bfe2-4169-adef-364839871457}</Project>
       <Private>True</Private>
