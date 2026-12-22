@@ -11,13 +11,13 @@ using System.Windows.Forms;
 using System.Xml;
 using System.Xml.Linq;
 using System.Xml.Schema;
+using XmlNotepad.Controls;
 using SR = XmlNotepad.StringResources;
 
 
 namespace XmlNotepad
 {
-
-    public class XmlTreeView : System.Windows.Forms.UserControl
+    public class XmlTreeView : System.Windows.Forms.UserControl, IXmlTreeView
     {
         private XmlCache _model;
         private Settings _settings;
@@ -31,7 +31,7 @@ namespace XmlNotepad
         public event EventHandler<NodeSelectedEventArgs> SelectionChanged;
         public event EventHandler ClipboardChanged;
 
-        private XmlTreeNode _dragged;
+        private IXmlTreeNode _dragged;
         private XmlTreeViewDropFeedback _feedback;
         private IntelliTip _tip;
         private NodeTextView _nodeTextView;
@@ -92,7 +92,7 @@ namespace XmlNotepad
         }
 
         [Browsable(false)]
-        public XmlTreeNode SelectedNode
+        public IXmlTreeNode SelectedNode
         {
             get
             {
@@ -100,7 +100,7 @@ namespace XmlNotepad
             }
             set
             {
-                this._myTreeView.SelectedNode = value;
+                this._myTreeView.SelectedNode = (XmlTreeNode)value;
             }
         }
 
@@ -209,7 +209,7 @@ namespace XmlNotepad
             return new XmlTreeNode(this);
         }
 
-        public virtual XmlTreeNode CreateTreeNode(XmlNode node)
+        public virtual IXmlTreeNode CreateTreeNode(XmlNode node)
         {
             return new XmlTreeNode(this, node);
         }
@@ -494,7 +494,7 @@ namespace XmlNotepad
             this.SyncScrollbars();
             if (this.SelectedNode != null)
             {
-                ScrollIntoView(this.SelectedNode);
+                ScrollIntoView((XmlTreeNode)this.SelectedNode);
             }
         }
 
@@ -801,6 +801,10 @@ namespace XmlNotepad
             set { this.resizer.Left = value; this.PerformLayout(); }
         }
 
+        public int ChildCount => this._myTreeView.NodeCount;
+
+        public XmlDocument Document => this._model.Document;
+
         protected override void OnLayout(LayoutEventArgs levent)
         {
 
@@ -853,7 +857,7 @@ namespace XmlNotepad
             XmlTreeNode selection = (XmlTreeNode)this._myTreeView.SelectedNode;
             if (selection != null)
             {
-                this.UndoManager.Push(new CutCommand(this, selection));
+                this.UndoManager.Push(new CutNodeCommand(this, selection));
                 OnClipboardChanged();
             }
         }
@@ -897,7 +901,7 @@ namespace XmlNotepad
             this.Commit();
             try
             {
-                this.UndoManager.Push(new PasteCommand(this._model.Document, this, position, TreeData.GetData()));
+                this.UndoManager.Push(new PasteCommand(this._model.Document, this, position, ClipboardData.GetData()));
             }
             catch (Exception ex)
             {
@@ -1136,7 +1140,7 @@ namespace XmlNotepad
 
                 bool ctrlMods = e.Modifiers == Keys.Control || e.Modifiers == (Keys.Control | Keys.Shift);
                 bool nudgeMods = e.Modifiers == (Keys.Control | Keys.Shift);
-                XmlTreeNode xn = this.SelectedNode;
+                XmlTreeNode xn = (XmlTreeNode)this.SelectedNode;
                 TreeNode n = this._myTreeView.SelectedNode;
                 switch (e.KeyCode)
                 {
@@ -1443,7 +1447,7 @@ namespace XmlNotepad
                     XmlTreeNode target = (XmlTreeNode)this._myTreeView.FindNodeAt(e.X, e.Y);
                     this._dragged = data.GetTreeNode(this.Model.Document, target, InsertPosition.Child, this);
                 }
-                this._feedback.Item = this._dragged;
+                this._feedback.Item = (XmlTreeNode)this._dragged;
                 this._feedback.TreeView = this._myTreeView;
             }
             if (this._feedback != null)
@@ -1477,8 +1481,8 @@ namespace XmlNotepad
         {
             if (e.Button == MouseButtons.Left)
             {
-                this._dragged = (XmlTreeNode)e.Item;
-                this._myTreeView.SelectedNode = this._dragged;
+                this._dragged = (IXmlTreeNode)e.Item;
+                this._myTreeView.SelectedNode = (XmlTreeNode)this._dragged;
                 TreeData data = new TreeData(this._dragged);
                 DragDropEffects effect = this.DoDragDrop(data, DragDropEffects.All);
                 if (this._dragged != null && effect != DragDropEffects.None)
@@ -1510,11 +1514,11 @@ namespace XmlNotepad
                     MoveNode cmd = null;
                     if (this._feedback.Before != null)
                     {
-                        cmd = MoveNode(this._dragged, (XmlTreeNode)this._feedback.Before, InsertPosition.Before, copy);
+                        cmd = MoveNode((XmlTreeNode)this._dragged, (XmlTreeNode)this._feedback.Before, InsertPosition.Before, copy);
                     }
                     else if (this._feedback.After != null)
                     {
-                        cmd = MoveNode(this._dragged, (XmlTreeNode)this._feedback.After, InsertPosition.After, copy);
+                        cmd = MoveNode((XmlTreeNode)this._dragged, (XmlTreeNode)this._feedback.After, InsertPosition.After, copy);
                     }
                     // Now we can expand it because it is now in the tree
                     if (cmd != null && cmd.Source.Children.Count > 1)
@@ -1808,6 +1812,20 @@ namespace XmlNotepad
 
             return this.FindIdAttribute(names, id);
         }
+
+        public IXmlTreeNode GetChild(int index)
+        {
+            if (this._myTreeView.Nodes != null && index <  this._myTreeView.Nodes.Count)
+            {
+                return (IXmlTreeNode)this._myTreeView.Nodes[index];
+            }
+            return null;
+        }
+
+        public void Insert(int index, IXmlTreeNode node)
+        {
+            this._myTreeView.Nodes.Insert(index, (TreeNode)node);
+        }
         #endregion
     }
 
@@ -1869,14 +1887,15 @@ namespace XmlNotepad
         }
 
         [Browsable(false)]
-        public XmlTreeView XmlTreeView
+        public IXmlTreeView XmlTreeView
         {
             get { return this._view; }
             set
             {
-                this._view = value;
-                this.TreeView = value == null ? null : value.TreeView;
-                PropagateView(value, _children);
+                XmlTreeView view = (XmlTreeView)value;
+                this._view = view;
+                this.TreeView = view == null ? null : view.TreeView;
+                PropagateView(view, _children);
                 Init();
             }
         }
@@ -1974,9 +1993,10 @@ namespace XmlNotepad
         {
             base.Invalidate();
             Init();
-            if (!this.XmlTreeView.TreeView.InBatchUpdate)
+            XmlTreeView view = (XmlTreeView)this.XmlTreeView;
+            if (!view.TreeView.InBatchUpdate)
             {
-                this.XmlTreeView.SyncScrollbars();
+                view.SyncScrollbars();
             }
         }
 
@@ -2072,7 +2092,7 @@ namespace XmlNotepad
             }
             set
             {
-                EditNodeValue ev = new EditNodeValue(this.XmlTreeView, this, value);
+                EditNodeValue ev = new EditNodeValue((XmlTreeView)this.XmlTreeView, this, value);
                 UndoManager undo = this.XmlTreeView.UndoManager;
                 undo.Push(ev);
             }
@@ -2288,6 +2308,8 @@ namespace XmlNotepad
             }
         }
 
+        public int ChildCount => this.Children.Count;
+
         public virtual string GetDefinition()
         {
             string ipath = this.GetIncludePath();
@@ -2356,7 +2378,8 @@ namespace XmlNotepad
             {
                 return null;
             }
-            XmlSchemaInfo si = this.XmlTreeView.Model.GetTypeInfo(this.Node);
+            var view = (XmlTreeView)this.XmlTreeView;
+            XmlSchemaInfo si = view.Model.GetTypeInfo(this.Node);
             if (si != null)
             {
                 XmlSchemaElement e = si.SchemaElement;
@@ -2456,7 +2479,8 @@ namespace XmlNotepad
         public virtual string GetToolTip()
         {
             if (this._node == null) return null;
-            XmlSchemaInfo si = this.XmlTreeView.Model.GetTypeInfo(this.Node);
+            var view = (XmlTreeView)this.XmlTreeView;
+            XmlSchemaInfo si = view.Model.GetTypeInfo(this.Node);
             if (si != null)
             {
                 List<XmlSchemaAnnotated> toSearch = GetTypeInfoSearch(si);
@@ -2472,7 +2496,7 @@ namespace XmlNotepad
 
         private List<XmlSchemaAnnotated> GetTypeInfoSearch(XmlSchemaInfo si)
         {
-
+            var view = (XmlTreeView)this.XmlTreeView;
             List<XmlSchemaAnnotated> toSearch = new List<XmlSchemaAnnotated>();
 
             // expand also the "RefName" referenced elements or attributes.                
@@ -2482,7 +2506,7 @@ namespace XmlNotepad
                 if (si.SchemaElement.RefName != null && !si.SchemaElement.RefName.IsEmpty)
                 {
                     // find the referenced element.
-                    XmlSchemaElement re = this.XmlTreeView.Model.GetElementType(si.SchemaElement.RefName);
+                    XmlSchemaElement re = view.Model.GetElementType(si.SchemaElement.RefName);
                     if (re != null)
                     {
                         toSearch.Add(re);
@@ -2495,7 +2519,7 @@ namespace XmlNotepad
                 if (si.SchemaAttribute.RefName != null && !si.SchemaAttribute.RefName.IsEmpty)
                 {
                     // find the referenced attribute.
-                    XmlSchemaAttribute ra = this.XmlTreeView.Model.GetAttributeType(si.SchemaAttribute.RefName);
+                    XmlSchemaAttribute ra = view.Model.GetAttributeType(si.SchemaAttribute.RefName);
                     if (ra != null)
                     {
                         toSearch.Add(ra);
@@ -2519,7 +2543,8 @@ namespace XmlNotepad
             XmlDocument xmlDoc = new XmlDocument();
             XmlElement root = xmlDoc.CreateElement("documentation");
             xmlDoc.AppendChild(root);
-            XmlSchemaInfo si = this.XmlTreeView.Model.GetTypeInfo(this.Node);
+            var view = (XmlTreeView)this.XmlTreeView;
+            XmlSchemaInfo si = view.Model.GetTypeInfo(this.Node);
             bool found = false;
             if (si != null)
             {
@@ -2566,7 +2591,8 @@ namespace XmlNotepad
         public Uri ResolveUri(string href)
         {
             XmlNode n = this.Node;
-            Uri baseUri = new Uri(this.XmlTreeView.Model.FileName);
+            var view = (XmlTreeView)this.XmlTreeView;
+            Uri baseUri = new Uri(view.Model.FileName);
             if (n != null)
             {
                 string uri = n.BaseURI;
@@ -2576,6 +2602,25 @@ namespace XmlNotepad
             Uri resolved = new Uri(baseUri, href);
             return resolved;
 
+        }
+
+        public IXmlTreeNode GetChild(int index)
+        {
+            if (this.Children != null && index < this.Children.Count)
+            {
+                return (IXmlTreeNode)this.Children[index];
+            }
+            return null;
+        }
+
+        public void Insert(int index, IXmlTreeNode node)
+        {
+            this.Children.Insert(index, (XmlTreeNode)node);
+        }
+
+        public void SetClipboardData(TreeData data)
+        {
+            Clipboard.SetDataObject(new ClipboardData(data));
         }
     }
 
@@ -2594,7 +2639,7 @@ namespace XmlNotepad
 
         public XmlTreeNodeCollection(XmlTreeNode parent)
         {
-            this._treeView = parent.XmlTreeView;
+            this._treeView = (XmlTreeView)parent.XmlTreeView;
             this._parent = parent;
             if (parent != null) this._children = parent._children;
             this._node = parent.Node;

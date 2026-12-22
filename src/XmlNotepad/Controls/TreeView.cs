@@ -232,6 +232,8 @@ namespace XmlNotepad
             }
         }
 
+        public int NodeCount => (this.Nodes != null) ? this.Nodes.Count : 0;
+
         private void SetDocumentType()
         {
             if (this.Nodes != null && this.Nodes.Count > 0)
@@ -2170,7 +2172,8 @@ namespace XmlNotepad
                     if (_node is XmlTreeNode)
                     {
                         XmlTreeNode xn = (XmlTreeNode)_node;
-                        AccessibleNodeTextView av = (AccessibleNodeTextView)xn.XmlTreeView.NodeTextView.AccessibilityObject;
+                        XmlTreeView view = (XmlTreeView)xn.XmlTreeView;
+                        AccessibleNodeTextView av = (AccessibleNodeTextView)view.NodeTextView.AccessibilityObject;
                         return av.Wrap(_node);
                     }
                     break;

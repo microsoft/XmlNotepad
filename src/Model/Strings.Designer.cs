@@ -79,6 +79,24 @@ namespace XmlNotepad {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cut.
+        /// </summary>
+        internal static string CutCommand {
+            get {
+                return ResourceManager.GetString("CutCommand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Attribute with the same name already exists.
+        /// </summary>
+        internal static string DuplicateAttribute {
+            get {
+                return ResourceManager.GetString("DuplicateAttribute", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to External access to file location &apos;{0}&apos; is blocked. Use a local file or an HTTP(S) URL..
         /// </summary>
         internal static string ExternalFileResourceBlocked {
@@ -115,7 +133,8 @@ namespace XmlNotepad {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Error loading schema &apos;{0}&apos; {1}.
+        ///   Looks up a localized string similar to Error loading schema &apos;{0}&apos;
+        ///{1}.
         /// </summary>
         internal static string SchemaLoadError {
             get {

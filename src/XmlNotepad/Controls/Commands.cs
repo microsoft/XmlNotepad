@@ -12,245 +12,6 @@ using SR = XmlNotepad.StringResources;
 
 namespace XmlNotepad
 {
-
-    public enum InsertPosition { Child, Before, After }
-
-    /// <summary>
-    /// This class normalizes the concept of parent for XmlTreeNode and XmlNode node.
-    /// The reason for this is that XmlTreeNode.Parent returns null on root level nodes and
-    /// XmlNode.ParentNode returns null on XmlAttributes. So this class provides one
-    /// uniform way to insert and remove both TreeNodes and their associated XmlNodes. 
-    /// </summary>
-    /// <remarks>MCorning made public so subforms have access.</remarks>
-    public class TreeParent
-    {
-        private bool _nodeInTree;    // is the reference node in the tree?
-        private XmlTreeNode _parent;
-        private TreeView _view;
-        private XmlNode _xparent;
-        private XmlNode _originalParent;
-        private XmlDocument _doc;
-
-        // There is no reference node, so the parent is the TreeView and XmlDocument.
-        public TreeParent(TreeView view, XmlDocument doc)
-        {
-            this._view = view;
-            this._doc = doc;
-            this._xparent = doc;
-        }
-
-        public TreeParent(XmlTreeView xview, XmlDocument doc, XmlTreeNode node)
-            : this(xview.TreeView, doc, node)
-        {
-        }
-
-
-        // This constructor takes the reference node
-        public TreeParent(TreeView view, XmlDocument doc, XmlTreeNode node)
-        {
-            //this.node = node;
-            if (node != null) this._nodeInTree = ((TreeView)node.TreeView == view);
-            this._view = view;
-            this._doc = doc;
-            this._parent = (XmlTreeNode)node.Parent;
-
-            //this.xnode = node.Node;
-            if (node.Parent != null)
-            {
-                this._xparent = ((XmlTreeNode)node.Parent).Node;
-            }
-            else if (node.Node != null)
-            {
-                this._xparent = node.Node.ParentNode;
-            }
-            if (this._xparent == null)
-            {
-                this._xparent = this._doc;
-            }
-            _originalParent = this._xparent;
-            if (this._parent == null)
-            {
-                this._xparent = this._originalParent = this._doc;
-            }
-        }
-        public int Count
-        {
-            get
-            {
-                if (_parent != null) return _parent.Children.Count;
-                return _view.Nodes.Count;
-            }
-        }
-        public TreeView View
-        {
-            get { return this._view; }
-        }
-        public XmlDocument Document
-        {
-            get { return this._doc; }
-        }
-        public bool IsNodeInTree
-        {
-            get { return this._nodeInTree; }
-        }
-        public XmlTreeNode GetChild(int i)
-        {
-            if (_parent != null) return (XmlTreeNode)_parent.Children[i];
-            return (XmlTreeNode)_view.Nodes[i];
-        }
-        public void SetParent(XmlTreeNode parent)
-        {
-            this._parent = parent;
-            if (parent != null && parent.Node != null)
-            {
-                this.SetXmlParent(parent.Node);
-            }
-        }
-        void SetXmlParent(XmlNode parent)
-        {
-            if (parent != null)
-            {
-                this._xparent = parent;
-                _doc = _xparent.OwnerDocument;
-            }
-        }
-        public bool IsRoot
-        {
-            get { return _xparent == null || _xparent is XmlDocument; }
-        }
-        public bool IsElement
-        {
-            get { return _xparent is XmlElement; }
-        }
-        public XmlNode ParentNode
-        {
-            get { return this._xparent; }
-        }
-        public int AttributeCount
-        {
-            get
-            {
-                if (_xparent == null || _xparent.Attributes == null) return 0;
-                return _xparent.Attributes.Count;
-            }
-        }
-        public int ChildCount
-        {
-            get
-            {
-                if (_xparent != null && _xparent.HasChildNodes)
-                    return _xparent.ChildNodes.Count;
-                return 0;
-            }
-        }
-
-        public void Insert(int pos, InsertPosition position, XmlTreeNode n, bool selectIt)
-        {
-
-            if (n.Node != null)
-            {
-                this.Insert(pos, position, n.Node);
-            }
-
-            int i = pos;
-            if (position == InsertPosition.After) i++;
-            if (_parent == null)
-            {
-                _view.Nodes.Insert(i, n);
-            }
-            else
-            {
-                _parent.Children.Insert(i, n);
-                if (selectIt && !_parent.IsExpanded)
-                {
-                    _parent.Expand(); // this will change image index of leaf nodes.
-                }
-            }
-            n.Invalidate();
-            if (selectIt)
-            {
-                _view.SelectedNode = n;
-            }
-        }
-        public void Insert(int i, InsertPosition position, XmlNode n)
-        {
-            if (n == null) return;
-            if (n.NodeType == XmlNodeType.Attribute)
-            {
-                Debug.Assert(this._xparent is XmlElement);
-                XmlElement pe = (XmlElement)this._xparent;
-                if (pe.Attributes != null)
-                {
-                    XmlNode already = pe.Attributes.GetNamedItem(n.LocalName, n.NamespaceURI);
-                    if (already != null)
-                    {
-                        throw new ApplicationException(SR.DuplicateAttribute);
-                    }
-                }
-                if (pe.Attributes != null && i < pe.Attributes.Count)
-                {
-                    XmlAttribute refNode = this._xparent.Attributes[i];
-                    if (position == InsertPosition.After)
-                    {
-                        pe.Attributes.InsertAfter((XmlAttribute)n, refNode);
-                    }
-                    else
-                    {
-                        pe.Attributes.InsertBefore((XmlAttribute)n, refNode);
-                    }
-                }
-                else
-                {
-                    pe.Attributes.Append((XmlAttribute)n);
-                }
-            }
-            else
-            {
-                i -= this.AttributeCount;
-                if (this._xparent.HasChildNodes && i < this._xparent.ChildNodes.Count)
-                {
-                    XmlNode refNode = this._xparent.ChildNodes[i];
-                    if (position == InsertPosition.After)
-                    {
-                        this._xparent.InsertAfter(n, refNode);
-                    }
-                    else
-                    {
-                        this._xparent.InsertBefore(n, refNode);
-                    }
-                }
-                else
-                {
-                    this._xparent.AppendChild(n);
-                }
-            }
-        }
-        public void Remove(XmlTreeNode n)
-        {
-            if (n.Node != null)
-            {
-                Remove(n.Node);
-            }
-            n.Remove();
-        }
-
-        void Remove(XmlNode n)
-        {
-            if (n != null && this._originalParent != null)
-            {
-                if (n.NodeType == XmlNodeType.Attribute)
-                {
-                    Debug.Assert(this._originalParent is XmlElement);
-                    this._originalParent.Attributes.Remove((XmlAttribute)n);
-                }
-                else
-                {
-                    this._originalParent.RemoveChild(n);
-                }
-            }
-        }
-    }
-
     public class EditNodeName : Command
     {
         private Command _cmd;
@@ -483,7 +244,7 @@ namespace XmlNotepad
 
         //XmlTreeNode n;
         private XmlTreeNode _newNode;
-        private TreeParent _parent;
+        private XmlTreeParent _parent;
 
         private XmlNode _theNode;
         private int _pos;
@@ -514,7 +275,7 @@ namespace XmlNotepad
         /// <param name="selectNewNode">Whether to select the node in the tree after it's inserted.</param>
         public InsertNode(XmlTreeNode target, InsertPosition position, XmlNode xnode, bool selectNewNode, bool expandNewNode)
         {
-            this._view = target.XmlTreeView;
+            this._view = (XmlTreeView)target.XmlTreeView;
             this._doc = this._view.Model.Document;
             this._position = position;
             this._type = xnode.NodeType;
@@ -535,14 +296,14 @@ namespace XmlNotepad
             this._newNode.NodeType = type;
             if (n != null)
             {
-                this._parent = new TreeParent(_view, _doc, n);
+                this._parent = new XmlTreeParent(_view, _doc, n);
                 xn = n.Node;
             }
             else
             {
                 position = InsertPosition.Child; ;
                 xn = _view.Model.Document;
-                this._parent = new TreeParent(_view.TreeView, _view.Model.Document);
+                this._parent = new XmlTreeParent(_view, _view.Model.Document);
             }
             bool result = CanInsertNode(position, type, xn);
             if (result)
@@ -632,11 +393,11 @@ namespace XmlNotepad
 
             if (target == null)
             {
-                this._parent = new TreeParent(this._view.TreeView, this._doc);
+                this._parent = new XmlTreeParent(this._view, this._doc);
             }
             else
             {
-                this._parent = new TreeParent(this._view, this._doc, target);
+                this._parent = new XmlTreeParent(this._view, this._doc, target);
                 if (position == InsertPosition.Child)
                 {
                     if (CanHaveChildren(target))
@@ -802,7 +563,8 @@ namespace XmlNotepad
                     if (_selectNewNode)
                     {
                         this._view.SelectedNode = _newNode;
-                        _newNode.XmlTreeView.ScrollIntoView(_newNode);
+                        var xView = (XmlTreeView)_newNode.XmlTreeView;
+                        xView.ScrollIntoView(_newNode);
                     }
                 }
                 else if (_newNode.Node == null)
@@ -829,7 +591,7 @@ namespace XmlNotepad
                 {
                     _newNode.EndEdit(true);
                 }
-                TreeParent np = new TreeParent(this._view, this._doc, _newNode);
+                XmlTreeParent np = new XmlTreeParent(this._view, this._doc, _newNode);
                 np.Remove(_newNode);
             }
             finally
@@ -1312,7 +1074,7 @@ namespace XmlNotepad
     {
         private XmlDocument _doc;
         private XmlTreeNode _e;
-        private TreeParent _parent;
+        private XmlTreeParent _parent;
         private int _pos;
         private XmlTreeView _view;
 
@@ -1320,7 +1082,7 @@ namespace XmlNotepad
         {
             this._e = e;
             this._doc = doc;
-            this._view = e.XmlTreeView;
+            this._view = (XmlTreeView)e.XmlTreeView;
             Debug.Assert(this._view != null);
         }
         public override bool IsNoop
@@ -1334,7 +1096,7 @@ namespace XmlNotepad
             if (this._parent == null)
             {
                 this._pos = _e.Index;
-                this._parent = new TreeParent(_e.TreeView, _doc, _e);
+                this._parent = new XmlTreeParent(this._view, _doc, _e);
             }
             _parent.Remove(_e);
         }
@@ -1357,9 +1119,9 @@ namespace XmlNotepad
     {
         private XmlTreeNode _source;
         private XmlTreeNode _target;
-        private TreeParent _tp;
+        private XmlTreeParent _tp;
         private InsertPosition _where;
-        private TreeParent _sourceParent;
+        private XmlTreeParent _sourceParent;
         private int _sourcePosition;
         private bool _copy;
         private bool _bound;
@@ -1413,8 +1175,8 @@ namespace XmlNotepad
                     source = newSource;
                 }
 
-                this._sourceParent = new TreeParent(tv, doc, source);
-                this._tp = new TreeParent(tv, doc, target);
+                this._sourceParent = new XmlTreeParent(view, doc, source);
+                this._tp = new XmlTreeParent(view, doc, target);
 
                 // normalize destination based on source node type.
                 // for example, if source is an attribute, then it can only be
@@ -1439,7 +1201,7 @@ namespace XmlNotepad
                             if (_tp.AttributeCount != 0)
                             {
                                 // move target to valid location for attributes.
-                                target = _tp.GetChild(_tp.AttributeCount - 1);
+                                target = (XmlTreeNode)_tp.GetChild(_tp.AttributeCount - 1);
                                 where = InsertPosition.After;
                             }
                             else
@@ -1459,7 +1221,7 @@ namespace XmlNotepad
                             if (_tp.Count > skip)
                             {
                                 // Move non-attribute down to beginning of child elements.
-                                target = _tp.GetChild(skip);
+                                target = (XmlTreeNode)_tp.GetChild(skip);
                                 where = InsertPosition.Before;
                             }
                             else
@@ -1474,7 +1236,7 @@ namespace XmlNotepad
                 this._source = source;
                 this._target = target;
                 this._where = where;
-                this._tp = new TreeParent(tv, doc, target);
+                this._tp = new XmlTreeParent(view, doc, target);
 
                 if (where == InsertPosition.Child)
                 {
@@ -1619,7 +1381,7 @@ namespace XmlNotepad
             {
                 // Cannot use this.sourceParent because this points to the old source position
                 // not the current position.
-                TreeParent parent = new TreeParent(this._sourceParent.View, this._sourceParent.Document, this._source);
+                XmlTreeParent parent = new XmlTreeParent(this._sourceParent.View, this._sourceParent.Document, this._source);
                 parent.Remove(this._source);
 
                 // If the node was not in the tree, then undo just removes it, it does not
@@ -1908,422 +1670,6 @@ namespace XmlNotepad
 
     }
 
-    /// <summary>
-    /// The TreeData class encapsulates the process of copying the XmlTreeNode to the
-    /// clipboard and back. This is a custom IDataObject that supports the custom
-    /// TreeData format, and string.
-    /// </summary>
-    [Serializable]
-    public class TreeData : IDataObject
-    {
-        private int _img;
-        private string _xml;
-        private int _nodeType;
-        private MemoryStream _stm;
-
-        public TreeData(MemoryStream stm)
-        {
-            this._stm = stm;
-            this._img = -1;
-        }
-
-        public TreeData(string xml)
-        {
-            this._xml = xml;
-            this._img = -1;
-        }
-
-        public TreeData(XmlTreeNode node)
-        {
-            _img = node.ImageIndex;
-            XmlNode x = node.Node;
-            if (x != null)
-            {
-                _nodeType = (int)x.NodeType;
-                this._xml = x.OuterXml;
-            }
-        }
-
-        public static void SetData(XmlTreeNode node)
-        {
-            if (node.Node != null)
-            {
-                Clipboard.SetDataObject(new TreeData(node));
-            }
-        }
-
-        public static bool HasData
-        {
-            get
-            {
-                try
-                {
-                    IDataObject data = Clipboard.GetDataObject();
-                    if (data.GetDataPresent(typeof(string)))
-                        return true;
-
-                    foreach (string format in data.GetFormats())
-                    {
-                        if (format == typeof(TreeData).FullName)
-                            return true;
-                        if (format.ToUpper().StartsWith("XML"))
-                            return true;
-                    }
-                }
-                catch (System.Runtime.InteropServices.ExternalException)
-                {
-                }
-                catch (System.Threading.ThreadStateException)
-                {
-                }
-                return false;
-            }
-        }
-
-        public static TreeData GetData()
-        {
-            try
-            {
-                IDataObject data = Clipboard.GetDataObject();
-                try
-                {
-                    if (data.GetDataPresent(typeof(TreeData)))
-                    {
-                        return data.GetData(typeof(TreeData)) as TreeData;
-                    }
-                    foreach (string format in data.GetFormats())
-                    {
-                        if (format.ToUpper().StartsWith("XML"))
-                        {
-                            MemoryStream raw = data.GetData(format) as MemoryStream;
-                            return new TreeData(raw);
-                        }
-                    }
-                }
-                catch (Exception)
-                {
-                }
-                if (data.GetDataPresent(typeof(string)))
-                {
-                    string xml = data.GetData(typeof(string)).ToString();
-                    // We don't want to actually parse the XML at this point, 
-                    // because we don't have the namespace context yet.
-                    // So we just sniff the XML to determine the node type.
-                    return new TreeData(xml);
-                }
-            }
-            catch (System.Runtime.InteropServices.ExternalException)
-            {
-            }
-            catch (System.Threading.ThreadStateException)
-            {
-            }
-            return null;
-        }
-
-        public XmlTreeNode GetTreeNode(XmlDocument owner, XmlTreeNode target, InsertPosition position, XmlTreeView view)
-        {
-            view.BeginUpdate();
-            XmlTreeNode node = null;
-            try
-            {
-                node = view.CreateTreeNode();
-
-                if (this._img == -1 && this._xml != null)
-                {
-                    Regex regex = new Regex(@"[:_.\w]+\s*=\s*(""[^""]*"")|('[^']*')\s*");
-                    Match m = regex.Match(_xml);
-                    string trimmed = _xml.Trim();
-                    if (m.Success && m.Index == 0 && m.Length == _xml.Length)
-                    {
-                        _nodeType = (int)XmlNodeType.Attribute;
-                        _img = (int)NodeImage.Attribute - 1;
-                    }
-                    else if (trimmed.StartsWith("<?"))
-                    {
-                        _nodeType = (int)XmlNodeType.ProcessingInstruction;
-                        _img = (int)NodeImage.PI - 1;
-                    }
-                    else if (trimmed.StartsWith("<!--"))
-                    {
-                        _nodeType = (int)XmlNodeType.Comment;
-                        _img = (int)NodeImage.Comment - 1;
-                    }
-                    else if (trimmed.StartsWith("<![CDATA["))
-                    {
-                        _nodeType = (int)XmlNodeType.CDATA;
-                        _img = (int)NodeImage.CData - 1;
-                    }
-                    else if (trimmed.StartsWith("<"))
-                    {
-                        _nodeType = (int)XmlNodeType.Element;
-                        _img = (int)NodeImage.Element - 1;
-                    }
-                    else
-                    {
-                        _nodeType = (int)XmlNodeType.Text;
-                        _img = (int)NodeImage.Text - 1;
-                    }
-                }
-
-                XmlNode xn = null;
-                XmlNode context = (target != null) ? target.Node : owner;
-                if (position != InsertPosition.Child)
-                {
-                    // then the real context is the parent
-                    context = context.ParentNode;
-                }
-
-                if (this._nodeType == (int)XmlNodeType.Attribute)
-                {
-                    int i = this._xml.IndexOf('=');
-                    if (i > 0)
-                    {
-                        string name = this._xml.Substring(0, i).Trim();
-                        XmlName qname = XmlHelpers.ParseName(context, name, XmlNodeType.Attribute);
-                        xn = owner.CreateAttribute(qname.Prefix, qname.LocalName, qname.NamespaceUri);
-                        string s = this._xml.Substring(i + 1).Trim();
-                        if (s.Length > 2)
-                        {
-                            char quote = s[0];
-                            s = s.Substring(1, s.Length - 2); // strip off quotes
-                                                              // un-escape quotes in the value.
-                            xn.Value = s.Replace(quote == '\'' ? "&apos;" : "&quot;", quote.ToString());
-                        }
-                    }
-
-                }
-                else
-                {
-                    XmlNamespaceManager nsmgr = XmlHelpers.GetNamespaceScope(context);
-                    XmlParserContext pcontext = new XmlParserContext(owner.NameTable, nsmgr, null, XmlSpace.None);
-                    XmlTextReader r = null;
-                    if (this._xml != null)
-                    {
-                        r = new XmlTextReader(this._xml, XmlNodeType.Element, pcontext);
-                    }
-                    else
-                    {
-                        r = new XmlTextReader(this._stm, XmlNodeType.Element, pcontext);
-                    }
-                    using (r)
-                    {
-                        var ignoreDtd = Settings.Instance.GetBoolean("IgnoreDTD");
-                        r.DtdProcessing = ignoreDtd ? DtdProcessing.Ignore : DtdProcessing.Parse;
-                        r.WhitespaceHandling = WhitespaceHandling.Significant;
-
-                        // TODO: add multi-select support, so we can insert multiple nodes also.
-                        // And find valid nodes (for example, don't attempt to insert Xml declaration
-                        // if target node is not at the top of the document, etc).
-                        // For now we just favor XML elements over other node types.
-                        ArrayList list = new ArrayList();
-                        while (true)
-                        {
-                            XmlNode rn = owner.ReadNode(r);
-                            if (rn == null)
-                                break;
-                            if (rn is XmlElement)
-                            {
-                                xn = rn;
-                                NormalizeNamespaces((XmlElement)rn, nsmgr);
-                            }
-                            list.Add(rn);
-                        }
-                        if (xn == null && list.Count > 0)
-                            xn = list[0] as XmlNode;
-                    }
-                }
-                node.Node = xn;
-
-                if (!(xn is XmlAttribute))
-                {
-                    view.Invalidate();
-                    if (xn is XmlElement)
-                    {
-                        if (node.Children.Count <= 1)
-                        {
-                            this._img = ((int)NodeImage.Leaf - 1);
-                        }
-                    }
-                }
-            }
-            finally
-            {
-                view.EndUpdate();
-            }
-            return node;
-        }
-
-        static void NormalizeNamespaces(XmlElement node, XmlNamespaceManager mgr)
-        {
-            if (node.HasAttributes)
-            {
-                ArrayList toRemove = null;
-                foreach (XmlAttribute a in node.Attributes)
-                {
-                    string prefix = null;
-                    string nsuri = null;
-                    if (a.Prefix == "xmlns")
-                    {
-                        prefix = a.LocalName;
-                        nsuri = a.Value;
-                    }
-                    else if (a.LocalName == "xmlns")
-                    {
-                        prefix = a.Prefix;
-                        nsuri = a.Value;
-                    }
-                    if (prefix != null && mgr.LookupNamespace(prefix) == nsuri)
-                    {
-                        if (toRemove == null) toRemove = new ArrayList();
-                        toRemove.Add(a);
-                    }
-                }
-                if (toRemove != null)
-                {
-                    foreach (XmlAttribute a in toRemove)
-                    {
-                        node.Attributes.Remove(a);
-                    }
-                }
-            }
-        }
-
-        #region IDataObject Members
-
-        public object GetData(Type format)
-        {
-            if (format == typeof(string))
-            {
-                return this._xml;
-            }
-            else if (format == typeof(TreeData))
-            {
-                return this;
-            }
-            return null;
-        }
-
-        public object GetData(string format)
-        {
-            if (format == DataFormats.Text || format == DataFormats.UnicodeText ||
-                format == DataFormats.GetFormat("XML").Name)
-            {
-                return this._xml;
-            }
-            else if (format == DataFormats.GetFormat(typeof(TreeData).FullName).Name)
-            {
-                return this;
-            }
-            return null;
-        }
-
-        public object GetData(string format, bool autoConvert)
-        {
-            return GetData(format);
-        }
-
-        public bool GetDataPresent(Type format)
-        {
-            return (format == typeof(string) ||
-                format == typeof(XmlTreeNode));
-        }
-
-        public bool GetDataPresent(string format)
-        {
-            return (format == DataFormats.Text || format == DataFormats.UnicodeText ||
-                format == DataFormats.GetFormat("XML").Name ||
-                format == DataFormats.GetFormat(typeof(TreeData).FullName).Name);
-        }
-
-        public bool GetDataPresent(string format, bool autoConvert)
-        {
-            return GetDataPresent(format);
-        }
-
-        public string[] GetFormats()
-        {
-            return new string[] {
-                 DataFormats.Text,
-                 DataFormats.UnicodeText,
-                 DataFormats.GetFormat("XML").Name,
-                 DataFormats.GetFormat(typeof(TreeData).FullName).Name
-             };
-        }
-
-        public string[] GetFormats(bool autoConvert)
-        {
-            return GetFormats();
-        }
-
-        public void SetData(object data)
-        {
-            throw new NotImplementedException();
-        }
-
-        public void SetData(Type format, object data)
-        {
-            throw new NotImplementedException();
-        }
-
-        public void SetData(string format, object data)
-        {
-            throw new NotImplementedException();
-        }
-
-        public void SetData(string format, bool autoConvert, object data)
-        {
-            throw new NotImplementedException();
-        }
-
-        #endregion
-    }
-
-    public class CutCommand : Command
-    {
-        XmlTreeNode node;
-        TreeParent parent;
-        int index;
-        XmlTreeView view;
-
-        public CutCommand(XmlTreeView view, XmlTreeNode node)
-        {
-            this.node = node;
-            this.parent = new TreeParent(view, view.Model.Document, node);
-            index = node.Index;
-            this.view = view;
-        }
-
-        public override bool IsNoop
-        {
-            get
-            {
-                return false;
-            }
-        }
-
-        public override string Name { get { return SR.CutCommand; } }
-
-        public override void Do()
-        {
-            TreeData.SetData(node);
-            this.parent.Remove(node);
-        }
-
-        public override void Undo()
-        {
-            this.view.BeginUpdate();
-            parent.Insert(this.index, InsertPosition.Before, node, true);
-            this.view.EndUpdate();
-        }
-
-        public override void Redo()
-        {
-            Do();
-        }
-
-    }
-
     public class PasteCommand : Command
     {
         XmlTreeNode target;
@@ -2357,7 +1703,7 @@ namespace XmlNotepad
             this.view = view;
             if (td != null)
             {
-                this.source = td.GetTreeNode(this.doc, this.target, position, this.view);
+                this.source = (XmlTreeNode)td.GetTreeNode(this.doc, this.target, position, this.view);
             }
         }
 

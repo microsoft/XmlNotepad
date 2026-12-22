@@ -1335,7 +1335,7 @@ namespace XmlNotepad
             {
                 // hack alert - this is breaking architectural layering!
                 XmlTreeNode xnode = (XmlTreeNode)_node;
-                XmlTreeView xview = xnode.XmlTreeView;
+                XmlTreeView xview = (XmlTreeView)xnode.XmlTreeView;
                 _view.UndoManager.Push(new EditNodeValue(xview, xnode, value));
             }
         }

@@ -159,10 +159,6 @@ Reason:
     <value>Discard Changes</value>
     <comment>Message box caption</comment>
   </data>
-  <data name="DuplicateAttribute" xml:space="preserve">
-    <value>Attribute with the same name already exists</value>
-    <comment>Exception message</comment>
-  </data>
   <data name="DuplicateErrorCaption" xml:space="preserve">
     <value>Duplicate Error</value>
     <comment>Message box caption</comment>
@@ -432,10 +428,6 @@ Do you want to enable execution of this script code?</value>
   </data>
   <data name="AddSchemaCommand" xml:space="preserve">
     <value>Add</value>
-    <comment>Command label</comment>
-  </data>
-  <data name="CutCommand" xml:space="preserve">
-    <value>Cut</value>
     <comment>Command label</comment>
   </data>
   <data name="CutSchemaCommand" xml:space="preserve">

@@ -14,6 +14,7 @@ using System.Text;
 using System.Windows.Forms;
 using System.Xml;
 using System.Xml.Schema;
+using XmlNotepad.Controls;
 using XmlNotepad.Properties;
 using SR = XmlNotepad.StringResources;
 using SystemTask = System.Threading.Tasks.Task;
@@ -466,7 +467,7 @@ namespace XmlNotepad
                     {
                         this.xmlTreeView1.Commit();
                         Rectangle r = this.xmlTreeView1.TreeView.Bounds;
-                        XmlTreeNode node = this.xmlTreeView1.SelectedNode;
+                        XmlTreeNode node = (XmlTreeNode)this.xmlTreeView1.SelectedNode;
                         if (node != null)
                         {
                             r = node.LabelBounds;
@@ -1974,7 +1975,8 @@ namespace XmlNotepad
                 _ = this._dynamicHelpViewer.DisplayXsltResults(new XmlDocument(), null);
                 return;
             }
-            XmlDocument xmlDoc = xmlTreeView1.SelectedNode.GetDocumentation();
+            XmlTreeNode selected = (XmlTreeNode)xmlTreeView1.SelectedNode;
+            XmlDocument xmlDoc = selected.GetDocumentation();
             if (this.tabControlLists.SelectedTab == this.tabPageDynamicHelp)
             {
                 if (null == xmlDoc)
@@ -2093,7 +2095,7 @@ namespace XmlNotepad
 
         void CheckClipboard()
         {
-            this.toolStripButtonPaste.Enabled = this.pasteToolStripMenuItem.Enabled = this.ctxMenuItemPaste.Enabled = TreeData.HasData;
+            this.toolStripButtonPaste.Enabled = this.pasteToolStripMenuItem.Enabled = this.ctxMenuItemPaste.Enabled = ClipboardData.HasData;
         }
 
 
@@ -2399,28 +2401,28 @@ namespace XmlNotepad
         private void upToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (this.xmlTreeView1.Commit())
-                this.xmlTreeView1.NudgeNode(this.xmlTreeView1.SelectedNode, NudgeDirection.Up);
+                this.xmlTreeView1.NudgeNode((XmlTreeNode)this.xmlTreeView1.SelectedNode, NudgeDirection.Up);
             SelectTreeView();
         }
 
         private void downToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (this.xmlTreeView1.Commit())
-                this.xmlTreeView1.NudgeNode(this.xmlTreeView1.SelectedNode, NudgeDirection.Down);
+                this.xmlTreeView1.NudgeNode((XmlTreeNode)this.xmlTreeView1.SelectedNode, NudgeDirection.Down);
             SelectTreeView();
         }
 
         private void leftToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (this.xmlTreeView1.Commit())
-                this.xmlTreeView1.NudgeNode(this.xmlTreeView1.SelectedNode, NudgeDirection.Left);
+                this.xmlTreeView1.NudgeNode((XmlTreeNode)this.xmlTreeView1.SelectedNode, NudgeDirection.Left);
             SelectTreeView();
         }
 
         private void rightToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (this.xmlTreeView1.Commit())
-                this.xmlTreeView1.NudgeNode(this.xmlTreeView1.SelectedNode, NudgeDirection.Right);
+                this.xmlTreeView1.NudgeNode((XmlTreeNode)this.xmlTreeView1.SelectedNode, NudgeDirection.Right);
             SelectTreeView();
         }
 
@@ -2464,7 +2466,7 @@ namespace XmlNotepad
         private void expandToolStripMenuItem_Click(object sender, EventArgs e)
         {
             SelectTreeView();
-            XmlTreeNode s = this.xmlTreeView1.SelectedNode;
+            XmlTreeNode s = (XmlTreeNode)this.xmlTreeView1.SelectedNode;
             if (s != null)
             {
                 s.ExpandAll();
@@ -2474,7 +2476,7 @@ namespace XmlNotepad
         private void collapseToolStripMenuItem_Click(object sender, EventArgs e)
         {
             SelectTreeView();
-            XmlTreeNode s = this.xmlTreeView1.SelectedNode;
+            XmlTreeNode s = (XmlTreeNode)this.xmlTreeView1.SelectedNode;
             if (s != null)
             {
                 s.CollapseAll();
@@ -2891,7 +2893,7 @@ namespace XmlNotepad
         {
             SelectTreeView();
 
-            XmlTreeNode node = xmlTreeView1.SelectedNode;
+            XmlTreeNode node = (XmlTreeNode)xmlTreeView1.SelectedNode;
             if (node == null) return;
 
             string ipath = node.GetDefinition();

@@ -362,15 +362,6 @@ namespace XmlNotepad {
         /// <summary>
         ///   Looks up a localized string similar to Cut.
         /// </summary>
-        public static string CutCommand {
-            get {
-                return ResourceManager.GetString("CutCommand", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Cut.
-        /// </summary>
         public static string CutSchemaCommand {
             get {
                 return ResourceManager.GetString("CutSchemaCommand", resourceCulture);
@@ -446,15 +437,6 @@ namespace XmlNotepad {
         public static string DiscardChangesCaption {
             get {
                 return ResourceManager.GetString("DiscardChangesCaption", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Attribute with the same name already exists.
-        /// </summary>
-        public static string DuplicateAttribute {
-            get {
-                return ResourceManager.GetString("DuplicateAttribute", resourceCulture);
             }
         }
         
