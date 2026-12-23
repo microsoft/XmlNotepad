@@ -2137,7 +2137,7 @@ namespace XmlNotepad
             {
                 // hack alert - this is breaking architectural layering!
                 XmlTreeNode xnode = (XmlTreeNode)_node;
-                xnode.XmlTreeView.UndoManager.Push(new EditNodeName(xnode, value));
+                xnode.XmlTreeView.UndoManager.Push(new EditNodeNameCommand(xnode, value));
             }
         }
 
@@ -2261,7 +2261,7 @@ namespace XmlNotepad
             {
                 // hack alert - this is breaking architectural layering!
                 XmlTreeNode xnode = (XmlTreeNode)_node;
-                xnode.XmlTreeView.UndoManager.Push(new EditNodeName(xnode, value));
+                xnode.XmlTreeView.UndoManager.Push(new EditNodeNameCommand(xnode, value));
             }
         }
     }

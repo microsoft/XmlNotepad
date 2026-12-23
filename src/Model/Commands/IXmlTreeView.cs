@@ -35,6 +35,18 @@ namespace XmlNotepad
         IXmlTreeNode SelectedNode { get; set; }
 
         /// <summary>
+        /// Scroll a given node into view.
+        /// </summary>
+        /// <param name="n">The node to make visible</param>
+        void ScrollIntoView(IXmlTreeNode n);
+
+        /// <summary>
+        /// Notify the view that a node was just inserted into the tree.
+        /// </summary>
+        /// <param name="n">The node just inserted</param>
+        void OnNodeInserted(IXmlTreeNode n);
+
+        /// <summary>
         /// Insert a new top level IXmlTreeNode at the given index.
         /// </summary>
         /// <param name="index">From 0 to ChildCount - 1</param>

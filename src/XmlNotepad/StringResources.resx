@@ -251,10 +251,6 @@ Would you like to reformat the text into multiple lines?</value>
     <value>Move Error</value>
     <comment>Message box caption</comment>
   </data>
-  <data name="NodeNameNotEditable" xml:space="preserve">
-    <value>Cannot edit name of node of type '{0}'</value>
-    <comment>Message box, arg0=node type enum</comment>
-  </data>
   <data name="NodeNameRequiredCaption" xml:space="preserve">
     <value>Missing Name </value>
     <comment>Message box caption</comment>
@@ -262,10 +258,6 @@ Would you like to reformat the text into multiple lines?</value>
   <data name="NodeNameRequiredPrompt" xml:space="preserve">
     <value>You cannot edit the value of a node until you provide a node name.</value>
     <comment>Message box prompt</comment>
-  </data>
-  <data name="NodeNotCreated" xml:space="preserve">
-    <value>Cannot edit name of node, node not created yet!</value>
-    <comment>Exception message</comment>
   </data>
   <data name="NotAChild" xml:space="preserve">
     <value>Internal Error: node is not a child</value>
@@ -290,22 +282,6 @@ Would you like to reformat the text into multiple lines?</value>
   <data name="ReplaceErrorCaption" xml:space="preserve">
     <value>Replace Error</value>
     <comment>Message box caption</comment>
-  </data>
-  <data name="RootLevelAttributes" xml:space="preserve">
-    <value>Cannot insert attributes at the root level</value>
-    <comment>Exception message</comment>
-  </data>
-  <data name="RootLevelBeforeXmlDecl" xml:space="preserve">
-    <value>Cannot have anything before the XML declaration</value>
-    <comment>Exception message</comment>
-  </data>
-  <data name="RootLevelElements" xml:space="preserve">
-    <value>Cannot have two top level elements</value>
-    <comment>Exception message</comment>
-  </data>
-  <data name="RootLevelText" xml:space="preserve">
-    <value>Cannot insert text at the root level</value>
-    <comment>Exception message</comment>
   </data>
   <data name="SaveAsFilter" xml:space="preserve">
     <value>XML files (*.xml)|*.xml|XSL files (*.xsl)|*.xsl|XSD files (*.xsd)|*.xsd|All files (*.*)|*.*</value>
@@ -434,36 +410,8 @@ Do you want to enable execution of this script code?</value>
     <value>Cut</value>
     <comment>Command label</comment>
   </data>
-  <data name="DeleteCommand" xml:space="preserve">
-    <value>Delete</value>
-    <comment>Command label</comment>
-  </data>
-  <data name="EditNameCommand" xml:space="preserve">
-    <value>Edit Name</value>
-    <comment>Command label</comment>
-  </data>
   <data name="EditSchemaCommand" xml:space="preserve">
     <value>Edit</value>
-    <comment>Command label</comment>
-  </data>
-  <data name="EditValueCommand" xml:space="preserve">
-    <value>Edit Value</value>
-    <comment>Command label</comment>
-  </data>
-  <data name="InsertNodeCommand" xml:space="preserve">
-    <value>Insert</value>
-    <comment>Command label</comment>
-  </data>
-  <data name="MoveCommand" xml:space="preserve">
-    <value>Move</value>
-    <comment>Command label</comment>
-  </data>
-  <data name="NudgeCommand" xml:space="preserve">
-    <value>Nudge</value>
-    <comment>Command label</comment>
-  </data>
-  <data name="PasteCommand" xml:space="preserve">
-    <value>Paste</value>
     <comment>Command label</comment>
   </data>
   <data name="CreateFile" xml:space="preserve">
@@ -518,10 +466,6 @@ Do you want to enable execution of this script code?</value>
   <data name="ChangeErrorCaption" xml:space="preserve">
     <value>Change Error</value>
     <comment>Message box caption</comment>
-  </data>
-  <data name="ChangeNodeCommand" xml:space="preserve">
-    <value>Change node to {0}</value>
-    <comment>Command caption</comment>
   </data>
   <data name="NudgeErrorCaption" xml:space="preserve">
     <value>Nudge Error</value>

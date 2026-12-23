@@ -128,7 +128,6 @@
     <Compile Include="Controls\Brushes.cs" />
     <Compile Include="Controls\Builders.cs" />
     <Compile Include="Controls\ClipboardData.cs" />
-    <Compile Include="Controls\Commands.cs" />
     <Compile Include="Controls\EditableView.cs" />
     <Compile Include="Controls\FormTransformProgress.cs">
       <SubType>Form</SubType>

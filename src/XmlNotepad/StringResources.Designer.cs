@@ -261,15 +261,6 @@ namespace XmlNotepad {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Change node to {0}.
-        /// </summary>
-        public static string ChangeNodeCommand {
-            get {
-                return ResourceManager.GetString("ChangeNodeCommand", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Checking for updates....
         /// </summary>
         public static string CheckUpdatesStatus {
@@ -387,15 +378,6 @@ namespace XmlNotepad {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Delete.
-        /// </summary>
-        public static string DeleteCommand {
-            get {
-                return ResourceManager.GetString("DeleteCommand", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to The file you are editing has been changed on disk but you also have unsaved edits. Would you like to discard your edits and reload this file?.
         /// </summary>
         public static string DirtyWhileFileChangedOnDiskPrompt {
@@ -486,15 +468,6 @@ namespace XmlNotepad {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Edit Name.
-        /// </summary>
-        public static string EditNameCommand {
-            get {
-                return ResourceManager.GetString("EditNameCommand", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Edit Namespace.
         /// </summary>
         public static string EditNamespaceCommand {
@@ -527,15 +500,6 @@ namespace XmlNotepad {
         public static string EditSchemaCommand {
             get {
                 return ResourceManager.GetString("EditSchemaCommand", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Edit Value.
-        /// </summary>
-        public static string EditValueCommand {
-            get {
-                return ResourceManager.GetString("EditValueCommand", resourceCulture);
             }
         }
         
@@ -864,15 +828,6 @@ namespace XmlNotepad {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Insert.
-        /// </summary>
-        public static string InsertNodeCommand {
-            get {
-                return ResourceManager.GetString("InsertNodeCommand", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Invalid file name &apos;{0}&apos;.
         /// </summary>
         public static string InvalidFileName {
@@ -1049,15 +1004,6 @@ namespace XmlNotepad {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Move.
-        /// </summary>
-        public static string MoveCommand {
-            get {
-                return ResourceManager.GetString("MoveCommand", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Move Error.
         /// </summary>
         public static string MoveErrorCaption {
@@ -1103,15 +1049,6 @@ namespace XmlNotepad {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Cannot edit name of node of type &apos;{0}&apos;.
-        /// </summary>
-        public static string NodeNameNotEditable {
-            get {
-                return ResourceManager.GetString("NodeNameNotEditable", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Missing Name .
         /// </summary>
         public static string NodeNameRequiredCaption {
@@ -1126,15 +1063,6 @@ namespace XmlNotepad {
         public static string NodeNameRequiredPrompt {
             get {
                 return ResourceManager.GetString("NodeNameRequiredPrompt", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Cannot edit name of node, node not created yet!.
-        /// </summary>
-        public static string NodeNotCreated {
-            get {
-                return ResourceManager.GetString("NodeNotCreated", resourceCulture);
             }
         }
         
@@ -1166,15 +1094,6 @@ namespace XmlNotepad {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Nudge.
-        /// </summary>
-        public static string NudgeCommand {
-            get {
-                return ResourceManager.GetString("NudgeCommand", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Nudge Error.
         /// </summary>
         public static string NudgeErrorCaption {
@@ -1189,15 +1108,6 @@ namespace XmlNotepad {
         public static string OpenFileFilter {
             get {
                 return ResourceManager.GetString("OpenFileFilter", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Paste.
-        /// </summary>
-        public static string PasteCommand {
-            get {
-                return ResourceManager.GetString("PasteCommand", resourceCulture);
             }
         }
         
@@ -1342,42 +1252,6 @@ namespace XmlNotepad {
         public static string ResetOptionsPromptCaption {
             get {
                 return ResourceManager.GetString("ResetOptionsPromptCaption", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Cannot insert attributes at the root level.
-        /// </summary>
-        public static string RootLevelAttributes {
-            get {
-                return ResourceManager.GetString("RootLevelAttributes", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Cannot have anything before the XML declaration.
-        /// </summary>
-        public static string RootLevelBeforeXmlDecl {
-            get {
-                return ResourceManager.GetString("RootLevelBeforeXmlDecl", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Cannot have two top level elements.
-        /// </summary>
-        public static string RootLevelElements {
-            get {
-                return ResourceManager.GetString("RootLevelElements", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Cannot insert text at the root level.
-        /// </summary>
-        public static string RootLevelText {
-            get {
-                return ResourceManager.GetString("RootLevelText", resourceCulture);
             }
         }
         

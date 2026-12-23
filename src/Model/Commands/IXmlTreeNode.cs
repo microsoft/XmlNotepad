@@ -14,17 +14,29 @@ namespace XmlNotepad
     public interface IXmlTreeNode
     {
         /// <summary>
-        /// The node type of the XmlNode
+        /// The node type of the XmlNode. During change type commands this can be set to a different node type.
         /// </summary>
-        XmlNodeType NodeType { get; }
+        XmlNodeType NodeType { get; set;  }
         /// <summary>
-        /// The wrapped XmlNode.
+        /// Get or set the visible label for this node.
         /// </summary>
-        XmlNode Node { get; }
+        string Label { get; set; }
+        /// <summary>
+        /// The wrapped XmlNode. During change type commands this can be set to a different node object.
+        /// </summary>
+        XmlNode Node { get; set;  }
         /// <summary>
         /// The parent UI element, up the tree.
         /// </summary>
         IXmlTreeNode ParentNode { get; }
+        /// <summary>
+        /// Returnt the previous sibling to this node in the tree.
+        /// </summary>
+        IXmlTreeNode PreviousSibling { get; }
+        /// <summary>
+        /// Return the next sibling to this node in the tree.
+        /// </summary>
+        IXmlTreeNode NextSibling { get; }
         /// <summary>
         /// The enumerable list of child nodes under this node (if any).
         /// </summary>
@@ -81,6 +93,16 @@ namespace XmlNotepad
         /// Disconnect this tree node from the parent (remove it from the tree).
         /// </summary>
         void Remove();
+
+        /// <summary>
+        /// Remove all children from this node.
+        /// </summary>
+        void RemoveChildren();
+        /// <summary>
+        /// Append a new tree node as the last child of this node.
+        /// </summary>
+        /// <param name="node">The new node</param>
+        void AppendChild(IXmlTreeNode node);
         /// <summary>
         /// Put the given TreeData on the UI specific clipboard.
         /// </summary>
