@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Text;
@@ -873,6 +874,12 @@ namespace XmlNotepad
         protected override void OnMouseDown(MouseEventArgs e)
         {
             base.OnMouseDown(e);
+            if (this.IgnoreNextMouseDown)
+            {
+                // The XmlTreeView wants to steal the focus back!
+                this.IgnoreNextMouseDown = false;
+                return;
+            }
             CurrentEvent.Event = e;
             this._editor.EndEdit(false);
             if (this._nodes != null)
@@ -959,6 +966,8 @@ namespace XmlNotepad
                 return null;
             }
         }
+
+        public bool IgnoreNextMouseDown { get; internal set; }
 
         AccessibleNodeTextView acc;
         protected override AccessibleObject CreateAccessibilityInstance()
@@ -1236,7 +1245,7 @@ namespace XmlNotepad
             {
                 // hack alert - this is breaking architectural layering!
                 XmlTreeNode xnode = (XmlTreeNode)_node;
-                _view.UndoManager.Push(new EditNodeName(xnode, value));
+                _view.UndoManager.Push(new EditNodeNameCommand(xnode, value));
             }
         }
         public override AccessibleObject Navigate(AccessibleNavigation navdir)
@@ -1338,8 +1347,8 @@ namespace XmlNotepad
             {
                 // hack alert - this is breaking architectural layering!
                 XmlTreeNode xnode = (XmlTreeNode)_node;
-                XmlTreeView xview = xnode.XmlTreeView;
-                _view.UndoManager.Push(new EditNodeValue(xview, xnode, value));
+                XmlTreeView xview = (XmlTreeView)xnode.XmlTreeView;
+                _view.UndoManager.Push(new EditNodeValueCommand(xview, xnode, value));
             }
         }
     }

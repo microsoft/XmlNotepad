@@ -44,11 +44,10 @@ if EXIST "%PUBLISH%" rd /s /q "%PUBLISH%"
 if "%CLEAN%" == "0" goto :downloadwebview2
 git clean -dfx
 
-call %~dp0prep.cmd
-if ERRORLEVEL 1 goto :prepfailed
 
 :build
 call .\build.cmd
+if ERRORLEVEL 1 goto :buildfailed
 
 msbuild /target:XmlNotepad:publish src\XmlNotepad.sln /p:Configuration=Release "/p:Platform=Any CPU"
 if ERRORLEVEL 1 goto :nobits
@@ -185,5 +184,6 @@ exit /b 1
 echo ### gh release failed, do you need to run gh auth login?
 exit /b 1
 
-:prepfailed
+:buildfailed
+echo ### Build failed.
 exit /b 1

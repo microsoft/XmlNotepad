@@ -143,4 +143,68 @@
     <value>Connecting to {0}</value>
     <comment>The format for the VS Credendtial dialog description.</comment>
   </data>
+	<data name="CutCommand" xml:space="preserve">
+    <value>Cut</value>
+    <comment>Command label</comment>
+  </data>
+	<data name="DuplicateAttribute" xml:space="preserve">
+    <value>Attribute with the same name already exists</value>
+    <comment>Exception message</comment>
+  </data>
+	<data name="NodeNotCreated" xml:space="preserve">
+    <value>Cannot edit name of node, node not created yet!</value>
+    <comment>Exception message</comment>
+  </data>
+	<data name="NodeNameNotEditable" xml:space="preserve">
+    <value>Cannot edit name of node of type '{0}'</value>
+    <comment>Message box, arg0=node type enum</comment>
+  </data>
+	<data name="EditNameCommand" xml:space="preserve">
+    <value>Edit Name</value>
+    <comment>Command label</comment>
+  </data>
+	<data name="InsertNodeCommand" xml:space="preserve">
+    <value>Insert</value>
+    <comment>Command label</comment>
+  </data>
+	<data name="EditValueCommand" xml:space="preserve">
+    <value>Edit Value</value>
+    <comment>Command label</comment>
+  </data>
+	<data name="ChangeNodeCommand" xml:space="preserve">
+    <value>Change node to {0}</value>
+    <comment>Command caption</comment>
+  </data>
+	<data name="DeleteCommand" xml:space="preserve">
+    <value>Delete</value>
+    <comment>Command label</comment>
+  </data>
+	<data name="PasteCommand" xml:space="preserve">
+    <value>Paste</value>
+    <comment>Command label</comment>
+  </data>
+	<data name="MoveCommand" xml:space="preserve">
+    <value>Move</value>
+    <comment>Command label</comment>
+  </data>
+	<data name="NudgeCommand" xml:space="preserve">
+    <value>Nudge</value>
+    <comment>Command label</comment>
+  </data>
+	<data name="RootLevelAttributes" xml:space="preserve">
+    <value>Cannot insert attributes at the root level</value>
+    <comment>Exception message</comment>
+  </data>
+	<data name="RootLevelBeforeXmlDecl" xml:space="preserve">
+    <value>Cannot have anything before the XML declaration</value>
+    <comment>Exception message</comment>
+  </data>
+	<data name="RootLevelElements" xml:space="preserve">
+    <value>Cannot have two top level elements</value>
+    <comment>Exception message</comment>
+  </data>
+	<data name="RootLevelText" xml:space="preserve">
+    <value>Cannot insert text at the root level</value>
+    <comment>Exception message</comment>
+  </data>
 </root>

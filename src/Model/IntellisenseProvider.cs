@@ -6,14 +6,6 @@ using System.Xml.Schema;
 
 namespace XmlNotepad {
 
-    public interface IXmlTreeNode
-    {
-        XmlNodeType NodeType { get; }
-        IXmlTreeNode ParentNode { get; }
-        IEnumerable<IXmlTreeNode> Nodes { get; }
-        XmlNode Node { get; }
-    }
-
     public interface IIntellisenseProvider {
         Uri BaseUri { get; }
         IXmlTreeNode ContextNode {get;set;}
