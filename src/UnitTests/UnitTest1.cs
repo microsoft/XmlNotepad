@@ -136,7 +136,7 @@ namespace UnitTests
         {
             get
             {
-                AutomationWrapper grid = this.window.FindDescendant("DataGridView");
+                AutomationWrapper grid = this.window.FindDescendant("dataGridView1");
                 return grid;
             }
         }
