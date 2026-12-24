@@ -967,6 +967,7 @@ namespace XmlNotepad
             }
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public bool IgnoreNextMouseDown { get; internal set; }
 
         AccessibleNodeTextView acc;
