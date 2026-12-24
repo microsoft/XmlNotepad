@@ -372,7 +372,7 @@ namespace XmlNotepad
                 // then pretend the tree view has focus for 'findnext' purposes.
                 treeFocused = true;
             }
-            XmlTreeNode selected = this._view.SelectedNode;
+            XmlTreeNode selected = (XmlTreeNode)this._view.SelectedNode;
 
             if (selected != null && _list != null)
             {

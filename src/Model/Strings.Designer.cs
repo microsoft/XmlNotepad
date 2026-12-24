@@ -61,6 +61,15 @@ namespace XmlNotepad {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Change node to {0}.
+        /// </summary>
+        internal static string ChangeNodeCommand {
+            get {
+                return ResourceManager.GetString("ChangeNodeCommand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Connecting to {0}.
         /// </summary>
         internal static string CredentialDialog_DescriptionTextFormat {
@@ -75,6 +84,51 @@ namespace XmlNotepad {
         internal static string CredentialDialog_TitleFormat {
             get {
                 return ResourceManager.GetString("CredentialDialog.TitleFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cut.
+        /// </summary>
+        internal static string CutCommand {
+            get {
+                return ResourceManager.GetString("CutCommand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete.
+        /// </summary>
+        internal static string DeleteCommand {
+            get {
+                return ResourceManager.GetString("DeleteCommand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Attribute with the same name already exists.
+        /// </summary>
+        internal static string DuplicateAttribute {
+            get {
+                return ResourceManager.GetString("DuplicateAttribute", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit Name.
+        /// </summary>
+        internal static string EditNameCommand {
+            get {
+                return ResourceManager.GetString("EditNameCommand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit Value.
+        /// </summary>
+        internal static string EditValueCommand {
+            get {
+                return ResourceManager.GetString("EditValueCommand", resourceCulture);
             }
         }
         
@@ -106,6 +160,15 @@ namespace XmlNotepad {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Insert.
+        /// </summary>
+        internal static string InsertNodeCommand {
+            get {
+                return ResourceManager.GetString("InsertNodeCommand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Character value {0} at position {1} in this text node is illegal in XML documents.  See http://www.w3.org/TR/2006/REC-xml-20060816/#NT-Char..
         /// </summary>
         internal static string InvalidCharacter {
@@ -115,7 +178,89 @@ namespace XmlNotepad {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Error loading schema &apos;{0}&apos; {1}.
+        ///   Looks up a localized string similar to Move.
+        /// </summary>
+        internal static string MoveCommand {
+            get {
+                return ResourceManager.GetString("MoveCommand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cannot edit name of node of type &apos;{0}&apos;.
+        /// </summary>
+        internal static string NodeNameNotEditable {
+            get {
+                return ResourceManager.GetString("NodeNameNotEditable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cannot edit name of node, node not created yet!.
+        /// </summary>
+        internal static string NodeNotCreated {
+            get {
+                return ResourceManager.GetString("NodeNotCreated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nudge.
+        /// </summary>
+        internal static string NudgeCommand {
+            get {
+                return ResourceManager.GetString("NudgeCommand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Paste.
+        /// </summary>
+        internal static string PasteCommand {
+            get {
+                return ResourceManager.GetString("PasteCommand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cannot insert attributes at the root level.
+        /// </summary>
+        internal static string RootLevelAttributes {
+            get {
+                return ResourceManager.GetString("RootLevelAttributes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cannot have anything before the XML declaration.
+        /// </summary>
+        internal static string RootLevelBeforeXmlDecl {
+            get {
+                return ResourceManager.GetString("RootLevelBeforeXmlDecl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cannot have two top level elements.
+        /// </summary>
+        internal static string RootLevelElements {
+            get {
+                return ResourceManager.GetString("RootLevelElements", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cannot insert text at the root level.
+        /// </summary>
+        internal static string RootLevelText {
+            get {
+                return ResourceManager.GetString("RootLevelText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Error loading schema &apos;{0}&apos;
+        ///{1}.
         /// </summary>
         internal static string SchemaLoadError {
             get {
