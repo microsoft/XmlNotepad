@@ -720,6 +720,7 @@ namespace XmlNotepad
             this.OnKeyDown(e);
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public IXmlBuilder Builder
         {
             get { return this._builder; }

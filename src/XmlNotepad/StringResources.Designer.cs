@@ -19,7 +19,7 @@ namespace XmlNotepad {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class StringResources {
@@ -29,7 +29,7 @@ namespace XmlNotepad {
         private static global::System.Globalization.CultureInfo resourceCulture;
         
         [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
-        internal StringResources() {
+        public StringResources() {
         }
         
         /// <summary>
@@ -124,9 +124,7 @@ namespace XmlNotepad {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Could not load assembly &apos;{0}&apos;
-        ///Reason:
-        ///{1}.
+        ///   Looks up a localized string similar to Could not load assembly &apos;{0}&apos; Reason: {1}.
         /// </summary>
         public static string AssemblyLoadError {
             get {
@@ -900,10 +898,7 @@ namespace XmlNotepad {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Error loading: {0}
-        ///{1}
-        ///
-        ///Would you like to open it using your text editor?.
+        ///   Looks up a localized string similar to Error loading: {0} {1}  Would you like to open it using your text editor?.
         /// </summary>
         public static string LoadErrorPrompt {
             get {
@@ -930,8 +925,7 @@ namespace XmlNotepad {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The text in this node contains some very long lines which may make editing this string very slow.
-        ///Would you like to reformat the text into multiple lines?.
+        ///   Looks up a localized string similar to The text in this node contains some very long lines which may make editing this string very slow. Would you like to reformat the text into multiple lines?.
         /// </summary>
         public static string LongLinePrompt {
             get {
@@ -949,8 +943,7 @@ namespace XmlNotepad {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Maximum number of nodes that have indexed line and column information so validation errors can be linked to those lines.
-        ///    This is limited because it takes a lot of extra memory and can make editing very large XML files slower..
+        ///   Looks up a localized string similar to Maximum number of nodes that have indexed line and column information so validation errors can be linked to those lines.     This is limited because it takes a lot of extra memory and can make editing very large XML files slower..
         /// </summary>
         public static string MaximumLineIndexDescription {
             get {
@@ -1409,8 +1402,7 @@ namespace XmlNotepad {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Error loading schema &apos;{0}&apos;
-        ///{1}.
+        ///   Looks up a localized string similar to Error loading schema &apos;{0}&apos; {1}.
         /// </summary>
         public static string SchemaLoadError {
             get {
@@ -1419,8 +1411,7 @@ namespace XmlNotepad {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Error saving schema to &apos;{0}&apos;
-        ///{1}.
+        ///   Looks up a localized string similar to Error saving schema to &apos;{0}&apos; {1}.
         /// </summary>
         public static string SchemaSaveError {
             get {
@@ -1474,8 +1465,7 @@ namespace XmlNotepad {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to System Exception of type {0}
-        ///{1}.
+        ///   Looks up a localized string similar to System Exception of type {0} {1}.
         /// </summary>
         public static string SystemError {
             get {
@@ -1790,9 +1780,7 @@ namespace XmlNotepad {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Unable to initialize the WebView2 XSLT preview.
-        ///
-        ///Error: {0}.
+        ///   Looks up a localized string similar to Unable to initialize the WebView2 XSLT preview.  Error: {0}.
         /// </summary>
         public static string WebView2Error {
             get {
@@ -1819,9 +1807,7 @@ namespace XmlNotepad {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Unable to start the WebView2 Runtime installer.
-        ///
-        ///Error: {0}.
+        ///   Looks up a localized string similar to Unable to start the WebView2 Runtime installer.  Error: {0}.
         /// </summary>
         public static string WebView2InstallError {
             get {
@@ -1866,9 +1852,7 @@ namespace XmlNotepad {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td title=&apos;{0}&apos;&gt;&lt;b&gt; File in editor : {1}&lt;/b&gt;&lt;/td&gt;
-        ///  &lt;td title=&apos;{2}&apos;&gt;&lt;b&gt; File to compare : {3}&lt;/b&gt;&lt;/td&gt;
-        ///&lt;/tr&gt;.
+        ///   Looks up a localized string similar to &lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td title=&apos;{0}&apos;&gt;&lt;b&gt; File in editor : {1}&lt;/b&gt;&lt;/td&gt;   &lt;td title=&apos;{2}&apos;&gt;&lt;b&gt; File to compare : {3}&lt;/b&gt;&lt;/td&gt; &lt;/tr&gt;.
         /// </summary>
         public static string XmlDiffBody {
             get {
@@ -2147,8 +2131,7 @@ namespace XmlNotepad {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This stylesheet contains untrusted script code.
-        ///Do you want to enable execution of this script code?.
+        ///   Looks up a localized string similar to This stylesheet contains untrusted script code. Do you want to enable execution of this script code?.
         /// </summary>
         public static string XslScriptCodePrompt {
             get {

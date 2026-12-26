@@ -1,6 +1,4 @@
 using System;
-using System.Collections.Specialized;
-using System.Configuration;
 using System.Diagnostics;
 using System.Windows.Forms;
 using SR = XmlNotepad.StringResources;
@@ -15,11 +13,10 @@ namespace XmlNotepad
         [STAThread]
         static void Main(string[] args)
         {
-            if (Environment.GetEnvironmentVariable("XML_NOTEPAD_DISABLE_HIGH_DPI") == "1")
-            {
-                var section = ConfigurationManager.GetSection("System.Windows.Forms.ApplicationConfigurationSection") as NameValueCollection;
-                section.Set("DpiAwareness", "false");
-            }
+            var highDpiMode = Environment.GetEnvironmentVariable("XML_NOTEPAD_DISABLE_HIGH_DPI") == "1"
+                ? HighDpiMode.DpiUnaware
+                : HighDpiMode.PerMonitorV2;
+            Application.SetHighDpiMode(highDpiMode);
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             SettingsLocation loc = SettingsLocation.Auto;

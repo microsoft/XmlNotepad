@@ -600,7 +600,7 @@ namespace UnitTests
                 }
             }
 
-            if (controlType == "ControlType.Edit")
+            if (controlType == "ControlType.DataItem")
             {
                 // then we found a text box containing something.
                 string text = "";
@@ -1130,6 +1130,7 @@ namespace UnitTests
             if (xslOutputTab == null)
             {
                 AutomationWrapper tabControl = this.window.FindDescendant("tabControlViews");
+                Sleep(20000);
                 xslOutputTab = tabControl.FindDescendant("XSL Output");
             }
             var bounds = xslOutputTab.Bounds;

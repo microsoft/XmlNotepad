@@ -92,6 +92,7 @@ namespace XmlNotepad
         }
 
         [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public IXmlTreeNode SelectedNode
         {
             get
@@ -139,7 +140,7 @@ namespace XmlNotepad
             this.IntellisenseProvider.RegisterBuilder("XmlNotepad.UriBuilder", typeof(UriBuilder));
             this.IntellisenseProvider.RegisterEditor("XmlNotepad.DateTimeEditor", typeof(DateTimeEditor));
 
-            this._model = (XmlCache)this.Site.GetService(typeof(XmlCache));            
+            this._model = (XmlCache)this.Site.GetService(typeof(XmlCache));
             if (this._model != null)
             {
                 this._model.FileChanged += new EventHandler(OnFileChanged);
@@ -187,6 +188,7 @@ namespace XmlNotepad
             }
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public NodeTextView NodeTextView
         {
             get { return _nodeTextView; }
@@ -389,7 +391,7 @@ namespace XmlNotepad
                                         xn.Children.Add(new XmlTreeNode(this, (XmlTreeNode)e.Node, attr));
                                         xn.Expand();
                                     }
-                                }   
+                                }
                                 else if (!string.IsNullOrEmpty(e.Namespace))
                                 {
                                     if (!XmlHelpers.IsDefaultNamespaceInScope(context, e.Namespace))
@@ -504,6 +506,7 @@ namespace XmlNotepad
             }
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public Point ScrollPosition
         {
             get { return _myTreeView.ScrollPosition; }
@@ -633,7 +636,7 @@ namespace XmlNotepad
         private void CheckChange(ModelChangedEventArgs e)
         {
             // Normally our user initiated editing commands already create the right XmlTreeNodes
-            // but when document is saved it may add nodes (like xml declaration) and so 
+            // but when document is saved it may add nodes (like xml declaration) and so
             // we check for this here and add corresponding nodes in the tree view when necessary.
             XmlNode node = e.Node;
             if (!IsEditing && _saving && node != null && null == FindNode(node))
@@ -795,6 +798,7 @@ namespace XmlNotepad
 
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public int ResizerPosition
         {
             get { return this.resizer.Left; }
@@ -1464,7 +1468,7 @@ namespace XmlNotepad
         private void treeViewFeedback_DragOver(object sender, DragEventArgs e)
         {
             // find the node under the X,Y position and draw feedback as to where the new node will
-            // be dropped. 
+            // be dropped.
             if (this._feedback != null)
             {
                 CheckDragEvent(e);
@@ -1586,7 +1590,7 @@ namespace XmlNotepad
 
             Command exec = this.UndoManager.Executing;
             if (exec != null && exec.Name == "Edit Namespace")
-                return; // don't "redo" this during Commnad.Redo()! 
+                return; // don't "redo" this during Commnad.Redo()!
 
             this.SuspendLayout();
             this._myTreeView.BeginUpdate();
@@ -1600,7 +1604,7 @@ namespace XmlNotepad
             {
                 // This xmlns attribute has changed, so we need to recalculate the NamespaceURI
                 // property on the scoped element and it's children so that validation works
-                // as expected.  
+                // as expected.
                 XmlElement scope;
                 if (node is XmlAttribute)
                 {
@@ -1638,7 +1642,7 @@ namespace XmlNotepad
         // DO NOT EDIT BELOW THIS LINE
         //=======================================================================================
 
-        /// <summary> 
+        /// <summary>
         /// Clean up any resources being used.
         /// </summary>
         protected override void Dispose(bool disposing)
@@ -1661,8 +1665,8 @@ namespace XmlNotepad
         private System.Windows.Forms.VScrollBar vScrollBar1;
         private System.Windows.Forms.HScrollBar hScrollBar1;
 
-        /// <summary> 
-        /// Required method for Designer support - do not modify 
+        /// <summary>
+        /// Required method for Designer support - do not modify
         /// the contents of this method with the code editor.
         /// </summary>
         private void InitializeComponent()
@@ -1676,9 +1680,9 @@ namespace XmlNotepad
             this._myTreeView = new XmlNotepad.TreeView();
             this._nodeTextView = new XmlNotepad.NodeTextView();
             this.SuspendLayout();
-            // 
+            //
             // imageList1
-            // 
+            //
             this.imageList1.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imageList1.ImageStream")));
             this.imageList1.TransparentColor = System.Drawing.Color.Transparent;
             this.imageList1.Images.SetKeyName(0, "Element.png");
@@ -1689,9 +1693,9 @@ namespace XmlNotepad
             this.imageList1.Images.SetKeyName(5, "PurpleBall.png");
             this.imageList1.Images.SetKeyName(6, "Open.png");
             this.imageList1.Images.SetKeyName(7, "cdata.png");
-            // 
+            //
             // vScrollBar1
-            // 
+            //
             this.vScrollBar1.AccessibleName = "VScrollBar";
             this.vScrollBar1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Right)));
@@ -1700,9 +1704,9 @@ namespace XmlNotepad
             this.vScrollBar1.Size = new System.Drawing.Size(20, 224);
             this.vScrollBar1.TabIndex = 0;
             this.vScrollBar1.Scroll += new System.Windows.Forms.ScrollEventHandler(this.vScrollBar1_Scroll);
-            // 
+            //
             // hScrollBar1
-            // 
+            //
             this.hScrollBar1.AccessibleName = "HScrollBar";
             this.hScrollBar1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Right)));
@@ -1711,9 +1715,9 @@ namespace XmlNotepad
             this.hScrollBar1.Size = new System.Drawing.Size(179, 20);
             this.hScrollBar1.TabIndex = 2;
             this.hScrollBar1.Scroll += new System.Windows.Forms.ScrollEventHandler(this.hScrollBar1_Scroll);
-            // 
+            //
             // resizer
-            // 
+            //
             this.resizer.AccessibleName = "XmlTreeResizer";
             this.resizer.Border3DStyle = System.Windows.Forms.Border3DStyle.Flat;
             this.resizer.Location = new System.Drawing.Point(200, 0);
@@ -1724,9 +1728,9 @@ namespace XmlNotepad
             this.resizer.Size = new System.Drawing.Size(5, 408);
             this.resizer.TabIndex = 3;
             this.resizer.Vertical = true;
-            // 
+            //
             // myTreeView
-            // 
+            //
             this._myTreeView.AccessibleName = "TreeView";
             this._myTreeView.AccessibleRole = System.Windows.Forms.AccessibleRole.List;
             this._myTreeView.ImageList = this.imageList1;
@@ -1743,9 +1747,9 @@ namespace XmlNotepad
             this._myTreeView.TreeIndent = 12;
             this._myTreeView.VirtualHeight = 0;
             this._myTreeView.VirtualWidth = 0;
-            // 
+            //
             // nodeTextView
-            // 
+            //
             this._nodeTextView.AccessibleDescription = "Right hand side of the XmlTreeView for editing node values";
             this._nodeTextView.AccessibleName = "NodeTextView";
             this._nodeTextView.AccessibleRole = System.Windows.Forms.AccessibleRole.List;
@@ -1760,9 +1764,9 @@ namespace XmlNotepad
             this._nodeTextView.SelectedNode = null;
             this._nodeTextView.Size = new System.Drawing.Size(179, 224);
             this._nodeTextView.TabIndex = 4;
-            // 
+            //
             // XmlTreeView
-            // 
+            //
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.SystemColors.Window;
@@ -1993,7 +1997,7 @@ namespace XmlNotepad
             }
             // must not return null, as the difference between null and string.Empty is
             // used to determine if this has already been computed for efficiency reasons.
-            return string.Empty; 
+            return string.Empty;
         }
 
         public override void Invalidate()
@@ -2020,7 +2024,7 @@ namespace XmlNotepad
                 this.Invalidate();
                 if (this.TreeView != null)
                 {
-                    this.TreeView.InvalidateLayout(); // LabelBounds needs recalculating.                
+                    this.TreeView.InvalidateLayout(); // LabelBounds needs recalculating.
                     this.TreeView.InvalidateNode(this);
                 }
             }
@@ -2479,7 +2483,7 @@ namespace XmlNotepad
             }
             return null;
         }
-        
+
 
         public virtual string GetTypeInfo()
         {
@@ -2511,7 +2515,7 @@ namespace XmlNotepad
             var view = (XmlTreeView)this.XmlTreeView;
             List<XmlSchemaAnnotated> toSearch = new List<XmlSchemaAnnotated>();
 
-            // expand also the "RefName" referenced elements or attributes.                
+            // expand also the "RefName" referenced elements or attributes.
             if (si.SchemaElement != null)
             {
                 toSearch.Add(si.SchemaElement);

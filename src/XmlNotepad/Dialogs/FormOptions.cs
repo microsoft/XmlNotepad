@@ -24,6 +24,7 @@ namespace XmlNotepad
             InitializeComponent();
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Font SelectedFont { get; set; }
 
         protected override void OnLoad(EventArgs e)

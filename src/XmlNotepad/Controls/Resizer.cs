@@ -31,29 +31,34 @@ namespace XmlNotepad
         {
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Visible)]
         public int PaneWidth
         {
             get { return this._width; }
             set { this._width = value; }
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Visible)]
         public Control Pane1
         {
             get { return this._pane1; }
             set { this._pane1 = value; }
         }
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Visible)]
         public Control Pane2
         {
             get { return this._pane2; }
             set { this._pane2 = value; }
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Visible)]
         public Border3DStyle Border3DStyle
         {
             get { return this._style; }
             set { this._style = value; }
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Visible)]
         public bool Vertical
         {
             get { return this._vertical; }

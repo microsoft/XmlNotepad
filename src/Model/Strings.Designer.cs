@@ -259,8 +259,7 @@ namespace XmlNotepad {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Error loading schema &apos;{0}&apos;
-        ///{1}.
+        ///   Looks up a localized string similar to Error loading schema &apos;{0}&apos; {1}.
         /// </summary>
         internal static string SchemaLoadError {
             get {

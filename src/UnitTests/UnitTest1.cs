@@ -24,7 +24,7 @@ using XmlNotepad;
 namespace UnitTests
 {
 
-    [TestClass]
+    [STATestClass]
     public class UnitTest1 : TestBase
     {
         const int TestMethodTimeout = 300000; // 5 minutes
@@ -128,6 +128,7 @@ namespace UnitTests
         private string FindXmlNotepad()
         {
             var path = typeof(XmlNotepad.FormMain).Assembly.Location;
+            path = Path.Combine(Path.GetDirectoryName(path), Path.GetFileNameWithoutExtension(path)) + ".exe";
             return path;
         }
 
@@ -135,7 +136,7 @@ namespace UnitTests
         {
             get
             {
-                AutomationWrapper grid = this.window.FindDescendant("DataGridView");
+                AutomationWrapper grid = this.window.FindDescendant("dataGridView1");
                 return grid;
             }
         }
@@ -190,7 +191,7 @@ namespace UnitTests
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestUndoRedo()
         {
             Trace.WriteLine("TestUndoRedo==========================================================");
@@ -374,7 +375,7 @@ namespace UnitTests
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation = true)]
         public void TestEditCombinations()
         {
             Trace.WriteLine("TestEditCombinations==========================================================");
@@ -497,7 +498,7 @@ namespace UnitTests
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation = true)]
         public void TestIntellisense()
         {
             Trace.WriteLine("TestIntellisense==========================================================");
@@ -779,7 +780,7 @@ namespace UnitTests
 
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation = true)]
         public void TestCompare()
         {
             Trace.WriteLine("TestCompare==========================================================");
@@ -792,7 +793,7 @@ namespace UnitTests
             openDialog.SendKeystrokes(_testDir + "UnitTests\\test4.xml{ENTER}");
             Window msgBox = w.WaitForPopup();
             string text = msgBox.GetWindowText();
-            Assert.AreEqual<string>(text, "XML Diff Error");
+            Assert.AreEqual<string>("XML Diff Error", text);
             msgBox.SendKeystrokes("{ENTER}");
 
             // the file open dialog will reopen...
@@ -806,7 +807,7 @@ namespace UnitTests
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation = true)]
         public void TestClipboard()
         {
             Trace.WriteLine("TestClipboard==========================================================");
@@ -944,7 +945,7 @@ namespace UnitTests
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestOptionsDialog()
         {
             Trace.WriteLine("TestOptionsDialog==========================================================");
@@ -1049,7 +1050,7 @@ namespace UnitTests
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestDialogs()
         {
             // ensure we get a horizontal scroll bar on the supply.xml file.
@@ -1149,7 +1150,7 @@ namespace UnitTests
 
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestSaveLoad()
         {
             // ensure we get a horizontal scroll bar on the supply.xml file.
@@ -1242,7 +1243,7 @@ namespace UnitTests
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestSchemaDialog()
         {
             Trace.WriteLine("TestSchemaDialog==========================================================");
@@ -1363,7 +1364,7 @@ namespace UnitTests
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestSchemaDialogCancel()
         {
             // Test that cancel undoes any side effects of the clear command.
@@ -1381,14 +1382,14 @@ namespace UnitTests
             var grid = schemaDialog.FindDescendant("dataGridView1");
 
             var data = grid.GetGridData();
-            Assert.IsTrue(data.Rows.Count > 0, "Expected at least one schema in the grid data.");
+            Assert.IsNotEmpty(data.Rows, "Expected at least one schema in the grid data.");
             AssertColumnExists(data, "Namespace", "http://Employees");
 
             // Now clear the grid.
             schemaDialog.InvokeMenuItem("clearToolStripMenuItem");
 
             data = grid.GetGridData();
-            Assert.IsTrue(data.Rows.Count == 0, "Expected grid should be empty!");
+            Assert.IsEmpty(data.Rows, "Expected grid should be empty!");
 
             // Test that we can cancel the clear operation.
             schemaDialog.SendKeystrokes("%C"); // hot key for Cancel button.
@@ -1430,7 +1431,7 @@ namespace UnitTests
             Sleep(500);
 
             data = errors.GetGridData();
-            Assert.IsTrue(data.Rows.Count == 0, "Expected error list should be empty!");
+            Assert.IsEmpty(data.Rows, "Expected error list should be empty!");
         }
 
         private void AssertColumnExists(DataTable table, string header, string expected){
@@ -1443,7 +1444,7 @@ namespace UnitTests
 
 
     [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestXsiAttributes()
         {
             Trace.WriteLine("TestXsiAttributes==========================================================");
@@ -1453,7 +1454,7 @@ namespace UnitTests
             AutomationWrapper grid = this.ErrorList;
             var data = grid.GetGridData();
 
-            Assert.IsTrue(data.Rows.Count > 0, "The error list contains no errors");
+            Assert.IsNotEmpty(data.Rows, "The error list contains no errors");
             var text = data.Rows[0]["Description"].ToString();
             if (!text.Contains("The 'last_changed' element is invalid"))
             {
@@ -1465,11 +1466,11 @@ namespace UnitTests
             Sleep(500);
 
             data = grid.GetGridData();
-            Assert.IsTrue(data.Rows.Count == 0, "Error list should now be empty");            
+            Assert.IsEmpty(data.Rows, "Error list should now be empty");            
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestSchemaGeneration()
         {
             Trace.WriteLine("TestSchemaGeneration==========================================================");
@@ -1524,7 +1525,7 @@ namespace UnitTests
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestXPathFind()
         {
             Trace.WriteLine("TestXPathFind==========================================================");
@@ -1597,7 +1598,7 @@ namespace UnitTests
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestXsltOutput()
         {
             Trace.WriteLine("TestXsltOutput==========================================================");
@@ -1616,7 +1617,7 @@ namespace UnitTests
 
             // make sure "xsl-output" tag was honored.
             string path = xw.GetXmlOutputFilename();
-            Assert.AreEqual(Path.GetFileName(path), "rss.htm");
+            Assert.AreEqual("rss.htm", Path.GetFileName(path));
 
             Trace.WriteLine("Enter custom XSL with script code.");
             xw.EnterXslFilename(_testDir + "UnitTests\\rss.xsl");
@@ -1668,7 +1669,7 @@ Prefix 'user' is not defined.");
             Sleep(2000);
 
             var output = File.ReadAllText(tempOutput);
-            Assert.IsTrue(output.Contains("Microsoft XML Notepad - Change History"));
+            Assert.Contains("Microsoft XML Notepad - Change History", output);
 
             // make sure we can transform using XSL on local machine but specified via UNC path.
             string uncPath = ToUncPath(_testDir + "XmlNotepad\\Samples\\rss.xml");
@@ -1696,7 +1697,7 @@ Prefix 'user' is not defined.");
 
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestHtmlConversion()
         {
             var url = "https://github.com/microsoft/XmlNotepad/";
@@ -1723,7 +1724,7 @@ Prefix 'user' is not defined.");
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestFind()
         {
             Trace.WriteLine("TestFind==========================================================");
@@ -1815,7 +1816,7 @@ Prefix 'user' is not defined.");
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestFindNested()
         {
             Trace.WriteLine("TestReplace==========================================================");
@@ -1847,7 +1848,7 @@ Prefix 'user' is not defined.");
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestReplaceMany()
         {
             Trace.WriteLine("TestReplace==========================================================");
@@ -1889,7 +1890,7 @@ Prefix 'user' is not defined.");
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestReplace()
         {
             Trace.WriteLine("TestReplace==========================================================");
@@ -1968,7 +1969,7 @@ Prefix 'user' is not defined.");
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestReplaceBackwards()
         {
             Trace.WriteLine("TestReplaceBackwards==========================================================");
@@ -2016,7 +2017,7 @@ Prefix 'user' is not defined.");
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestToolbarAndContextMenus()
         {
             Trace.WriteLine("TestToolbarAndContextMenus==========================================================");
@@ -2108,7 +2109,7 @@ Prefix 'user' is not defined.");
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestNudge()
         {
             Trace.WriteLine("TestNudge==========================================================");
@@ -2185,7 +2186,7 @@ Prefix 'user' is not defined.");
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestDragDrop()
         {
             Trace.WriteLine("TestDragDrop==========================================================");
@@ -2336,7 +2337,7 @@ Prefix 'user' is not defined.");
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestResizePanes()
         {
             Trace.WriteLine("TestResizePanes==========================================================");
@@ -2354,7 +2355,7 @@ Prefix 'user' is not defined.");
             sim.Mouse.LeftButtonDragDrop(mid.X, mid.Y, mid.X, mid.Y - 20, 5, 1);
             Sleep(100);
             var newbounds = resizer.Bounds;
-            Assert.IsTrue(newbounds.Center().Y < mid.Y);
+            Assert.IsLessThan(mid.Y, newbounds.Center().Y);
 
             Trace.WriteLine("Test tree view resizer");
             resizer = w.FindDescendant("XmlTreeResizer");
@@ -2365,11 +2366,11 @@ Prefix 'user' is not defined.");
             sim.Mouse.LeftButtonDragDrop(mid.X, mid.Y, mid.X + 50, mid.Y, 5, 1);
             Sleep(100);
             newbounds = resizer.Bounds;
-            Assert.IsTrue(newbounds.Center().X > mid.X);
+            Assert.IsGreaterThan(mid.X, newbounds.Center().X);
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestSettingsTemplate()
         {
             Trace.WriteLine("TestAccessibility==========================================================");
@@ -2384,7 +2385,7 @@ Prefix 'user' is not defined.");
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestAccessibility()
         {
             Trace.WriteLine("TestAccessibility==========================================================");
@@ -2477,7 +2478,7 @@ Prefix 'user' is not defined.");
             Assert.AreEqual(root.Name, emp.Parent.Name);
             AutomationWrapper parent = root.Parent;
             string name = parent.Name;
-            Assert.AreEqual(name, "TreeView");
+            Assert.AreEqual("TreeView", name);
 
             // default action on tree is toggle!
             tree.Invoke();
@@ -2570,7 +2571,7 @@ Prefix 'user' is not defined.");
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestKeyboard()
         {
             Trace.WriteLine("TestKeyboard==========================================================");
@@ -2684,7 +2685,7 @@ Prefix 'user' is not defined.");
 
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestGotoIdRef()
         {
             Trace.WriteLine("TestGotoIdRef==========================================================");
@@ -2738,7 +2739,7 @@ Prefix 'user' is not defined.");
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestMouse()
         {
             Trace.WriteLine("TestMouse==========================================================");
@@ -2797,11 +2798,11 @@ Prefix 'user' is not defined.");
             }
 
             Rectangle finalBounds = node.Bounds;
-            Assert.IsTrue(finalBounds.Y < bounds.Y);
+            Assert.IsLessThan(bounds.Y, finalBounds.Y);
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestUtilities()
         {
             Trace.WriteLine("TestUtilities==========================================================");
@@ -2849,7 +2850,7 @@ Prefix 'user' is not defined.");
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestNoBorderTabControl()
         {
             Form f = new Form();
@@ -2896,21 +2897,21 @@ Prefix 'user' is not defined.");
             Sleep(1000);
 
             Assert.IsTrue(tabs.TabPages.Contains(page1));
-            Assert.IsTrue(!tabs.TabPages.Contains(page2));
+            Assert.IsFalse(tabs.TabPages.Contains(page2));
             tabs.TabPages.Insert(0, page2);
 
 
             Sleep(1000);
 
             int i = tabs.TabPages.IndexOf(page1);
-            Assert.AreEqual(i, 1);
+            Assert.AreEqual(1, i);
 
             i = tabs.TabPages.IndexOf(page2);
-            Assert.AreEqual(i, 0);
+            Assert.AreEqual(0, i);
 
-            Assert.IsTrue(!tabs.TabPages.IsFixedSize);
-            Assert.IsTrue(!tabs.TabPages.IsReadOnly);
-            Assert.IsTrue(!tabs.TabPages.IsSynchronized);
+            Assert.IsFalse(tabs.TabPages.IsFixedSize);
+            Assert.IsFalse(tabs.TabPages.IsReadOnly);
+            Assert.IsFalse(tabs.TabPages.IsSynchronized);
 
             tabs.TabPages.Remove(page1);
             tabs.TabPages.RemoveAt(0);
@@ -2930,7 +2931,7 @@ Prefix 'user' is not defined.");
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestInclude()
         {
             Trace.WriteLine("TestInclude==========================================================");
@@ -2979,7 +2980,7 @@ Prefix 'user' is not defined.");
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestUnicode()
         {
             Trace.WriteLine("TestUnicode==========================================================");
@@ -3000,7 +3001,7 @@ Prefix 'user' is not defined.");
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestXmlSettings()
         {
             Trace.WriteLine("TestXmlSettings==========================================================");
@@ -3022,7 +3023,7 @@ Prefix 'user' is not defined.");
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestChangeTo()
         {
             Trace.WriteLine("TestChangeTo==========================================================");
@@ -3213,7 +3214,7 @@ Prefix 'user' is not defined.");
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
         public void TestNoByteOrderMark()
         {
             SetNoByteOrderMark(true);

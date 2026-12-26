@@ -110,6 +110,7 @@ namespace XmlNotepad
         }
 
         // The nodes to display.
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public TreeNodeCollection Nodes
         {
             get { return this._nodes; }
@@ -166,6 +167,7 @@ namespace XmlNotepad
             ClearCache();
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public Point ScrollPosition
         {
             get { return this._scrollPosition; }
@@ -238,6 +240,7 @@ namespace XmlNotepad
             Invalidate();
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public TreeNode SelectedNode
         {
             get { return this._selectedNode; }
@@ -964,6 +967,7 @@ namespace XmlNotepad
             }
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public bool IgnoreNextMouseDown { get; internal set; }
 
         AccessibleNodeTextView acc;
