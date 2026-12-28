@@ -161,7 +161,7 @@ namespace XmlNotepad
             }
         }
 
-        protected override void OnClosing(CancelEventArgs e)
+        protected override void OnFormClosing(FormClosingEventArgs e)
         {
             if (!Cancel())
             {
@@ -175,6 +175,7 @@ namespace XmlNotepad
             {
                 hp.HelpNamespace = hs.DefaultHelp;
             }
+            base.OnFormClosing(e);
         }
 
         public bool Cancel()

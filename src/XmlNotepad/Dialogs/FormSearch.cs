@@ -456,10 +456,10 @@ namespace XmlNotepad
 
         }
 
-        protected override void OnClosing(CancelEventArgs e)
+        protected override void OnFormClosing(FormClosingEventArgs e)
         {
             SaveSettings();
-            base.OnClosing(e);
+            base.OnFormClosing(e);
         }
 
         private string GetSizeName()

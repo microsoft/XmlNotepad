@@ -33,6 +33,10 @@ namespace UnitTests
 
         public UnitTest1()
         {
+            Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+
             Uri baseUri = new Uri(this.GetType().Assembly.Location);
             Uri resolved = new Uri(baseUri, "..\\..\\..\\");
             _testDir = resolved.LocalPath;

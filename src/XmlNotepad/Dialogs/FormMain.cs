@@ -606,7 +606,7 @@ namespace XmlNotepad
             }
         }
 
-        protected override void OnClosing(CancelEventArgs e)
+        protected override void OnFormClosing(FormClosingEventArgs e)
         {
             this.xmlTreeView1.Commit();
             this.xsltViewer.OnClosed();
@@ -630,7 +630,7 @@ namespace XmlNotepad
 
             SaveSettings(e);
             
-            base.OnClosing(e);
+            base.OnFormClosing(e);
         }
 
         private void SaveSettings(CancelEventArgs e)
@@ -662,7 +662,7 @@ namespace XmlNotepad
             }
         }
 
-        protected override void OnClosed(EventArgs e)
+        protected override void OnFormClosed(FormClosedEventArgs e)
         {
             this.xmlTreeView1.Close();
             this._diffWrapper.CleanupTempFiles();
@@ -671,7 +671,7 @@ namespace XmlNotepad
                 this._updater.Dispose();
             }
             this._delayedActions.Close();
-            base.OnClosed(e);
+            base.OnFormClosed(e);
         }
 
         private void OnMenuStripSizeChanged(object sender, EventArgs e)

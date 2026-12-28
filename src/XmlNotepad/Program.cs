@@ -13,10 +13,7 @@ namespace XmlNotepad
         [STAThread]
         static void Main(string[] args)
         {
-            var highDpiMode = Environment.GetEnvironmentVariable("XML_NOTEPAD_DISABLE_HIGH_DPI") == "1"
-                ? HighDpiMode.DpiUnaware
-                : HighDpiMode.PerMonitorV2;
-            Application.SetHighDpiMode(highDpiMode);
+            Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             SettingsLocation loc = SettingsLocation.Auto;
