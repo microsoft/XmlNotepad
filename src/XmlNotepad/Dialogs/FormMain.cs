@@ -289,30 +289,35 @@ namespace XmlNotepad
 
         public Settings Settings => _settings;
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public XmlCache Model
         {
             get { return _model; }
             set { _model = value; }
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public PaneResizer Resizer
         {
             get { return resizer; }
             set { resizer = value; }
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public NoBorderTabControl TabControlLists
         {
             get { return tabControlLists; }
             set { tabControlLists = value; }
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public NoBorderTabControl TabControlViews
         {
             get { return this.tabControlViews; }
             set { tabControlViews = value; }
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public XmlTreeView XmlTreeView
         {
             get { return xmlTreeView1; }
@@ -334,7 +339,8 @@ namespace XmlNotepad
             //
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormMain));
             resources.ApplyResources(this.xmlTreeView1, "xmlTreeView1");
-            this.xmlTreeView1.ResizerPosition = 200;
+            var deviceSize = Win32Helpers.ConvertFromDeviceIndependentPixels(this.Handle, new Point(200, 200));
+            this.xmlTreeView1.ResizerPosition = deviceSize.X;
             this.xmlTreeView1.BackColor = System.Drawing.Color.White;
             this.xmlTreeView1.Location = new System.Drawing.Point(0, 52);
             this.xmlTreeView1.Name = "xmlTreeView1";
@@ -601,7 +607,7 @@ namespace XmlNotepad
             }
         }
 
-        protected override void OnClosing(CancelEventArgs e)
+        protected override void OnFormClosing(FormClosingEventArgs e)
         {
             this.xmlTreeView1.Commit();
             this.xsltViewer.OnClosed();
@@ -625,7 +631,7 @@ namespace XmlNotepad
 
             SaveSettings(e);
             
-            base.OnClosing(e);
+            base.OnFormClosing(e);
         }
 
         private void SaveSettings(CancelEventArgs e)
@@ -657,7 +663,7 @@ namespace XmlNotepad
             }
         }
 
-        protected override void OnClosed(EventArgs e)
+        protected override void OnFormClosed(FormClosedEventArgs e)
         {
             this.xmlTreeView1.Close();
             this._diffWrapper.CleanupTempFiles();
@@ -666,7 +672,7 @@ namespace XmlNotepad
                 this._updater.Dispose();
             }
             this._delayedActions.Close();
-            base.OnClosed(e);
+            base.OnFormClosed(e);
         }
 
         private void OnMenuStripSizeChanged(object sender, EventArgs e)
@@ -797,7 +803,9 @@ namespace XmlNotepad
             this.tabControlLists.Location = new System.Drawing.Point(0, 300);
             this.tabControlLists.Name = "tabControlLists";
             this.tabControlLists.SelectedIndex = 0;
-            this.tabControlLists.Size = new System.Drawing.Size(736, 90);
+
+            var deviceSize = Win32Helpers.ConvertFromDeviceIndependentPixels(this.Handle, new Point(736, 90));
+            this.tabControlLists.Size = new System.Drawing.Size(deviceSize.X, deviceSize.Y);
             this.tabControlLists.TabIndex = 9;
             this.tabControlLists.Selected += new NoBorderTabControlEventHandler(TabControlLists_Selected);
 
@@ -1459,6 +1467,7 @@ namespace XmlNotepad
 
         string caption = null;
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public string Caption
         {
             get
@@ -1652,6 +1661,7 @@ namespace XmlNotepad
             }
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public bool AllowAnalytics { get; set; }
 
         private void CheckAnalytics()
@@ -3076,96 +3086,18 @@ namespace XmlNotepad
             this.xmlTreeView1.Commit();
             this.SaveIfDirty(false);
 
-            var path = System.IO.Path.GetDirectoryName(Application.ExecutablePath);
-            var exePath = Path.Combine(path, "Tools", "XmlStats.exe");
-            if (!File.Exists(exePath))
-            {
-                MessageBox.Show(this, SR.XmlStatsNotFound, SR.XmlStatsErrorCaption, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            var assembly = System.Reflection.Assembly.LoadFile(exePath);
-            var xmlStatsType = assembly.GetType("Microsoft.Xml.XmlStats", true);
-
-            string fname = this._model.FileName;
-            var stats = Activator.CreateInstance(xmlStatsType);
-
-            var parseMethod = xmlStatsType.GetMethod("ParseCommandLine", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
-            var processMethod = xmlStatsType.GetMethod("ProcessFiles", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
-
-            //stats.ParseCommandLine(new string[] { "-xml", fname });
-            parseMethod.Invoke(stats, new object[] { new string[] { "-xml", fname } });
-
-            string appDir = Path.GetDirectoryName(typeof(XmlNotepad.FormMain).Assembly.Location);
-            string xsltFile = Path.Combine(appDir, "Tools", "XmlStats.xslt");
-            string xslt = File.ReadAllText(xsltFile);
-            xslt = this._settings.InsertDefaultStyles(xslt);
-
-            string tempDir = GetApplicationTempPath();
-
-            var tempFile = Path.Combine(tempDir, "stats.xml");
-            using (TextWriter tempStream = new StreamWriter(tempFile, false, Encoding.UTF8))
-            {
-                //stats.ProcessFiles(new string[] { fname }, true, tempStream, "\n");
-                var args = new object[] { new string[] { fname }, true, tempStream, "\n" };
-                processMethod.Invoke(stats, args);
-            }
-
-            var tempXsltFile = Path.Combine(tempDir, "XmlStats.xslt");
-            File.WriteAllText(tempXsltFile, xslt);
+            var stats = new XmlStatsTransform();
+            var tempFile = stats.GetXmlStats(this._model.FileName);
 
             XmlCache temp = new XmlCache(this, this._schemaCache, this._delayedActions);
             temp.Load(tempFile);
+
+            var tempXsltFile = stats.GetXsltTransform();
+
             temp.XsltFileName = tempXsltFile;
             this.tabControlViews.SelectedTab = this.tabPageHtmlView;
             this.xsltViewer.OnModelChanged(temp);
             this.xsltViewer.DisplayXsltResults();
-        }
-
-        private string GetWritableApplicationPath()
-        {
-            var path = System.IO.Path.GetDirectoryName(Application.ExecutablePath);
-            try
-            {
-                System.IO.File.WriteAllText(System.IO.Path.Combine(path, "names.txt"), "test");
-                return path;
-            }
-            catch (Exception)
-            {
-                // nope! 
-            }
-            return GetApplicationTempPath();
-        }
-
-        private string GetApplicationTempPath()
-        { 
-            // Ok, try the %USERPROFILE%\AppData\Local\Programs.
-            var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            var path = Path.Combine(local, "Programs");
-            try
-            {
-                if (!System.IO.Directory.Exists(path))
-                {
-                    System.IO.Directory.CreateDirectory(path);
-                }
-                path = System.IO.Path.Combine(path, "XmlNotepad");
-                if (!System.IO.Directory.Exists(path))
-                {
-                    System.IO.Directory.CreateDirectory(path);
-                }
-                System.IO.File.WriteAllText(System.IO.Path.Combine(path, "names.txt"), "test");
-                return path;
-            } 
-            catch (Exception)
-            {
-                // nope?!
-            }
-
-            // fall back on last resort!
-            var temp = Path.GetTempPath();
-            var scratch = Path.Combine(temp, "XmlNotepad");
-            Directory.CreateDirectory(scratch);
-            return scratch;
         }
 
         private async void sampleToolStripMenuItem_Click(object sender, EventArgs e)

@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
+using System.Drawing;
 
 namespace WindowsInput
 {
@@ -140,5 +140,13 @@ namespace WindowsInput
         /// </summary>
         /// <param name="timeout">The time to wait.</param>
         IMouseSimulator Sleep(TimeSpan timeout);
+
+        /// <summary>
+        /// Convert to device coordinates
+        /// </summary>
+        /// <param name="hwnd">Select monitor containing this window</param>
+        /// <param name="pos"></param>
+        /// <returns></returns>
+        Point ConvertFromDeviceIndependentPixels(IntPtr hwnd, Point pos);
     }
 }

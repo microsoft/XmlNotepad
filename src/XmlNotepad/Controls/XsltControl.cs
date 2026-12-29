@@ -60,6 +60,7 @@ namespace XmlNotepad
         /// Performs in-memory xslt transform only.  Note that file based transforms
         /// work better if you want local includes to work with that file (css, images, etc).
         /// </summary>
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Visible)]
         public bool DisableOutputFile { get; set; }
 
         public void OnClosed()
@@ -235,6 +236,7 @@ namespace XmlNotepad
             }
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Visible)]
         public Uri BaseUri
         {
             get { return this._baseUri; }
@@ -288,10 +290,12 @@ namespace XmlNotepad
             }
         }
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Visible)]
         public bool EnableScripts { get; set; }
 
         private string _defaultSSResource = "XmlNotepad.Controls.DefaultSS.xslt";
 
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Visible)]
         public string DefaultStylesheetResource
         {
             get { return this._defaultSSResource; }
@@ -299,6 +303,7 @@ namespace XmlNotepad
         }
 
         // An override for hasxsltoutput.
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Visible)]
         public bool? HasXsltOutput { get; set; }
 
         public void SetSite(ISite site)

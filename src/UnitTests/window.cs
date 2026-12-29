@@ -74,6 +74,10 @@ namespace UnitTests
                 int retries = 20;
                 while (retries-- > 0 && this._acc == null)
                 {
+                    if (p.HasExited)
+                    {
+                        throw new Exception("Unexpected process exit with code " + p.ExitCode);
+                    }
                     try
                     {
                         this._acc = FindWindowForProcessId(id, className, rootElementName);
@@ -906,5 +910,12 @@ namespace UnitTests
             wrapper.Invoke();
 
         }
+
+
+        public Point ConvertFromDeviceIndependentPixels(Point pos)
+        {
+            return sim.Mouse.ConvertFromDeviceIndependentPixels(_handle, pos);
+        }
+
     }
 }

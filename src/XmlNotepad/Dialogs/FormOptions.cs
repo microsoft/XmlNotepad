@@ -24,6 +24,7 @@ namespace XmlNotepad
             InitializeComponent();
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Font SelectedFont { get; set; }
 
         protected override void OnLoad(EventArgs e)
@@ -41,7 +42,7 @@ namespace XmlNotepad
             this.AutoSizeMode = AutoSizeMode.GrowAndShrink;
         }
 
-        protected override void OnClosing(CancelEventArgs e)
+        protected override void OnFormClosing(FormClosingEventArgs e)
         {
             HelpProvider hp = this.Site.GetService(typeof(HelpProvider)) as HelpProvider;
             HelpService hs = this.Site.GetService(typeof(HelpService)) as HelpService;
@@ -52,7 +53,7 @@ namespace XmlNotepad
 
 
             SaveSettings();
-            base.OnClosing(e);
+            base.OnFormClosing(e);
         }
 
         private void SaveSettings()

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Drawing;
 using System.Runtime.InteropServices;
 
 namespace XmlNotepad
@@ -61,6 +62,36 @@ namespace XmlNotepad
         {
             return Environment.OSVersion.Version.Major >= 10 &&
                 Environment.OSVersion.Version.Build >= build;
+        }
+
+
+        [DllImport("User32.dll")]
+        private static extern IntPtr GetDC(HandleRef hWnd);
+
+        [DllImport("User32.dll")]
+        private static extern int ReleaseDC(HandleRef hWnd, HandleRef hDC);
+
+        const int LOGPIXELSX = 88;    /* Logical pixels/inch in X                 */
+        const int LOGPIXELSY = 90;    /* Logical pixels/inch in Y                 */
+
+        [DllImport("GDI32.dll")]
+        private static extern int GetDeviceCaps(HandleRef hDC, int nIndex);
+
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA1806")]
+        public static Point GetDpi(IntPtr hwnd)
+        {
+            HandleRef desktopHwnd = new HandleRef(null, IntPtr.Zero);
+            HandleRef windowDC = new HandleRef(null, GetDC(new HandleRef(null, hwnd)));
+            var dpix = GetDeviceCaps(windowDC, LOGPIXELSX);
+            var dpiy = GetDeviceCaps(windowDC, LOGPIXELSY);
+            ReleaseDC(desktopHwnd, windowDC);
+            return new Point(dpix, dpiy);
+        }
+
+        public static Point ConvertFromDeviceIndependentPixels(IntPtr hwnd, Point pos)
+        {
+            var dpi = GetDpi(hwnd);
+            return new Point((int)((double)pos.X * (double)dpi.X / 96.0), (int)((double)pos.Y * (double)dpi.Y / 96.0));
         }
 
     }

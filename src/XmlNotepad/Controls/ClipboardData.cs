@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
+using System.Reflection.Metadata;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -9,7 +11,7 @@ using System.Windows.Forms;
 namespace XmlNotepad.Controls
 {
     [Serializable]
-    internal class ClipboardData : IDataObject
+    internal class ClipboardData : IDataObject, ITypedDataObject
     {
         TreeData data;
 
@@ -150,7 +152,7 @@ namespace XmlNotepad.Controls
                  DataFormats.GetFormat(typeof(ClipboardData).FullName).Name
              };
         }
-
+        
         public string[] GetFormats(bool autoConvert)
         {
             return GetFormats();
@@ -172,6 +174,26 @@ namespace XmlNotepad.Controls
         }
 
         public void SetData(string format, bool autoConvert, object data)
+        {
+            throw new NotImplementedException();
+        }
+
+        public bool TryGetData<[DynamicallyAccessedMembers((DynamicallyAccessedMemberTypes)(-1))] T>([MaybeNullWhen(false), NotNullWhen(true)] out T data)
+        {
+            throw new NotImplementedException();
+        }
+
+        public bool TryGetData<[DynamicallyAccessedMembers((DynamicallyAccessedMemberTypes)(-1))] T>(string format, [MaybeNullWhen(false), NotNullWhen(true)] out T data)
+        {
+            throw new NotImplementedException();
+        }
+
+        public bool TryGetData<[DynamicallyAccessedMembers((DynamicallyAccessedMemberTypes)(-1))] T>(string format, bool autoConvert, [MaybeNullWhen(false), NotNullWhen(true)] out T data)
+        {
+            throw new NotImplementedException();
+        }
+
+        public bool TryGetData<[DynamicallyAccessedMembers((DynamicallyAccessedMemberTypes)(-1))] T>(string format, Func<TypeName, Type> resolver, bool autoConvert, [MaybeNullWhen(false), NotNullWhen(true)] out T data)
         {
             throw new NotImplementedException();
         }

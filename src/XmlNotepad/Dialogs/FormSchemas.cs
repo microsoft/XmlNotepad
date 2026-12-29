@@ -161,7 +161,7 @@ namespace XmlNotepad
             }
         }
 
-        protected override void OnClosing(CancelEventArgs e)
+        protected override void OnFormClosing(FormClosingEventArgs e)
         {
             if (!Cancel())
             {
@@ -175,6 +175,7 @@ namespace XmlNotepad
             {
                 hp.HelpNamespace = hs.DefaultHelp;
             }
+            base.OnFormClosing(e);
         }
 
         public bool Cancel()
@@ -1353,16 +1354,16 @@ namespace XmlNotepad
                         return a.Name.CompareTo(b.Name);
                     }));
 
-                    ContextMenu menu = new ContextMenu();
+                    var menu = new ContextMenuStrip();
                     foreach (var e in names)
                     {
-                        var menuItem = new MenuItem(e.Name);
+                        var menuItem = new ToolStripMenuItem(e.Name);
                         menuItem.Tag = e;
                         menuItem.Click += OnSelectElement;
-                        menu.MenuItems.Add(menuItem);
+                        menu.Items.Add(menuItem);
                     }
-                    this.ContextMenu = menu;
-                    menu.Collapse += OnMenuClose;
+                    this.ContextMenuStrip = menu;
+                    menu.Closed += OnMenuClose;
                     menu.Show(this, new System.Drawing.Point(100, 100));
                     return;
                 }
@@ -1375,9 +1376,9 @@ namespace XmlNotepad
             }
         }
 
-        private void OnMenuClose(object sender, EventArgs e)
+        private void OnMenuClose(object sender, ToolStripDropDownClosedEventArgs e)
         {
-            this.ContextMenu = null;
+            this.ContextMenuStrip = null;
         }
 
         private void GenerateXmlInstance(XmlSchemaElement e)
@@ -1418,7 +1419,7 @@ namespace XmlNotepad
 
         private void OnSelectElement(object sender, EventArgs args)
         {
-            MenuItem item = (MenuItem)sender;
+            ToolStripMenuItem item = (ToolStripMenuItem)sender;
             XmlSchemaElement e = (XmlSchemaElement)item.Tag;
             try
             {
