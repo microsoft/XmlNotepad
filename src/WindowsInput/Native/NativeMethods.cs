@@ -138,6 +138,5 @@ namespace WindowsInput.Native
             return new Point(dpix, dpiy);
         }
 
-
     }
 }

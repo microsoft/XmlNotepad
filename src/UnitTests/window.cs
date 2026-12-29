@@ -910,5 +910,12 @@ namespace UnitTests
             wrapper.Invoke();
 
         }
+
+
+        public Point ConvertFromDeviceIndependentPixels(Point pos)
+        {
+            return sim.Mouse.ConvertFromDeviceIndependentPixels(_handle, pos);
+        }
+
     }
 }

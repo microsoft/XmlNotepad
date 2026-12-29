@@ -373,5 +373,12 @@ namespace WindowsInput
                 .LeftButtonUp(); // release the mouse!
             return this;
         }
+
+        public Point ConvertFromDeviceIndependentPixels(IntPtr hwnd, Point pos)
+        {
+            var dpi = NativeMethods.GetDpi(hwnd);
+            return new Point((int)((double)pos.X * (double)dpi.X / 96.0), (int)((double)pos.Y * (double)dpi.Y / 96.0));
+        }
+
     }
 }

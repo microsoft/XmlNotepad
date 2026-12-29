@@ -339,7 +339,8 @@ namespace XmlNotepad
             //
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormMain));
             resources.ApplyResources(this.xmlTreeView1, "xmlTreeView1");
-            this.xmlTreeView1.ResizerPosition = 200;
+            var deviceSize = Win32Helpers.ConvertFromDeviceIndependentPixels(this.Handle, new Point(200, 200));
+            this.xmlTreeView1.ResizerPosition = deviceSize.X;
             this.xmlTreeView1.BackColor = System.Drawing.Color.White;
             this.xmlTreeView1.Location = new System.Drawing.Point(0, 52);
             this.xmlTreeView1.Name = "xmlTreeView1";
@@ -802,7 +803,9 @@ namespace XmlNotepad
             this.tabControlLists.Location = new System.Drawing.Point(0, 300);
             this.tabControlLists.Name = "tabControlLists";
             this.tabControlLists.SelectedIndex = 0;
-            this.tabControlLists.Size = new System.Drawing.Size(736, 90);
+
+            var deviceSize = Win32Helpers.ConvertFromDeviceIndependentPixels(this.Handle, new Point(736, 90));
+            this.tabControlLists.Size = new System.Drawing.Size(deviceSize.X, deviceSize.Y);
             this.tabControlLists.TabIndex = 9;
             this.tabControlLists.Selected += new NoBorderTabControlEventHandler(TabControlLists_Selected);
 

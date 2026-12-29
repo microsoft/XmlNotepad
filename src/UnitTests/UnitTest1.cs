@@ -2190,13 +2190,15 @@ Prefix 'user' is not defined.");
         }
 
         [TestMethod]
-        [Timeout(TestMethodTimeout, CooperativeCancellation=true)]
+        [Timeout(TestMethodTimeout, CooperativeCancellation = true)]
         public void TestDragDrop()
         {
             Trace.WriteLine("TestDragDrop==========================================================");
             var w = this.LaunchNotepad();
+
             // need bigger window to test drag/drop
-            w.SetWindowSize(800, 600);
+            var deviceSize = w.ConvertFromDeviceIndependentPixels(new Point(800, 600));
+            w.SetWindowSize(deviceSize.X, deviceSize.Y);
 
             Rectangle treeBounds = this.TreeView.Bounds;
 
@@ -2219,11 +2221,12 @@ Prefix 'user' is not defined.");
                 throw new Exception("File item not found");
             }
 
+            var margin = 10;
             Rectangle ibounds = item.Bounds;
-            Point iloc = new Point(ibounds.Left + 10, ibounds.Top + 10);
+            Point iloc = new Point(ibounds.Left + margin, ibounds.Top + margin);
             Trace.WriteLine("Dragging from " + iloc.ToString());
             w.Activate();
-            sim.Mouse.LeftButtonDragDrop(iloc.X, iloc.Y, drop.X, drop.Y, 5, 1);
+            sim.Mouse.LeftButtonDragDrop(iloc.X, iloc.Y, drop.X, drop.Y, margin / 2, 1);
             Sleep(500);
             openDialog.DismissPopUp("{ESC}");
 
@@ -2263,7 +2266,7 @@ Prefix 'user' is not defined.");
 
             // test edit of node value using AccessibilityObject
             string office = "35/1682";
-            
+
             node.Value = office;
 
             // for some odd reason the paste expands the element.
@@ -2287,6 +2290,7 @@ Prefix 'user' is not defined.");
             w.SendKeystrokes("{RIGHT}{DOWN}{RIGHT}");
             CheckNodeValue("35/1682");  // confirm via copy operation
 
+            Sleep(500);
             Undo(); // make sure we can undo node name change!
             Undo(); // make sure we can undo node value change (while #text is expanded)!
             this.TreeView.SetFocus();
@@ -2308,11 +2312,13 @@ Prefix 'user' is not defined.");
             Trace.WriteLine("Drag/drop country up 3 items");
             Mouse.AvoidDoubleClick(); // avoid double click by delaying next click
 
+            int delta = 5; // pixels per move
+            int delay = 10; // milliseconds
             bounds = node.Bounds;
             pt = bounds.Center();
             Point endPt = new Point(pt.X, pt.Y - (int)(3 * itemHeight));
             // Drag the node up three slots.
-            sim.Mouse.LeftButtonDragDrop(pt.X, pt.Y, endPt.X, endPt.Y, 5, 10);
+            sim.Mouse.LeftButtonDragDrop(pt.X, pt.Y, endPt.X, endPt.Y, delta, delay);
 
             Sleep(200);
 
@@ -2325,16 +2331,25 @@ Prefix 'user' is not defined.");
             // Autoscroll
             Point treeTop = TopCenter(tree.Bounds, 2);
             Trace.WriteLine("--- Drag to top of tree view ---");
-            sim.Mouse.LeftButtonDragDrop(endPt.X, endPt.Y, treeTop.X, treeTop.Y + itemHeight, 5, 10);
-            Sleep(1000); // autoscroll time.
+            int autoscrollDelay = 2000;
+            sim.Mouse.LeftButtonDragDrop(endPt.X, endPt.Y, treeTop.X, treeTop.Y + itemHeight / 2, delta, autoscrollDelay);
+            
+            // Should now have error saying cannot drop element at top of tree since we already have a root element.
+            Window msgBox = w.WaitForPopup();
+            string text = msgBox.GetWindowText();
+            Assert.AreEqual<string>("Move Error", text);
+            msgBox.DismissPopUp("{ENTER}");
 
             // Drag out of tree view.
-            Point titleBar = TopCenter(formBounds, 20);
+            w.SendKeystrokes("{HOME}");
+            node = tree.GetSelectedChild();
+            Point titleBar = TopCenter(formBounds, margin * 2);
             Trace.WriteLine("--- Drag to titlebar ---");
             w.Activate();
             bounds = node.Bounds;
             pt = bounds.Center();
-            sim.Mouse.LeftButtonDragDrop(pt.X, pt.Y, titleBar.X, titleBar.Y, 5, 10);
+            int noDropDelay = 1000;
+            sim.Mouse.LeftButtonDragDrop(pt.X, pt.Y, titleBar.X, titleBar.Y, delta, noDropDelay);
             Sleep(1000); // should now have 'no drop icon'.
 
             this.SaveAndCompare("out.xml", "test11.xml");
@@ -3257,7 +3272,6 @@ Prefix 'user' is not defined.");
                 throw new ApplicationException("Byte order mark is not present in {filename} but should be");
             }
         }
-
 
         private void SaveAndCompare(string outname, string compareWith)
         {
